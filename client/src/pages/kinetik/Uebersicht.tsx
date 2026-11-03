@@ -33,7 +33,7 @@ import { useKinetikTexte } from "./texte";
  * inverser Kinematik und echten Grenzwerten: Das Bild belegt selbst, dass
  * Steuerung läuft und keine Animation abgespielt wird.
  */
-const VIDEO_TEXT_ZU_BEWEGUNG = "7BnUx9JtsB4";
+const VIDEO_TEXT_ZU_BEWEGUNG = "QQZd5wQ8_tQ";
 
 const FOERDERER = [
   { name: "Covision", logo: "/images/covision-logo.jpg" },

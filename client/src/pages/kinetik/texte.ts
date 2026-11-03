@@ -283,7 +283,7 @@ const de: KinetikTexte = {
     textZuBewegungVideoTitel:
       "Ein Satz wird zu menschlicher Bewegung — und die fährt zwei Maschinen",
     textZuBewegung: [
-      "„a person does jumping jacks“ — ein neuronales Netz macht daraus einen Bewegungsentwurf. Gefahren wird er von der Steuerung: Für den SCARA links und den Cobot rechts löst MotionA die inverse Kinematik und rechnet je Achse eine Bahn, die Gelenkgrenzen sowie Grenzen für Geschwindigkeit, Beschleunigung und Ruck einhält. Was die Maschinen nicht können, fahren sie auch hier nicht.",
+      "„Mache einen langsamen Hampelmann“ — ein neuronales Netz macht daraus einen Bewegungsentwurf. Gefahren wird er von der Steuerung: Für den SCARA links und den Cobot rechts löst MotionA die inverse Kinematik und rechnet je Achse eine Bahn, die Gelenkgrenzen sowie Grenzen für Geschwindigkeit, Beschleunigung und Ruck einhält. Was die Maschinen nicht können, fahren sie auch hier nicht.",
       "Die übrigen Punkte des Skeletts sind frei und haben keine mechanischen Zwänge. Beides läuft in einem Programm — zwangsgebundene Maschinen und frei bewegliche Körper im selben Modell. Genau diese Mischung ist eine Installation.",
       "Das Netz liefert die Absicht. Ob sie sich fahren lässt, entscheidet die Steuerung.",
     ],
@@ -552,7 +552,7 @@ const en: KinetikTexte = {
     textZuBewegungVideoTitel:
       "A sentence becomes human motion — and that motion drives two machines",
     textZuBewegung: [
-      "“a person does jumping jacks” — a neural network turns the sentence into a draft of the movement. The control system then drives it: for the SCARA on the left and the cobot on the right, MotionA solves the inverse kinematics and computes a trajectory per axis that respects joint limits as well as limits on velocity, acceleration and jerk. What the machines cannot do, they do not do here either.",
+      "“Mache einen langsamen Hampelmann” — German for “do a slow jumping jack”. A neural network turns the sentence into a draft of the movement. The control system then drives it: for the SCARA on the left and the cobot on the right, MotionA solves the inverse kinematics and computes a trajectory per axis that respects joint limits as well as limits on velocity, acceleration and jerk. What the machines cannot do, they do not do here either.",
       "The remaining points of the skeleton are free and have no mechanical constraints. Both run in one program — constrained machines and freely moving bodies in the same model. That mixture is exactly what an installation is.",
       "The network supplies the intent. The control system decides whether it can be driven.",
     ],

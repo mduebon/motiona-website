@@ -27,7 +27,7 @@ export const DAUER: Record<string, string> = {
   "_FT1h6zr-58": "0:39",
   P_YaWyQ40ng: "0:39",
   dkIKtRiM0uQ: "0:39",
-  "7BnUx9JtsB4": "0:51",
+  QQZd5wQ8_tQ: "0:19",
 
   // In beiden Bereichen
   RgzSc_ilglc: "0:22",
