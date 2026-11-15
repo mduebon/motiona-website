@@ -9,6 +9,7 @@
  * - Multi-language support: English (default) and German
  */
 
+import EthercatTopologie from "@/components/EthercatTopologie";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import {
@@ -667,6 +668,8 @@ export default function Home() {
               </CardContent>
             </Card>
           </div>
+
+          <EthercatTopologie />
         </div>
       </section>
 

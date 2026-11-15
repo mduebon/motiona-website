@@ -276,6 +276,40 @@ export const translations = {
         learnMore: "Learn More",
       },
     },
+    // EtherCAT-Topologie (unter den Solutions-Karten)
+    topologie: {
+      label: "ETHERCAT TOPOLOGY",
+      title: "One line from the controller to every device",
+      description:
+        "MotionA acts as the EtherCAT master. Drives, I/O and sensors sit on a single line; one telegram passes through every device, each reads and writes its data as it passes, and the telegram returns to the master.",
+      master: { rolle: "EtherCAT master", name: "MotionA" },
+      geraete: [
+        { rolle: "Device 1", name: "Servo drive, axis 1" },
+        { rolle: "Device 2", name: "Servo drive, axis 2" },
+        { rolle: "Device 3", name: "Servo drive, axis 3" },
+        { rolle: "Device 4", name: "I/O terminal" },
+        { rolle: "Device 5", name: "Sensor or measuring head" },
+      ],
+      schleife: "The last device closes the loop internally.",
+      legende: {
+        hinweg: "Telegram, outbound",
+        rueckweg: "Telegram, return path",
+      },
+      punkte: [
+        {
+          titel: "Line instead of star",
+          text: "Each device has an input and an output port and is wired to the next one. No switch, no central distributor — adding an axis means adding a device to the line.",
+        },
+        {
+          titel: "Configuration from the description",
+          text: "The EtherCAT configuration is generated from the description of the cell, together with the bill of materials and a readable program.",
+        },
+        {
+          titel: "Same program in simulation",
+          text: "The simulator is the controller with a different hardware connection. In simulation the bus is replaced; the program does not change when the real devices are connected.",
+        },
+      ],
+    },
     // Resources Section
     resources: {
       label: "RESOURCES",
@@ -804,6 +838,40 @@ export const translations = {
         ],
         learnMore: "Mehr erfahren",
       },
+    },
+    // EtherCAT-Topologie (unter den Lösungs-Karten)
+    topologie: {
+      label: "ETHERCAT-TOPOLOGIE",
+      title: "Eine Linie von der Steuerung zu jedem Gerät",
+      description:
+        "MotionA ist der EtherCAT-Master. Antriebe, E/A und Sensoren hängen an einer Linie; ein Telegramm läuft durch jedes Gerät, jedes liest und schreibt seine Daten im Durchlauf, und das Telegramm kehrt zum Master zurück.",
+      master: { rolle: "EtherCAT-Master", name: "MotionA" },
+      geraete: [
+        { rolle: "Gerät 1", name: "Servoregler, Achse 1" },
+        { rolle: "Gerät 2", name: "Servoregler, Achse 2" },
+        { rolle: "Gerät 3", name: "Servoregler, Achse 3" },
+        { rolle: "Gerät 4", name: "E/A-Klemme" },
+        { rolle: "Gerät 5", name: "Sensor oder Messkopf" },
+      ],
+      schleife: "Das letzte Gerät schließt die Schleife intern.",
+      legende: {
+        hinweg: "Telegramm, Hinweg",
+        rueckweg: "Telegramm, Rückweg",
+      },
+      punkte: [
+        {
+          titel: "Linie statt Stern",
+          text: "Jedes Gerät hat einen Ein- und einen Ausgang und ist mit dem nächsten verbunden. Kein Switch, kein zentraler Verteiler — eine weitere Achse ist ein weiteres Gerät in der Linie.",
+        },
+        {
+          titel: "Konfiguration aus der Beschreibung",
+          text: "Die EtherCAT-Konfiguration entsteht aus der Beschreibung der Zelle, zusammen mit Stückliste und einem lesbaren Programm.",
+        },
+        {
+          titel: "Dasselbe Programm in der Simulation",
+          text: "Der Simulator ist die Steuerung mit anderer Hardware-Anbindung. In der Simulation tritt er an die Stelle des Busses; das Programm ändert sich nicht, wenn die echten Geräte angeschlossen werden.",
+        },
+      ],
     },
     // Resources Section
     resources: {
