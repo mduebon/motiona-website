@@ -94,6 +94,14 @@ export default function SeitenLayout({
           <Link href="/videos" className="hover:text-foreground">
             {t.videos.title}
           </Link>
+          <a
+            href={t.systemplaner.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hover:text-foreground"
+          >
+            {t.systemplaner.hinweis}
+          </a>
           <Link href="/imprint" className="hover:text-foreground">
             {t.footer.imprint}
           </Link>

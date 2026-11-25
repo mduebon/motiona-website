@@ -111,6 +111,15 @@ export default function Home() {
             >
               {t.about.title}
             </Link>
+            <a
+              href={t.systemplaner.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 text-sm font-medium text-foreground hover:text-primary transition-colors"
+            >
+              {t.systemplaner.label}
+              <ExternalLink className="h-3 w-3" />
+            </a>
             <Button
               variant="outline"
               size="sm"
@@ -141,7 +150,12 @@ export default function Home() {
                 {t.hero.description}
               </p>
 
-              <a href="#products" className="block group">
+              <a
+                href={t.systemplaner.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="block group"
+              >
                 <div className="inline-flex items-center gap-4 border border-border rounded-lg px-4 py-3 hover:border-primary transition-colors max-w-xl">
                   <div className="flex-shrink-0 w-10 h-10 rounded bg-primary/10 flex items-center justify-center">
                     <Code2 className="h-5 w-5 text-primary" />
@@ -905,6 +919,16 @@ export default function Home() {
                     className="hover:opacity-100 transition-opacity"
                   >
                     {t.footer.productLinks.pricing}
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href={t.systemplaner.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:opacity-100 transition-opacity"
+                  >
+                    {t.systemplaner.hinweis}
                   </a>
                 </li>
               </ul>

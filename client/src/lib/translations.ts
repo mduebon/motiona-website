@@ -16,6 +16,16 @@ export const translations = {
         "https://rbtx.com/en-US/components/control-system/motion-a-spark",
       partner: "https://rbtx.com/en-US/partners/duebon-engineering",
     },
+    /*
+     * Systemplaner: eigener Konfigurator und Shop fuer Achssysteme
+     * (Portale, Messtische, Roboter). Er ist nur deutschsprachig — die
+     * englische Beschriftung sagt das, damit niemand ueberrascht wird.
+     */
+    systemplaner: {
+      url: "https://systems.duebon-engineering.de/",
+      label: "System Planner",
+      hinweis: "System Planner (German)",
+    },
     // Header
     header: {
       features: "Features",
@@ -545,6 +555,11 @@ export const translations = {
     rbtx: {
       produkt: "https://rbtx.de/de-DE/components/control-system/motion-a-spark",
       partner: "https://rbtx.de/de-DE/partners/duebon-engineering",
+    },
+    systemplaner: {
+      url: "https://systems.duebon-engineering.de/",
+      label: "Systemplaner",
+      hinweis: "Systemplaner",
     },
     // Header
     header: {
