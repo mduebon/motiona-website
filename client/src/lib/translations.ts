@@ -250,42 +250,6 @@ export const translations = {
         },
       ],
     },
-    // Solutions Section
-    solutions: {
-      label: "SOLUTIONS",
-      title: "Your System, Your Choice",
-      description:
-        "Two paths to implementation — choose the approach that best fits your project requirements and timeline.",
-      motionA: {
-        title: "MotionA",
-        subtitle: "The Soft Motion Solution",
-        description:
-          "Integrate our flexible, hardware-agnostic software core directly into your existing or custom hardware for maximum control and adaptability.",
-        features: [
-          "Architecture Agnostic: Fully compatible with any processor architecture (x86, ARM, RISC-V, etc.)",
-          "Versatile Deployment: Optimized to run on microcontrollers (MCUs), embedded PCs, or any real-time hardware environment",
-          "Standardized Fieldbus Support: Native support for EtherCAT and CANopen communication protocols",
-          "Comprehensive Kinematics: Pre-configured support for Cobots, Delta, SCARA, Gantry, and custom kinematic designs",
-          "Flexible OS Integration: Supports everything from bare-metal implementations to full RTOS integration",
-        ],
-        learnMore: "Learn More",
-      },
-      motionASpark: {
-        title: "MotionA-Spark",
-        subtitle: "The Integrated Hardware",
-        description:
-          "Deploy a streamlined, all-in-one hardware solution for cost-sensitive applications and rapid, simplified system deployment.",
-        features: [
-          "Motor stepper drivers integrated",
-          "Sensor inputs for homing",
-          "Encoder inputs for closed-loop",
-          "Ethernet connectivity",
-          "USB interface",
-          "Ideal for delta robots, gantry systems and SCARA robots",
-        ],
-        learnMore: "Learn More",
-      },
-    },
     // Resources Section
     resources: {
       label: "RESOURCES",
@@ -367,7 +331,7 @@ export const translations = {
       },
       phone: {
         title: "Phone",
-        number: "07071/1384161-0",
+        number: "07071/1384161",
       },
       email: {
         title: "Email",
@@ -411,7 +375,7 @@ export const translations = {
       vatId: "VAT ID",
       vatIdValue: "DE311221880",
       phone: "Phone",
-      phoneValue: "+49 (0) 07071/1384161-0",
+      phoneValue: "+49 (0)7071/1384161",
       email: "Email",
       emailValue: "mail@duebon-engineering.de",
       website: "Website",
@@ -526,7 +490,7 @@ export const translations = {
       ort: "72127 Kusterdingen",
       land: "Germany",
       telefonLabel: "Phone",
-      telefon: "07071/1384161-0",
+      telefon: "07071/1384161",
       mailLabel: "Email",
       mail: "mail@duebon-engineering.de",
       registerH: "Register",
@@ -785,41 +749,6 @@ export const translations = {
         },
       ],
     },
-    // Solutions Section
-    solutions: {
-      label: "LÖSUNGEN",
-      title: "Ihr System, Ihre Wahl",
-      description:
-        "Zwei Wege zur Implementierung – wählen Sie den Ansatz, der am besten zu Ihren Projektanforderungen passt.",
-      motionA: {
-        title: "MotionA",
-        subtitle: "Die Soft-Motion-Lösung",
-        description:
-          "Integrieren Sie unseren flexiblen, hardware-agnostischen Software-Kern direkt in Ihre Elektronik für maximale Kontrolle.",
-        features: [
-          "Architektur-agnostisch: Kompatibel mit jeder Prozessorarchitektur (x86, ARM, RISC-V, etc.)",
-          "Vielseitiges Deployment: Optimiert für MCUs, Embedded-PCs oder jede Echtzeit-Hardware",
-          "Standardisierter Feldbus: Native Unterstützung für EtherCAT und CANopen",
-          "Umfassende Kinematik: Vorkonfiguriert für Cobots, Delta, SCARA, Portale und Custom-Kinematiken",
-          "Flexible OS-Integration: Von Bare-Metal bis RTOS",
-        ],
-        learnMore: "Mehr erfahren",
-      },
-      motionASpark: {
-        title: "MotionA-Spark",
-        subtitle: "Die integrierte Hardware",
-        description:
-          "Die All-in-One Hardware-Lösung für kostensensitive Anwendungen und schnelle Time-to-Market.",
-        features: [
-          "Integrierte Schrittmotortreiber",
-          "Sensoreingänge für Homing",
-          "Encoder-Eingänge für Closed-Loop",
-          "Ethernet-Konnektivität & USB-Schnittstelle",
-          "Ideal für Delta-Roboter, Portalsysteme und SCARA",
-        ],
-        learnMore: "Mehr erfahren",
-      },
-    },
     // Resources Section
     resources: {
       label: "RESSOURCEN",
@@ -901,7 +830,7 @@ export const translations = {
       },
       phone: {
         title: "Telefon",
-        number: "07071/1384161-0",
+        number: "07071/1384161",
       },
       email: {
         title: "E-Mail",
@@ -945,7 +874,7 @@ export const translations = {
       vatId: "USt-IdNr.",
       vatIdValue: "DE311221880",
       phone: "Telefon",
-      phoneValue: "+49 (0) 07071/1384161-0",
+      phoneValue: "+49 (0)7071/1384161",
       email: "E-Mail",
       emailValue: "mail@duebon-engineering.de",
       website: "Website",
@@ -1060,7 +989,7 @@ export const translations = {
       ort: "72127 Kusterdingen",
       land: "Deutschland",
       telefonLabel: "Telefon",
-      telefon: "07071/1384161-0",
+      telefon: "07071/1384161",
       mailLabel: "E-Mail",
       mail: "mail@duebon-engineering.de",
       registerH: "Register",

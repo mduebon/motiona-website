@@ -214,7 +214,7 @@ export default function PrivacyPolicy() {
             <p className="text-slate-700">72127 Kusterdingen</p>
             <p className="text-slate-700">Deutschland</p>
             <p className="text-slate-700 mt-4">
-              <span className="font-semibold">Phone:</span> +49707113841610
+              <span className="font-semibold">Phone:</span> +4970711384161
             </p>
             <p className="text-slate-700">
               <span className="font-semibold">Email:</span>{" "}
