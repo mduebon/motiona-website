@@ -17,7 +17,8 @@ nicht DueBon, nicht Duebon.
   unter `client/src/components/ui/`
 - **wouter** für Routing (nicht React Router)
 - **lucide-react** für Icons
-- **Express** als Server (`server/index.ts`), SPA-Fallback auf `index.html`
+- **Express** als Server (`server/index.ts`), rendert jede Seite auf dem
+  Server (`client/src/entry-server.tsx`), der Browser hydriert (`main.tsx`)
 - Paketmanager **pnpm**
 - Ursprünglich mit Manus aufgesetzt (`vite-plugin-manus-runtime`)
 
@@ -40,7 +41,9 @@ client/
     lib/                translations.ts, privacy-translations.ts,
                         products.ts, utils.ts
     hooks/
-server/index.ts         Express, statische Auslieferung, Header
+server/index.ts         Express, SSR, Weiterleitungen, sitemap.xml, Header
+server/seiten.ts        öffentliche Seiten mit Titel/Beschreibung, alte URLs
+server/seiten.test.ts   Gleichlauf-Test, läuft in pnpm check und pnpm build
 shared/                 gemeinsame Typen
 deploy.sh               git pull, pnpm install, pnpm build, pm2 reload
 ```
@@ -59,6 +62,26 @@ und in `client/src/index.css` als Tokens hinterlegt:
 Farben immer über die Tokens ansprechen (`text-primary`, `bg-secondary`,
 `text-muted-foreground`), nie als Hex-Werte im Markup. Neue Seiten übernehmen
 diese Sprache, statt eine eigene aufzumachen.
+
+## Auslieferung und Suchmaschinen
+
+Jede Seite wird auf dem Server gerendert, damit Inhalt und Links (vor allem
+der Systemplaner-Link) ohne JavaScript im HTML stehen — für Google und für
+KI-Crawler. Den HTTP-Status bestimmt die App: Wer „nicht gefunden" anzeigt,
+ruft `useHttpStatus(404)` (`lib/http-status.ts`), der Server antwortet 404.
+
+- **Neue öffentliche Seite:** Route in `App.tsx` **und** Eintrag in
+  `server/seiten.ts` (Titel, Beschreibung). Daraus entstehen Kopfdaten,
+  Canonical und `sitemap.xml`. Produkte kommen automatisch aus `products.ts`.
+  Fehlt eine Seite, schlägt `server/seiten.test.ts` fehl und `pnpm build`
+  bricht vor dem Bauen ab.
+- **Alte Adressen** leiten per 301 weiter, Tabelle `ALT` in `server/seiten.ts`.
+- **Beim Rendern kein `window`, `document` oder `localStorage`** — nur in
+  `useEffect` oder Ereignissen. Sonst bricht das Rendern auf dem Server, oder
+  Server und Browser liefern verschiedenes HTML (Hydration-Fehler, React #418).
+  Die Startsprache kommt deshalb über wouter (`useSearch`), nicht aus
+  `window.location`.
+- `robots.txt` liegt in `client/public/`, ohne Kinetik-Pfad (der Test prüft das).
 
 ## Mehrsprachigkeit
 

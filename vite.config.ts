@@ -7,7 +7,7 @@ import { vitePluginManusRuntime } from "vite-plugin-manus-runtime";
 
 const plugins = [react(), tailwindcss(), vitePluginManusRuntime()];
 
-export default defineConfig({
+export default defineConfig(({ isSsrBuild }) => ({
   plugins,
   resolve: {
     alias: {
@@ -21,6 +21,8 @@ export default defineConfig({
   build: {
     outDir: path.resolve(import.meta.dirname, "dist/public"),
     emptyOutDir: true,
+    // Der Server-Build (entry-server.tsx) braucht keine Bilder und Schriften
+    copyPublicDir: !isSsrBuild,
   },
   server: {
     port: 3000,
@@ -40,4 +42,4 @@ export default defineConfig({
       deny: ["**/.*"],
     },
   },
-});
+}));

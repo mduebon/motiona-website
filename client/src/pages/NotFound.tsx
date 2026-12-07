@@ -2,9 +2,11 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { AlertCircle, Home } from "lucide-react";
 import { useLocation } from "wouter";
+import { useHttpStatus } from "@/lib/http-status";
 
 export default function NotFound() {
   const [, setLocation] = useLocation();
+  useHttpStatus(404);
 
   const handleGoHome = () => {
     setLocation("/");

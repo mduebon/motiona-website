@@ -1,4 +1,5 @@
 import React, { createContext, useContext, useState, ReactNode } from 'react';
+import { useSearch } from 'wouter';
 import { Language, translations } from '@/lib/translations';
 
 interface LanguageContextType {
@@ -21,15 +22,19 @@ const LanguageContext = createContext<LanguageContextType | undefined>(undefined
  * Datenschutzerklärung. Innerhalb der Anwendung bleibt die Wahl ohnehin
  * erhalten, weil die Navigation clientseitig läuft; verloren geht sie nur beim
  * harten Neuladen.
+ *
+ * Gelesen über wouter statt window.location, damit Server (entry-server.tsx)
+ * und Browser dieselbe Sprache rendern — sonst passte das ausgelieferte HTML
+ * nicht zur Hydration.
  */
-function startSprache(): Language {
-  if (typeof window === 'undefined') return 'de';
-  const wunsch = new URLSearchParams(window.location.search).get('lang');
+function startSprache(search: string): Language {
+  const wunsch = new URLSearchParams(search).get('lang');
   return wunsch === 'en' || wunsch === 'de' ? wunsch : 'de';
 }
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [language, setLanguage] = useState<Language>(startSprache);
+  const search = useSearch();
+  const [language, setLanguage] = useState<Language>(() => startSprache(search));
 
   const value: LanguageContextType = {
     language,

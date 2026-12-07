@@ -2,6 +2,7 @@ import { useParams, useLocation } from "wouter";
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { getProductBySlug } from "@/lib/products";
+import { useHttpStatus } from "@/lib/http-status";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, ExternalLink } from "lucide-react";
 import { useState } from "react";
@@ -14,6 +15,7 @@ export default function ProductDetail() {
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
 
   useScrollAnimation();
+  useHttpStatus(product ? null : 404);
 
   if (!product) {
     return (
