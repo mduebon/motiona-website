@@ -44,12 +44,11 @@ export const translations = {
       description:
         "Dübon Engineering GmbH builds embedded, real-time and AI systems for industrial automation — with MotionA as our flagship motion control product.",
       exploreSolutions: "Explore Solutions",
-      watchDemo: "Watch Demo",
+      watchDemo: "MotionA in 4 minutes",
       realtime: "Real-time",
       precise: "Precise",
-      flagshipBadge: "Flagship product",
-      flagshipTitle: "MotionA",
-      flagshipSubtitle: "Motion control, reimagined.",
+      shopBadge: "Online shop",
+      shopSubtitle: "Plan and request axis systems (German).",
     },
     // Trust Strip
     trustStrip: {
@@ -385,15 +384,43 @@ export const translations = {
     videos: {
       title: "Videos",
       kernsatz:
-        "The control logic in these recordings is real — the same logic that runs on the real machine. The only difference: no motors are connected.",
+        "The control logic in these recordings is real — the same logic that runs on the real machine. Some show real drives, the others the simulation: the same controller, just without motors connected.",
       intro: "Videos load from YouTube only after you click.",
       gesamt: "total running time",
       kategorien: {
+        einstieg: "MotionA in four minutes",
         produkt: "Products",
         anwendung: "Applications",
         art: "Explorations",
       },
       eintraege: [
+        {
+          kategorie: "einstieg",
+          titel: "One controller for robots, gantries and milling machines",
+          text: [
+            "MotionA is a complete controller for robots, gantries and milling machines, and at the same time the platform for operation, monitoring and connectivity. In a minute and a half the video shows what it consists of: fanless industrial computers in two performance classes, set up from a PC with a single line.",
+            "Machines can be moved in 3D before they are built. In operation the controller monitors every drive and records the minutes before a fault; the operator interface runs directly on it, without an additional industrial PC. At the end the same program runs on a real delta robot. The video is in German.",
+          ],
+          varianten: [{ id: "GAQODMv6Zp8", label: "" }],
+        },
+        {
+          kategorie: "einstieg",
+          titel: "From the System Planner to a ready controller",
+          text: [
+            "In the System Planner you choose the application — here a room gantry — and enter stroke, speed and load. The planner checks the axes against these requirements and suggests suitable ones; then you choose controller and drives and send the request.",
+            "Your account then holds the system package. Loaded on the controller's start page, your system appears there as a card, and you see your axes move in 3D before the machine is built. In the video: a room gantry made of axes from HSB Automation GmbH. The video is in German.",
+          ],
+          varianten: [{ id: "cZ3SQsWtjsc", label: "" }],
+        },
+        {
+          kategorie: "einstieg",
+          titel: "The controller's tools",
+          text: [
+            "The controller's start page, tile by tile: PC setup, ready-made examples with 3D view, system headroom, network, EtherCAT bus with device descriptions, drive parameters and homing.",
+            "During commissioning you move each axis on its own, by hand and with test runs; scope, diagnostics and self-test complete the set, for CANopen as well. Shown on a real controller with a delta robot on EtherCAT drives. The video is in German.",
+          ],
+          varianten: [{ id: "lusOW0v6dQo", label: "" }],
+        },
         {
           kategorie: "anwendung",
           titel: "Picking parts off a moving belt — delta, SCARA or cobot",
@@ -543,12 +570,11 @@ export const translations = {
       description:
         "Die Dübon Engineering GmbH entwickelt eingebettete Echtzeit- und KI-Systeme für die industrielle Automation — mit MotionA als unserem Flaggschiff im Motion Control.",
       exploreSolutions: "Lösungen entdecken",
-      watchDemo: "Demo ansehen",
+      watchDemo: "MotionA in 4 Minuten",
       realtime: "Echtzeit",
       precise: "Präzise",
-      flagshipBadge: "Flaggschiff-Produkt",
-      flagshipTitle: "MotionA",
-      flagshipSubtitle: "Motion Control neu gedacht.",
+      shopBadge: "Online-Shop",
+      shopSubtitle: "Achssysteme planen und anfragen.",
     },
     // Trust Strip
     trustStrip: {
@@ -884,15 +910,43 @@ export const translations = {
     videos: {
       title: "Videos",
       kernsatz:
-        "Die Steuerungslogik in diesen Aufnahmen ist echt — dieselbe, die auf der realen Anlage läuft. Der einzige Unterschied: Es sind keine Motoren angeschlossen.",
+        "Die Steuerungslogik in diesen Aufnahmen ist echt — dieselbe, die auf der realen Anlage läuft. Ein Teil zeigt echte Antriebe, der Rest die Simulation: dieselbe Steuerung, nur ohne angeschlossene Motoren.",
       intro: "Videos werden erst nach einem Klick von YouTube geladen.",
       gesamt: "Gesamtdauer",
       kategorien: {
+        einstieg: "MotionA in vier Minuten",
         produkt: "Produkte",
         anwendung: "Anwendungen",
         art: "Freie Arbeiten",
       },
       eintraege: [
+        {
+          kategorie: "einstieg",
+          titel: "Die eine Steuerung für Roboter, Portale und Fräsen",
+          text: [
+            "MotionA ist eine komplette Steuerung für Roboter, Portale und Fräsen und zugleich die Plattform für Bedienung, Überwachung und Anbindung. Das Video zeigt in anderthalb Minuten, woraus sie besteht: lüfterlose Industrierechner in zwei Leistungsklassen, eingerichtet vom PC aus mit einer Zeile.",
+            "Maschinen lassen sich in 3D fahren, bevor sie stehen. Im Betrieb überwacht die Steuerung jeden Antrieb und zeichnet die Minuten vor einem Fehler auf; die Bedienoberfläche läuft direkt auf ihr, ohne zusätzlichen Industrie-PC. Zum Schluss läuft dasselbe Programm auf einem echten Delta-Roboter.",
+          ],
+          varianten: [{ id: "GAQODMv6Zp8", label: "" }],
+        },
+        {
+          kategorie: "einstieg",
+          titel: "Vom Systemplaner zur fertigen Steuerung",
+          text: [
+            "Im Systemplaner wählen Sie die Anwendung — hier ein Raumportal — und geben Hub, Geschwindigkeit und Last an. Der Planer prüft die Achsen gegen diese Vorgaben und schlägt passende vor; danach legen Sie Steuerung und Antriebe fest und senden die Anfrage.",
+            "In Ihrem Konto liegt anschließend das Anlagenpaket. Auf der Startseite der Steuerung geladen, erscheint Ihr System dort als Karte, und Sie sehen Ihre Achsen in 3D fahren, bevor die Maschine steht. Im Video: ein Raumportal aus Achsen der HSB Automation GmbH.",
+          ],
+          varianten: [{ id: "cZ3SQsWtjsc", label: "" }],
+        },
+        {
+          kategorie: "einstieg",
+          titel: "Die Werkzeuge der Steuerung",
+          text: [
+            "Die Startseite der Steuerung, Kachel für Kachel: Einrichtung des PCs, fertige Beispiele mit 3D-Ansicht, Systemreserve, Netzwerk, EtherCAT-Bus mit Gerätebeschreibung, Antriebsparameter und Referenzfahrt.",
+            "Bei der Inbetriebnahme fahren Sie jede Achse einzeln, von Hand und mit Testfahrten; dazu kommen Scope, Diagnose und Selbsttest, auch für CANopen. Gezeigt auf einer echten Steuerung mit einem Delta-Roboter an EtherCAT-Antrieben.",
+          ],
+          varianten: [{ id: "lusOW0v6dQo", label: "" }],
+        },
         {
           kategorie: "anwendung",
           titel: "Teile vom laufenden Band greifen — Delta, SCARA oder Cobot",

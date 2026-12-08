@@ -35,7 +35,7 @@ import {
   Mail,
   MapPin,
   Play,
-  Code2,
+  ShoppingCart,
   CircuitBoard,
   Award,
   Building2,
@@ -158,17 +158,17 @@ export default function Home() {
               >
                 <div className="inline-flex items-center gap-4 border border-border rounded-lg px-4 py-3 hover:border-primary transition-colors max-w-xl">
                   <div className="flex-shrink-0 w-10 h-10 rounded bg-primary/10 flex items-center justify-center">
-                    <Code2 className="h-5 w-5 text-primary" />
+                    <ShoppingCart className="h-5 w-5 text-primary" />
                   </div>
                   <div className="flex-1 min-w-0">
                     <div className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                      {t.hero.flagshipBadge}
+                      {t.hero.shopBadge}
                     </div>
                     <div className="font-bold text-base leading-tight">
-                      {t.hero.flagshipTitle}
+                      {t.systemplaner.label}
                       <span className="font-normal text-muted-foreground">
                         {" "}
-                        — {t.hero.flagshipSubtitle}
+                        — {t.hero.shopSubtitle}
                       </span>
                     </div>
                   </div>

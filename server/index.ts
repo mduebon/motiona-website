@@ -30,6 +30,16 @@ const NOINDEX_PREFIXE = ["/kinetik-7f3c9a2e41"];
 /** Hosts, die auf SITE umgeleitet werden (sonst Duplikat ohne www). */
 const UMLEITEN_HOSTS = ["duebon-engineering.de"];
 
+/**
+ * Hosts, die vorläufig auf die Startseite zeigen. Der Link auf
+ * motionashow.duebon-engineering.de ist schon verteilt, eine eigene Seite
+ * dafür gibt es noch nicht. Bewusst 302 und nicht 301: Ein 301 merken sich
+ * Browser dauerhaft, wer den Link einmal geöffnet hat, käme sonst auch nach
+ * einer Änderung weiter hier an. Der Pfad wird nicht mitgenommen, weil es
+ * unter dieser Adresse noch keine Unterseiten gibt.
+ */
+const VORLAEUFIG_HOSTS = ["motionashow.duebon-engineering.de"];
+
 function escapeHtml(text: string) {
   return text
     .replace(/&/g, "&amp;")
@@ -86,6 +96,9 @@ async function startServer() {
       .toLowerCase();
     if (UMLEITEN_HOSTS.includes(host)) {
       return res.redirect(301, `${SITE}${req.originalUrl}`);
+    }
+    if (VORLAEUFIG_HOSTS.includes(host)) {
+      return res.redirect(302, `${SITE}/`);
     }
     next();
   });

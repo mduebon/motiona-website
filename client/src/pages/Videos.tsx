@@ -26,8 +26,13 @@ import SeitenLayout, { SPALTE } from "@/components/SeitenLayout";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { DAUER } from "@/lib/video-dauer";
 
-/** Reihenfolge der Abschnitte. Produkte zuerst, freie Arbeiten zuletzt. */
-const REIHENFOLGE = ["produkt", "anwendung", "art"] as const;
+/**
+ * Reihenfolge der Abschnitte. Der Einstieg zuerst: Der Knopf „MotionA in
+ * 4 Minuten" auf der Startseite führt hierher, und die drei Videos darin
+ * sind als Folge gedacht — was MotionA ist, wie man über den Systemplaner
+ * dazu kommt, wie man damit arbeitet. Danach Produkte, freie Arbeiten zuletzt.
+ */
+const REIHENFOLGE = ["einstieg", "produkt", "anwendung", "art"] as const;
 
 /** "2:05" -> 125. Für die Gesamtdauer im Index. */
 function sekunden(mmss: string) {
