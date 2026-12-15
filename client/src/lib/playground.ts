@@ -2,8 +2,10 @@
  * Adresse des MotionA-Playgrounds (eigener Host, eigener Server im
  * ActionGraph-Repo, applications/online_playground).
  *
- * Die Domain ist noch nicht entschieden (motiona.de oder eine Subdomain von
- * duebon-engineering.de). Sie steht deshalb nur hier; /link, /datenschutz
- * und später /handover hängen daran.
+ * Subdomain von duebon-engineering.de, deren DNS bei Hover liegt (A-Eintrag
+ * auf den Webserver, nginx leitet weiter). motiona.de kommt nicht in Frage:
+ * Die Domain liegt nicht in unserem Hover-Konto, ihre Nameserver zeigen zu
+ * All-Inkl. Die Adresse steht nur hier; /link, /datenschutz, später
+ * /handover und der Absatz in der Datenschutzerklärung hängen daran.
  */
-export const PLAYGROUND_ORIGIN = "https://play.motiona.de";
+export const PLAYGROUND_ORIGIN = "https://play.duebon-engineering.de";
