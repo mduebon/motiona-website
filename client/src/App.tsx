@@ -13,6 +13,7 @@ import Imprint from "./pages/Imprint";
 import PrivacyPolicy from "./pages/PrivacyPolicy";
 import About from "./pages/About";
 import Videos from "./pages/Videos";
+import Playground from "./pages/Playground";
 import { KINETIK_BASIS } from "./pages/kinetik/seiten";
 import Uebersicht from "./pages/kinetik/Uebersicht";
 import Beispiele from "./pages/kinetik/Beispiele";
@@ -29,6 +30,7 @@ function Router() {
       <Route path={"/privacy"} component={PrivacyPolicy} />
       <Route path={"/about"} component={About} />
       <Route path={"/videos"} component={Videos} />
+      <Route path={"/playground"} component={Playground} />
 
       {/*
         Der unverlinkte Kinetik-Bereich. Basispfad und Reihenfolge stehen in

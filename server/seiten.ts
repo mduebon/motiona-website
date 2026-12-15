@@ -37,6 +37,11 @@ const OEFFENTLICH: Record<string, Meta | null> = {
     description:
       "Aufnahmen der Bewegungssteuerung MotionA aus industriellen Anwendungen. Die Steuerungslogik darin ist dieselbe, die auf der realen Anlage läuft.",
   },
+  "/playground": {
+    title: `MotionA Playground — ${FIRMA}`,
+    description:
+      "MotionA im Browser ausprobieren: VS Code mit ActionGraph-Beispielen und dem Simulator mit 3D-Ansicht, ohne Installation. Zugangslink per E-Mail.",
+  },
   "/imprint": {
     title: `Impressum — ${FIRMA}`,
     description: `Impressum der ${FIRMA}, Kusterdingen.`,
