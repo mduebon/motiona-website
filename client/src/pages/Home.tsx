@@ -106,6 +106,12 @@ export default function Home() {
               {t.videos.title}
             </Link>
             <Link
+              href="/playground"
+              className="text-sm font-medium text-foreground hover:text-primary transition-colors"
+            >
+              {t.playground.title}
+            </Link>
+            <Link
               href="/about"
               className="text-sm font-medium text-foreground hover:text-primary transition-colors"
             >
@@ -874,6 +880,13 @@ export default function Home() {
                 className="hover:opacity-100 transition-opacity"
               >
                 {t.videos.title}
+              </Link>
+              <span>|</span>
+              <Link
+                href="/playground"
+                className="hover:opacity-100 transition-opacity"
+              >
+                {t.playground.title}
               </Link>
               <span>|</span>
               <Link

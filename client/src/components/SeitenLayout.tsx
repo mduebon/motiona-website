@@ -94,6 +94,9 @@ export default function SeitenLayout({
           <Link href="/videos" className="hover:text-foreground">
             {t.videos.title}
           </Link>
+          <Link href="/playground" className="hover:text-foreground">
+            {t.playground.title}
+          </Link>
           <a
             href={t.systemplaner.url}
             target="_blank"

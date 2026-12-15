@@ -524,6 +524,31 @@ export const translations = {
       register: "Commercial register HRB 760981 · VAT ID DE311221880",
       impressumHinweis: "Full legal notice",
     },
+    playground: {
+      title: "Playground",
+      kernsatz:
+        "Try MotionA in your browser: an editor, the examples and the simulator with a 3D view — nothing to install.",
+      intro:
+        "Each visitor gets a session of their own. We send the access link by email.",
+      wasH: "What you get",
+      was: [
+        "VS Code in the browser, set up for ActionGraph, the language MotionA is programmed in.",
+        "Ready-to-run ActionGraph examples to read, change and run.",
+        "The simulator with a 3D view. The simulator is the controller itself, connected to simulated instead of real drives — what runs here runs the same way on a real machine.",
+        "No installation and no account. A current browser is enough.",
+      ],
+      dauerH: "How long a session lasts",
+      dauer:
+        "A session ends 30 minutes after the last browser window with it has been closed, and after 2 hours at the latest. It is then deleted together with everything in it. Save anything you want to keep before then.",
+      zugangH: "Request access",
+      zugang:
+        "Enter your email address. You will receive a one-time link that opens your session.",
+      emailLabel: "Email address",
+      consent:
+        "I consent to my email address being processed to send the access link and for the duration of the session.",
+      datenschutzLink: "Playground privacy notice",
+      senden: "Send access link",
+    },
     cookieConsent: {
       title: "Cookie Settings",
       description:
@@ -1049,6 +1074,31 @@ export const translations = {
       registerH: "Register",
       register: "Handelsregister HRB 760981 · USt-IdNr. DE311221880",
       impressumHinweis: "Vollständiges Impressum",
+    },
+    playground: {
+      title: "Playground",
+      kernsatz:
+        "MotionA im Browser ausprobieren: Editor, Beispiele und der Simulator mit 3D-Ansicht — ohne Installation.",
+      intro:
+        "Jeder Besucher bekommt eine eigene Sitzung. Den Zugangslink schicken wir per E-Mail.",
+      wasH: "Was Sie bekommen",
+      was: [
+        "VS Code im Browser, eingerichtet für ActionGraph, die Sprache, in der MotionA programmiert wird.",
+        "Lauffähige ActionGraph-Beispiele zum Lesen, Ändern und Ausführen.",
+        "Den Simulator mit 3D-Ansicht. Der Simulator ist die Steuerung selbst, nur an simulierte statt an reale Antriebe angebunden — was hier läuft, läuft auf der realen Anlage genauso.",
+        "Keine Installation und kein Konto. Ein aktueller Browser genügt.",
+      ],
+      dauerH: "Wie lange eine Sitzung läuft",
+      dauer:
+        "Eine Sitzung endet 30 Minuten, nachdem das letzte Browserfenster mit ihr geschlossen wurde, spätestens nach 2 Stunden. Danach wird sie mit allem, was darin liegt, gelöscht. Was Sie behalten möchten, sichern Sie vorher.",
+      zugangH: "Zugang anfordern",
+      zugang:
+        "Geben Sie Ihre E-Mail-Adresse an. Sie erhalten einen einmalig gültigen Link, der Ihre Sitzung öffnet.",
+      emailLabel: "E-Mail-Adresse",
+      consent:
+        "Ich willige ein, dass meine E-Mail-Adresse für den Versand des Zugangslinks und für die Dauer der Sitzung verarbeitet wird.",
+      datenschutzLink: "Datenschutzhinweise des Playgrounds",
+      senden: "Zugangslink anfordern",
     },
     cookieConsent: {
       title: "Cookie-Einstellungen",
