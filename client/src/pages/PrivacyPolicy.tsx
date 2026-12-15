@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { privacyContent } from "@/lib/privacy-translations";
 import { einwilligungWiderrufen } from "@/lib/analytics";
+import { PLAYGROUND_ORIGIN } from "@/lib/playground";
 
 export default function PrivacyPolicy() {
   const { language } = useLanguage();
@@ -292,6 +293,21 @@ export default function PrivacyPolicy() {
             data subject to the data controller are stored for the purpose of
             processing or contacting the data subject. There is no transfer of
             this personal data to third parties.
+          </p>
+          {/* Playground: eigenes Formular, postet an PLAYGROUND_ORIGIN/link */}
+          <p className="mt-4 text-slate-700 leading-relaxed">
+            {content.sections.contact.playground[0]}{" "}
+            {new URL(PLAYGROUND_ORIGIN).host}
+            {content.sections.contact.playground[1]}{" "}
+            <a
+              href={`${PLAYGROUND_ORIGIN}/datenschutz`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-teal-600 hover:text-teal-700"
+            >
+              {content.sections.contact.playground[2]}
+            </a>
+            .
           </p>
         </section>
 

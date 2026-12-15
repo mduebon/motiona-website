@@ -24,6 +24,11 @@ export const privacyContent = {
       },
       contact: {
         title: "Contact possibility via the website",
+        playground: [
+          "The form on the Playground page sends your e-mail address directly to the server of the MotionA Playground at",
+          ", which is also operated by Dübon Engineering GmbH. Nothing is transmitted before you submit the form. The address is processed on the basis of your consent (Art. 6(1)(a) GDPR), only to send the access link and for the duration of the session. Details are given in the",
+          "Playground privacy notice",
+        ],
       },
       erasure: {
         title: "Routine erasure and blocking of personal data",
@@ -112,6 +117,11 @@ export const privacyContent = {
       },
       contact: {
         title: "Kontaktmöglichkeit über die Internetseite",
+        playground: [
+          "Das Formular auf der Seite Playground sendet Ihre E-Mail-Adresse direkt an den Server des MotionA-Playgrounds unter",
+          ", der ebenfalls von der Dübon Engineering GmbH betrieben wird. Vor dem Absenden wird nichts übertragen. Die Adresse wird auf Grundlage Ihrer Einwilligung (Art. 6 Abs. 1 lit. a DSGVO) verarbeitet, nur für den Versand des Zugangslinks und für die Dauer der Sitzung. Einzelheiten stehen in den",
+          "Datenschutzhinweisen des Playgrounds",
+        ],
       },
       erasure: {
         title:
