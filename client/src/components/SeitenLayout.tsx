@@ -91,6 +91,9 @@ export default function SeitenLayout({
           <Link href="/about" className="hover:text-foreground">
             {t.about.title}
           </Link>
+          <Link href="/motiona" className="hover:text-foreground">
+            {t.motiona.title}
+          </Link>
           <Link href="/videos" className="hover:text-foreground">
             {t.videos.title}
           </Link>

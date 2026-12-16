@@ -14,6 +14,7 @@ import PrivacyPolicy from "./pages/PrivacyPolicy";
 import About from "./pages/About";
 import Videos from "./pages/Videos";
 import Playground from "./pages/Playground";
+import Motiona from "./pages/Motiona";
 import { KINETIK_BASIS } from "./pages/kinetik/seiten";
 import Uebersicht from "./pages/kinetik/Uebersicht";
 import Beispiele from "./pages/kinetik/Beispiele";
@@ -31,6 +32,7 @@ function Router() {
       <Route path={"/about"} component={About} />
       <Route path={"/videos"} component={Videos} />
       <Route path={"/playground"} component={Playground} />
+      <Route path={"/motiona"} component={Motiona} />
 
       {/*
         Der unverlinkte Kinetik-Bereich. Basispfad und Reihenfolge stehen in

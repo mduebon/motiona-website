@@ -100,6 +100,12 @@ export default function Home() {
               {t.header.contact}
             </a>
             <Link
+              href="/motiona"
+              className="text-sm font-medium text-foreground hover:text-primary transition-colors"
+            >
+              {t.motiona.title}
+            </Link>
+            <Link
               href="/videos"
               className="text-sm font-medium text-foreground hover:text-primary transition-colors"
             >
@@ -873,6 +879,13 @@ export default function Home() {
                 className="hover:opacity-100 transition-opacity"
               >
                 {t.about.title}
+              </Link>
+              <span>|</span>
+              <Link
+                href="/motiona"
+                className="hover:opacity-100 transition-opacity"
+              >
+                {t.motiona.title}
               </Link>
               <span>|</span>
               <Link
