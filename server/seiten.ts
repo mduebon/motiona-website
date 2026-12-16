@@ -37,6 +37,11 @@ const OEFFENTLICH: Record<string, Meta | null> = {
     description:
       "Aufnahmen der Bewegungssteuerung MotionA aus industriellen Anwendungen. Die Steuerungslogik darin ist dieselbe, die auf der realen Anlage läuft.",
   },
+  "/motiona": {
+    title: `MotionA — Bewegungssteuerung — ${FIRMA}`,
+    description:
+      "MotionA beschreibt Bewegung als Beziehung zwischen Objekten. Demos, Playground im Browser, Dokumentation und Bezug der Steuerung.",
+  },
   "/playground": {
     title: `MotionA Playground — ${FIRMA}`,
     description:

@@ -549,6 +549,62 @@ export const translations = {
       datenschutzLink: "Playground privacy notice",
       senden: "Send access link",
     },
+    /*
+     * MotionA-Landingpage (/motiona). Doku und API sind bewusst Platzhalter
+     * ohne Links: Die Doku kommt spaeter als Release-Paket aus dem
+     * ActionGraph-Repo, die API-Referenz erst mit der neuen API-Version.
+     */
+    motiona: {
+      title: "MotionA",
+      kernsatz:
+        "What is described is not a fixed, programmed path but a relationship between objects — and the motion follows from it.",
+      intro:
+        "MotionA is the motion control system of Dübon Engineering GmbH for robots, gantries and machines. Our contribution ends at the motors: control, spatial model, choreography, simulation and commissioning come from us; the mechanics are built by you or your machine builder.",
+      playgroundKnopf: "Try it in the Playground",
+      demosKnopf: "Watch demos",
+      wasH: "What MotionA does",
+      was: [
+        "A spatial model: the controller knows where every object is and how the objects relate to each other.",
+        "Choreography instead of paths: motion is described as a relationship, the controller computes the path from it.",
+        "Simulation is the controller itself, connected to simulated drives instead of real ones. What runs in the simulation runs the same way on the machine.",
+        "Deterministic execution, static checks before the start and verification in the digital twin.",
+      ],
+      demosH: "Demos",
+      demosIntro:
+        "Three short videos as a sequence: what MotionA is, how you get to a system, how you work with it.",
+      alleVideos: "All videos",
+      playgroundH: "Playground",
+      playgroundText:
+        "VS Code in the browser with ActionGraph examples and the simulator with a 3D view. No installation; the access link comes by email.",
+      platzhalter: "Placeholder",
+      dokuH: "Documentation",
+      doku: [
+        {
+          titel: "Getting started",
+          text: "Placeholder: installation, first project, first motion in the simulator. Source: public release package from the ActionGraph docs folder.",
+        },
+        {
+          titel: "Concepts",
+          text: "Placeholder: spatial model, relationships between objects, ActionGraph, simulation and real hardware. Source: release package (explanation).",
+        },
+        {
+          titel: "Examples",
+          text: "Placeholder: the examples from the Playground, each with a short description and the matching video. Source: release package (examples).",
+        },
+      ],
+      apiH: "API",
+      api: {
+        titel: "API reference",
+        text: "Placeholder: reference of the new API version, generated from the code. Comes with the new version; until then this area stays empty.",
+      },
+      bezugH: "Where to get it",
+      bezugText:
+        "MotionA-Spark, the integrated controller, is sold through RBTX, the igus marketplace. Complete axis systems with controller can be planned and requested in the System Planner.",
+      bezugRbtx: "MotionA-Spark on RBTX",
+      foerderH: "Supported and funded by",
+      kontakt: "Questions about a project?",
+      kontaktLink: "Contact",
+    },
     cookieConsent: {
       title: "Cookie Settings",
       description:
@@ -1099,6 +1155,57 @@ export const translations = {
         "Ich bin einverstanden, dass meine E-Mail-Adresse für den Zugangslink und die Dauer meiner Sitzung verarbeitet und mit Beginn und Ende der Sitzung an den Betreiber gemeldet wird.",
       datenschutzLink: "Datenschutzhinweise des Playgrounds",
       senden: "Zugangslink anfordern",
+    },
+    motiona: {
+      title: "MotionA",
+      kernsatz:
+        "Beschrieben wird nicht ein fest programmierter Weg, sondern eine Beziehung zwischen Objekten — und daraus ergibt sich die Bewegung.",
+      intro:
+        "MotionA ist die Bewegungssteuerung der Dübon Engineering GmbH für Roboter, Portale und Maschinen. Unser Beitrag endet bei den Motoren: Steuerung, räumliches Modell, Choreografie, Simulation und Inbetriebnahme kommen von uns, die Mechanik bauen Sie oder Ihr Maschinenbauer.",
+      playgroundKnopf: "Im Playground ausprobieren",
+      demosKnopf: "Demos ansehen",
+      wasH: "Was MotionA macht",
+      was: [
+        "Ein räumliches Modell: Die Steuerung weiß, wo jedes Objekt steht und wie die Objekte zueinander stehen.",
+        "Choreografie statt Bahnen: Beschrieben wird eine Beziehung, die Bahn rechnet die Steuerung daraus.",
+        "Die Simulation ist die Steuerung selbst, nur an simulierte statt an reale Antriebe angebunden. Was in der Simulation läuft, läuft auf der Anlage genauso.",
+        "Deterministische Ausführung, statische Prüfung vor dem Start und Verifikation im digitalen Zwilling.",
+      ],
+      demosH: "Demos",
+      demosIntro:
+        "Drei kurze Videos als Folge: was MotionA ist, wie Sie zu einer Anlage kommen, wie Sie damit arbeiten.",
+      alleVideos: "Alle Videos",
+      playgroundH: "Playground",
+      playgroundText:
+        "VS Code im Browser mit ActionGraph-Beispielen und dem Simulator mit 3D-Ansicht. Ohne Installation, den Zugangslink gibt es per E-Mail.",
+      platzhalter: "Platzhalter",
+      dokuH: "Dokumentation",
+      doku: [
+        {
+          titel: "Erste Schritte",
+          text: "Platzhalter: Installation, erstes Projekt, erste Bewegung im Simulator. Quelle: öffentliches Release-Paket aus dem Doku-Ordner des ActionGraph-Repos.",
+        },
+        {
+          titel: "Konzepte",
+          text: "Platzhalter: räumliches Modell, Beziehungen zwischen Objekten, ActionGraph, Simulation und reale Hardware. Quelle: Release-Paket (Erklärungen).",
+        },
+        {
+          titel: "Beispiele",
+          text: "Platzhalter: die Beispiele aus dem Playground, je mit kurzer Beschreibung und passendem Video. Quelle: Release-Paket (Beispiele).",
+        },
+      ],
+      apiH: "API",
+      api: {
+        titel: "API-Referenz",
+        text: "Platzhalter: Referenz der neuen API-Version, aus dem Code erzeugt. Kommt mit der neuen Version, bis dahin bleibt dieser Bereich leer.",
+      },
+      bezugH: "Woher Sie es bekommen",
+      bezugText:
+        "MotionA-Spark, die integrierte Steuerung, wird über RBTX vertrieben, den Marktplatz von igus. Komplette Achssysteme mit Steuerung planen und fragen Sie im Systemplaner an.",
+      bezugRbtx: "MotionA-Spark auf RBTX",
+      foerderH: "Unterstützt und gefördert durch",
+      kontakt: "Fragen zu einem Projekt?",
+      kontaktLink: "Kontakt",
     },
     cookieConsent: {
       title: "Cookie-Einstellungen",
