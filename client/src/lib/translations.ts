@@ -545,7 +545,7 @@ export const translations = {
         "Enter your email address. You will receive a one-time link that opens your session.",
       emailLabel: "Email address",
       consent:
-        "I consent to my email address being processed to send the access link and for the duration of the session.",
+        "I agree that my email address is processed for the access link and for the duration of my session, and is reported to the operator when the session starts and ends.",
       datenschutzLink: "Playground privacy notice",
       senden: "Send access link",
     },
@@ -1096,7 +1096,7 @@ export const translations = {
         "Geben Sie Ihre E-Mail-Adresse an. Sie erhalten einen einmalig gültigen Link, der Ihre Sitzung öffnet.",
       emailLabel: "E-Mail-Adresse",
       consent:
-        "Ich willige ein, dass meine E-Mail-Adresse für den Versand des Zugangslinks und für die Dauer der Sitzung verarbeitet wird.",
+        "Ich bin einverstanden, dass meine E-Mail-Adresse für den Zugangslink und die Dauer meiner Sitzung verarbeitet und mit Beginn und Ende der Sitzung an den Betreiber gemeldet wird.",
       datenschutzLink: "Datenschutzhinweise des Playgrounds",
       senden: "Zugangslink anfordern",
     },
