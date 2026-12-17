@@ -1,12 +1,19 @@
-# CLAUDE.md — MotionA Website
+# CLAUDE.md — Kinetakt-Website
 
 ## Was das ist
 
-Die Website zu MotionA, dem Bewegungssteuerungs-Produkt der
+Die Website zu Kinetakt, dem Bewegungssteuerungs-Produkt der
 **Dübon Engineering GmbH** (Kusterdingen). Eine React-Single-Page-Anwendung,
 ausgeliefert von einem schlanken Express-Server.
 
-Wichtig: Es gibt keine separate Firma „MotionA GmbH" oder „MotionA-Art". Alles
+Das Produkt hieß bis Dezember 2026 **MotionA**. Geschrieben wird es
+**Kinetakt** (nicht KineTakt). Die Seite liegt unter `/kinetakt`, `/motiona`
+leitet per 301 dorthin. Ausnahme: Die integrierte Steuerung heißt auf RBTX
+noch **MotionA-Spark** und bleibt auf der Website so, bis die Seite dort
+umbenannt ist. Die Subdomains `motiona.…` und `motionashow.…` sind Adressen,
+keine Texte, und bleiben.
+
+Wichtig: Es gibt keine separate Firma „Kinetakt GmbH" oder „Kinetakt-Art". Alles
 läuft unter Dübon Engineering GmbH. Der Firmenname wird immer so geschrieben —
 nicht DueBon, nicht Duebon.
 
@@ -50,18 +57,28 @@ deploy.sh               git pull, pnpm install, pnpm build, pm2 reload
 
 ## Gestaltung
 
-Die Gestaltungssprache ist im Kopf von `client/src/pages/Home.tsx` beschrieben
-und in `client/src/index.css` als Tokens hinterlegt:
+Die Gestaltung folgt dem Stitch-Entwurf, nach dem auch die Startseite von
+systems.duebon-engineering.de gebaut ist (Stitch-Projekt 6460301256328872172).
+Tokens in `client/src/index.css`, Kopf und Fuß aller öffentlichen Seiten in
+`client/src/components/SeitenRahmen.tsx`, Knöpfe, Karten, Abschnitt und
+Förderleiste in `client/src/components/Bausteine.tsx`:
 
-- **Swiss Precision Modernism**, 8px-Raster, strenge Ausrichtung
-- Primärfarbe dunkles Waldgrün, Akzent helles Limettengrün
-- Schriften: **Manrope** (Display), **Inter** (Fließtext), **DM Sans** (Labels)
-- Bewegung sparsam, 250–300 ms ease-in-out
-- Radius klein (`--radius: 0.25rem`)
+- Flächen hellgrau (`bg-background`), Karten und Bänder weiß (`bg-card`) mit
+  feiner Linie (`border-border`), keine Schatten
+- Farben im Ton des Dübon-Logos: Primärfarbe dunkles Petrol (`primary`,
+  #0A3835), zartes Türkis für Symbolfelder und Hover (`accent`), Logo-Türkis
+  #12A89A nur für Punkte und Marken (`signal`). Kein Waldgrün mehr: Es biss
+  sich mit dem Logo (Farbton 150° gegen 174°)
+- Schriften: **Alatsi** (Überschriften, nur 400), **Instrument Sans** (Text,
+  Labels, Zwischenüberschriften halbfett), **Red Hat Mono** (Daten, Code)
+- Abschnittskopf: Versalzeile (`section-label`), Überschrift links,
+  Erläuterung rechts; ein dunkles Band (`bg-primary`) als Ruhepunkt
+- Radius 8 px, Karten 12 px; Bewegung sparsam, Zustandswechsel 120–150 ms
 
 Farben immer über die Tokens ansprechen (`text-primary`, `bg-secondary`,
 `text-muted-foreground`), nie als Hex-Werte im Markup. Neue Seiten übernehmen
-diese Sprache, statt eine eigene aufzumachen.
+diese Sprache, statt eine eigene aufzumachen. Der Stitch-Export lädt Tailwind
+und Google Fonts per CDN — davon nichts übernehmen, Schriften liegen lokal.
 
 ## Auslieferung und Suchmaschinen
 
@@ -150,7 +167,7 @@ Regeln:
 Soll der Bereich später öffentlich werden: Basispfad sprechend machen, Ausnahme
 im Server entfernen, Link in die Navigation aufnehmen.
 
-## Inhaltliche Regeln für MotionA-Texte
+## Inhaltliche Regeln für Kinetakt-Texte
 
 - Der Kernsatz, der nie verschwinden darf: *„Beschrieben wird nicht ein fest
   programmierter Weg, sondern eine Beziehung zwischen Objekten — und daraus
@@ -163,7 +180,7 @@ im Server entfernen, Link in die Navigation aufnehmen.
   Steuerung mit anderer Hardware-Anbindung. Wo eine Szene simuliert ist, wird
   das gesagt — als Stärke formuliert, nie entschuldigend.
 - **Nicht „sicher" im Sinne funktionaler Sicherheit behaupten** (SIL, PL,
-  ISO 13849). MotionA ist dort nicht zertifiziert. Stattdessen konkret:
+  ISO 13849). Kinetakt ist dort nicht zertifiziert. Stattdessen konkret:
   deterministische Ausführung, statische Prüfung, Verifikation im Zwilling.
 - **Nicht „hochverfügbar" behaupten.** Verfügbarkeit ist eine Eigenschaft einer
   betriebenen Anlage, nicht einer Software.
@@ -236,8 +253,5 @@ heißt: noch nicht geklärt, nicht „egal".
       `client/public/images/kinetik/`, siehe Hinweisdatei dort. Das `<img>` ist
       in `Beispiele.tsx` solange auskommentiert, damit kein Haarstrich
       erscheint — Markup steht im Kommentar daneben
-- [ ] Der Fließtext läuft auf `system-ui`, nicht auf Inter: `--font-body` in
-      `index.css` nennt Inter, geladen wurde es nie. Entweder Inter lokal
-      ergänzen oder das Token an die Wirklichkeit anpassen
 - [ ] Datenschutzseite juristisch prüfen lassen — Abschnitt 12 beschreibt
       wahrheitsgemäß, was der Code tut, ist aber keine Rechtsberatung

@@ -1,5 +1,5 @@
 /**
- * Adresse des MotionA-Playgrounds (eigener Host, eigener Server im
+ * Adresse des Kinetakt-Playgrounds (eigener Host, eigener Server im
  * ActionGraph-Repo, applications/online_playground).
  *
  * Subdomain von duebon-engineering.de, deren DNS bei Hover liegt (A-Eintrag

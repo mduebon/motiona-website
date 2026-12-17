@@ -1,926 +1,333 @@
 /**
- * MotionA Website - Home Page
- * Design Philosophy: Swiss Precision Modernism
- * - Rigorous grid system with 8px base unit
- * - Deep forest green (#0d4d4d) primary, bright lime (#a3ff12) accent
- * - Manrope for display, Inter for body, DM Sans for labels
- * - Minimal, purposeful motion (250-300ms ease-in-out)
- * - Systematic spacing and perfect alignment
- * - Multi-language support: English (default) and German
+ * Kinetakt Website - Home Page (Firmen-Startseite der Dübon Engineering GmbH)
+ *
+ * Aufbau und Gestaltung nach dem Stitch-Screen „Firmen-Startseite — Dübon
+ * Engineering" (Projekt 6460301256328872172), im selben Design-System wie
+ * systems.duebon-engineering.de:
+ * - Aufmacher weiß, ohne Bild, Überschrift groß; darunter der Ballast der
+ *   klassischen SPS (durchgestrichen) und was Kinetakt stattdessen tut
+ * - schmale Förderleiste, darunter zwei große Einstiegskarten
+ *   (Kinetakt dunkelgrün, Systemplaner weiß)
+ * - Abschnitte abwechselnd hellgrau und weiß, Kopf links: Versalzeile + Überschrift
+ * - Kontakt als dunkelgrüner Block am Ende
+ * - Flächen über Tokens (bg-background, bg-card, bg-primary), keine Schatten
+ *
+ * Die Startseite ist die Firmenseite: Einstieg zu Kinetakt und Systemplaner,
+ * Leistungen, Produkte, Kontakt. Was Kinetakt im Einzelnen kann (Anwendungs-
+ * fälle, Kinematiken, Artikel und App Notes), steht auf /motiona und wird
+ * hier bewusst nicht wiederholt. Die BSFZ steht in der Förderleiste, nicht
+ * noch einmal als Vertrauensmerkmal im Aufmacher.
  */
 
-import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
 import {
-  Carousel,
-  CarouselContent,
-  CarouselItem,
-  CarouselNext,
-  CarouselPrevious,
-} from "@/components/ui/carousel";
-import {
-  CheckCircle2,
-  Cpu,
-  Layers,
-  Zap,
-  Monitor,
-  Settings,
-  Activity,
   Gauge,
-  Sparkles,
-  Search,
   ArrowRight,
+  ArrowUpRight,
   ExternalLink,
   Phone,
   Mail,
   MapPin,
-  Play,
-  ShoppingCart,
+  PlayCircle,
   CircuitBoard,
-  Award,
-  Building2,
-  FlaskConical,
   ShieldCheck,
   Server,
   Network,
   Radio,
 } from "lucide-react";
-import { useState } from "react";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogTitle,
-} from "@/components/ui/dialog";
 import { Link } from "wouter";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
-
-/**
- * App-Notes-Playlist auf YouTube. Die fruehere Liste ("Practical Demos &
- * Applications") ist nicht mehr zeitgemaess und wird nirgends mehr verlinkt.
- */
-const PLAYLIST = "https://www.youtube.com/playlist?list=PLPF6p6uYmPg4";
+import { getProductBySlug } from "@/lib/products";
+import SeitenRahmen from "@/components/SeitenRahmen";
+import {
+  Abschnitt,
+  Foerderleiste,
+  KARTE,
+  KNOPF,
+  KNOPF_PRIMAER,
+  KNOPF_SEKUNDAER,
+  Kopf,
+  Symbol,
+} from "@/components/Bausteine";
 
 export default function Home() {
-  const { language, setLanguage, t } = useLanguage();
+  const { t } = useLanguage();
   useScrollAnimation();
-  const [selectedImage, setSelectedImage] = useState<string | null>(null);
 
   return (
-    <div className="min-h-screen flex flex-col">
-      {/* Header - Swiss precision with clean navigation */}
-      <header className="sticky top-0 z-50 w-full border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-        <div className="container flex h-16 items-center justify-between">
-          <Link href="/">
-            <img
-              src="/images/dubon-logo.png"
-              alt="Dübon Engineering"
-              className="h-12 cursor-pointer"
-            />
-          </Link>
+    <SeitenRahmen>
+      {/* ------------------------------------------------ Aufmacher */}
+      <section className="border-b border-border bg-card">
+        <div className="container py-10 md:py-16">
+          {/* Ohne Bild: Die Überschrift trägt den Aufmacher allein, die
+              Ballast-Leiste darunter ist der Blickfang. Das Herz-Motiv steht
+              als Video auf /kinetakt und wird hier nicht wiederholt. */}
+          <div className="flex max-w-4xl flex-col items-start gap-6">
+              <p className="inline-flex items-center gap-2 rounded-full bg-accent px-3 py-1.5 text-xs font-semibold text-accent-foreground">
+                <span
+                  className="h-2 w-2 shrink-0 rounded-full bg-signal-deep"
+                  aria-hidden="true"
+                />
+                {t.hero.label}
+              </p>
 
-          <nav className="hidden md:flex items-center gap-8">
-            <a
-              href="#features"
-              className="text-sm font-medium text-foreground hover:text-primary transition-colors"
-            >
-              {t.header.features}
-            </a>
-            <a
-              href="#products"
-              className="text-sm font-medium text-foreground hover:text-primary transition-colors"
-            >
-              {t.header.products}
-            </a>
-            <a
-              href="#contact"
-              className="text-sm font-medium text-foreground hover:text-primary transition-colors"
-            >
-              {t.header.contact}
-            </a>
-            <Link
-              href="/motiona"
-              className="text-sm font-medium text-foreground hover:text-primary transition-colors"
-            >
-              {t.motiona.title}
-            </Link>
-            <Link
-              href="/videos"
-              className="text-sm font-medium text-foreground hover:text-primary transition-colors"
-            >
-              {t.videos.title}
-            </Link>
-            <Link
-              href="/playground"
-              className="text-sm font-medium text-foreground hover:text-primary transition-colors"
-            >
-              {t.playground.title}
-            </Link>
-            <Link
-              href="/about"
-              className="text-sm font-medium text-foreground hover:text-primary transition-colors"
-            >
-              {t.about.title}
-            </Link>
-            <a
-              href={t.systemplaner.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 text-sm font-medium text-foreground hover:text-primary transition-colors"
-            >
-              {t.systemplaner.label}
-              <ExternalLink className="h-3 w-3" />
-            </a>
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={() => setLanguage(language === "en" ? "de" : "en")}
-            >
-              {language === "en" ? "DE" : "EN"}
-            </Button>
-          </nav>
-        </div>
-      </header>
-
-      {/* Hero Section - Asymmetric layout with technical illustration */}
-      <section className="relative py-24 md:py-32 overflow-hidden">
-        <div className="container">
-          <div className="grid lg:grid-cols-2 gap-16 items-center">
-            <div className="space-y-8">
-              <div className="section-label text-primary">{t.hero.label}</div>
-
-              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight">
-                {t.hero.title1}
-                <br />
-                {t.hero.title2}
-                <br />
-                <span className="text-primary">{t.hero.title3}</span>
+              <h1 className="text-[36px] leading-[42px] md:text-6xl md:leading-[68px]">
+                {t.hero.title}
               </h1>
 
-              <p className="text-lg text-muted-foreground leading-relaxed max-w-xl">
+              <p className="max-w-2xl text-lg leading-7 text-muted-foreground md:text-xl md:leading-8">
                 {t.hero.description}
               </p>
 
-              <a
-                href={t.systemplaner.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="block group"
-              >
-                <div className="inline-flex items-center gap-4 border border-border rounded-lg px-4 py-3 hover:border-primary transition-colors max-w-xl">
-                  <div className="flex-shrink-0 w-10 h-10 rounded bg-primary/10 flex items-center justify-center">
-                    <ShoppingCart className="h-5 w-5 text-primary" />
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <div className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                      {t.hero.shopBadge}
-                    </div>
-                    <div className="font-bold text-base leading-tight">
-                      {t.systemplaner.label}
-                      <span className="font-normal text-muted-foreground">
-                        {" "}
-                        — {t.hero.shopSubtitle}
-                      </span>
-                    </div>
-                  </div>
-                  <ArrowRight className="h-4 w-4 text-primary flex-shrink-0 group-hover:translate-x-1 transition-transform" />
-                </div>
-              </a>
-
-              <div className="flex flex-wrap gap-4">
-                <a href="#products">
-                  <Button
-                    size="lg"
-                    className="bg-primary hover:bg-primary/90 text-primary-foreground"
-                  >
-                    {t.hero.exploreSolutions}
-                    <ArrowRight className="ml-2 h-4 w-4" />
-                  </Button>
+              <div className="flex flex-wrap items-center gap-4">
+                <Link href="/kinetakt" className={KNOPF_PRIMAER}>
+                  {t.hero.motionaCta}
+                  <ArrowRight className="h-4 w-4" />
+                </Link>
+                <a
+                  href={t.systemplaner.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={KNOPF_SEKUNDAER}
+                >
+                  {t.hero.systemplanerCta}
                 </a>
-                {/* Fuehrte auf eine YouTube-Playlist. Der sichtbarste Knopf
-                    der Seite schickte damit jeden Besucher zu Google, waehrend
-                    der Rest der Website genau das vermeidet — Videos laden
-                    erst nach Klick, Schriften liegen lokal. Die eigene
-                    Videoseite zeigt dasselbe mit Erlaeuterung. */}
-                <Link href="/videos">
-                  <Button size="lg" variant="outline">
-                    <Play className="mr-2 h-4 w-4" />
-                    {t.hero.watchDemo}
-                  </Button>
+                {/* Führte früher auf eine YouTube-Playlist; die eigene
+                    Videoseite zeigt dasselbe, ohne Besucher zu Google zu
+                    schicken. */}
+                <Link
+                  href="/videos"
+                  className="inline-flex min-h-11 items-center gap-1.5 px-2 text-sm font-semibold text-primary hover:underline"
+                >
+                  <PlayCircle className="h-5 w-5" />
+                  {t.hero.watchDemo}
                 </Link>
               </div>
-            </div>
+          </div>
 
-            <div className="relative">
-              <img
-                src="/images/hero-robot-arm.png"
-                alt="Delta Robot Arm with Technical Diagram"
-                className="w-full h-auto"
-                fetchPriority="high"
-                decoding="async"
-              />
-              <div className="absolute bottom-8 right-8 flex gap-4">
-                <div className="bg-background/90 backdrop-blur border border-border rounded px-3 py-2 text-sm font-medium">
-                  <span className="text-primary">●</span> {t.hero.realtime}
-                </div>
-                <div className="bg-background/90 backdrop-blur border border-border rounded px-3 py-2 text-sm font-medium">
-                  <span className="text-accent">●</span> {t.hero.precise}
-                </div>
-              </div>
-            </div>
+          {/* Der Ballast der klassischen SPS, durchgestrichen, und was
+              Kinetakt stattdessen tut */}
+          <div className="mt-10 border-t border-border pt-8">
+            <div className="section-label mb-4">{t.hero.ballastLabel}</div>
+            <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+              {t.hero.ballast.map(punkt => (
+                <li key={punkt.titel} className="flex flex-col gap-1.5">
+                  <span className="text-sm font-semibold text-muted-foreground line-through decoration-signal-deep decoration-2">
+                    {punkt.titel}
+                  </span>
+                  <span className="text-[15px] leading-6">{punkt.text}</span>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </section>
 
-      {/* Trust Strip — substance signals: research grant, GmbH status, R&D investment */}
-      <section className="border-y border-border bg-muted/30">
-        <div className="container py-10">
-          <div className="grid md:grid-cols-3 gap-6">
-            <div className="flex items-start gap-4">
-              <div className="flex-shrink-0 w-11 h-11 rounded bg-primary/10 flex items-center justify-center">
-                <Award className="h-5 w-5 text-primary" />
-              </div>
-              <div className="space-y-1">
-                <div className="font-bold text-base flex items-center gap-2">
-                  {t.trustStrip.research.title}
-                  <img
-                    src="/images/bsfz-logo.png"
-                    alt="BSFZ"
-                    className="h-5 w-auto"
-                    loading="lazy"
-                  />
-                </div>
-                <p className="text-sm text-muted-foreground leading-relaxed">
-                  {t.trustStrip.research.description}
-                </p>
-              </div>
-            </div>
+      {/* ------------------------------------------------ Förderer */}
+      <Foerderleiste />
 
-            <div className="flex items-start gap-4">
-              <div className="flex-shrink-0 w-11 h-11 rounded bg-primary/10 flex items-center justify-center">
-                <Building2 className="h-5 w-5 text-primary" />
-              </div>
-              <div className="space-y-1">
-                <div className="font-bold text-base">
-                  {t.trustStrip.company.title}
-                </div>
-                <p className="text-sm text-muted-foreground leading-relaxed">
-                  {t.trustStrip.company.description}
-                </p>
-              </div>
-            </div>
-
-            <div className="flex items-start gap-4">
-              <div className="flex-shrink-0 w-11 h-11 rounded bg-primary/10 flex items-center justify-center">
-                <FlaskConical className="h-5 w-5 text-primary" />
-              </div>
-              <div className="space-y-1">
-                <div className="font-bold text-base">
-                  {t.trustStrip.investment.title}
-                </div>
-                <p className="text-sm text-muted-foreground leading-relaxed">
-                  {t.trustStrip.investment.description}
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Supporters / Funding Strip */}
-      <section className="border-b border-border bg-background">
-        <div className="container py-12">
-          <div className="section-label text-primary text-center mb-8">
-            {t.supporters.label}
-          </div>
-          <div className="flex flex-wrap items-center justify-center gap-8 md:gap-10">
-            {t.supporters.partners.map(partner => (
-              <div
-                key={partner.name}
-                className="flex items-center justify-center bg-white rounded-xl border-2 border-border hover:border-primary/40 px-8 py-6 h-28 w-64 shadow-md hover:shadow-lg transition-all"
-              >
-                <img
-                  src={partner.logo}
-                  alt={partner.name}
-                  className="max-h-20 max-w-full w-auto object-contain"
-                  loading="lazy"
-                  decoding="async"
-                />
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Use Cases Section */}
-      <section id="features" className="py-24 bg-background scroll-animation">
-        <div className="container">
-          <div className="text-center mb-16 space-y-4">
-            <div className="section-label text-primary">{t.useCases.label}</div>
-            <h2 className="text-4xl md:text-5xl font-bold">
-              {t.useCases.title}
-            </h2>
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              {t.useCases.description}
-            </p>
-          </div>
-
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {t.useCases.cases.map((useCase, index) => (
-              <Card
-                key={index}
-                className="border-border hover:border-primary transition-colors"
-              >
-                <CardContent className="p-6 space-y-3">
-                  <CheckCircle2 className="h-6 w-6 text-primary" />
-                  <h3 className="font-semibold text-lg">{useCase.title}</h3>
-                  <p className="text-sm text-muted-foreground leading-relaxed">
-                    {useCase.description}
-                  </p>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Core Capabilities Section */}
-      <section className="py-24 bg-muted/30 scroll-animation">
-        <div className="container">
-          <div className="text-center mb-16 space-y-4">
-            <div className="section-label text-primary">
-              {t.coreCapabilities.label}
-            </div>
-            <h2 className="text-4xl md:text-5xl font-bold">
-              {t.coreCapabilities.title}
-            </h2>
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              {t.coreCapabilities.description}
-            </p>
-          </div>
-
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {[
-              { icon: Cpu },
-              { icon: Layers },
-              { icon: Zap },
-              { icon: Monitor },
-              { icon: Settings },
-            ].map((item, index) => {
-              const capability = t.coreCapabilities.capabilities[index];
-              return (
-                <div key={index} className="space-y-4">
-                  <div className="w-14 h-14 rounded bg-primary/10 flex items-center justify-center">
-                    <item.icon className="h-6 w-6 text-primary" />
-                  </div>
-                  <h3 className="font-bold text-xl">{capability.title}</h3>
-                  <p className="text-muted-foreground leading-relaxed">
-                    {capability.description}
-                  </p>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* Advanced Capabilities Section */}
-      <section className="py-24 bg-background scroll-animation">
-        <div className="container">
-          <div className="text-center mb-16 space-y-4">
-            <div className="section-label text-primary">
-              {t.advancedCapabilities.label}
-            </div>
-            <h2 className="text-4xl md:text-5xl font-bold">
-              {t.advancedCapabilities.title}
-            </h2>
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              {t.advancedCapabilities.description}
-            </p>
-          </div>
-
-          <div className="mb-16 px-12 relative group">
-            <Carousel
-              className="w-full max-w-5xl mx-auto"
-              opts={{ loop: true }}
-            >
-              <CarouselContent className="-ml-4">
-                {[
-                  "/images/caroussel/Screenshot 2026-02-18 110631.webp",
-                  "/images/caroussel/Screenshot 2026-02-18 110649.webp",
-                  "/images/caroussel/Screenshot 2026-02-18 110808.webp",
-                  "/images/caroussel/Screenshot 2026-02-18 110819.webp",
-                  "/images/caroussel/Screenshot 2026-02-18 110911.webp",
-                  "/images/caroussel/Screenshot 2026-02-18 110919.webp",
-                ].map((imagePath, index) => (
-                  <CarouselItem
-                    key={index}
-                    className="pl-4 basis-full md:basis-1/2 lg:basis-1/3"
-                  >
-                    <div
-                      className="p-1 cursor-pointer"
-                      onClick={() => setSelectedImage(imagePath)}
-                    >
-                      <div className="border border-border rounded-lg shadow-2xl overflow-hidden relative aspect-video">
-                        <img
-                          src={imagePath}
-                          alt={`MotionA Interface Screenshot ${index + 1}`}
-                          className="w-full h-full object-cover transition-transform duration-300 hover:scale-105"
-                          loading="lazy"
-                          decoding="async"
-                        />
-                        <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 hover:opacity-100 transition-opacity duration-300 flex items-end justify-center pb-4">
-                          <span className="text-white font-medium">
-                            Click to Enlarge
-                          </span>
-                        </div>
-                      </div>
-                    </div>
-                  </CarouselItem>
-                ))}
-              </CarouselContent>
-              <CarouselPrevious className="-left-4 lg:-left-12 bg-background/80 hover:bg-primary hover:text-primary-foreground border-primary/20 backdrop-blur-sm" />
-              <CarouselNext className="-right-4 lg:-right-12 bg-background/80 hover:bg-primary hover:text-primary-foreground border-primary/20 backdrop-blur-sm" />
-            </Carousel>
-          </div>
-
-          <Dialog
-            open={!!selectedImage}
-            onOpenChange={open => !open && setSelectedImage(null)}
+      {/* ------------------------------------------------ Einstiegskarten */}
+      <section className="py-16">
+        <div className="container grid items-stretch gap-6 md:grid-cols-2">
+          <Link
+            href="/kinetakt"
+            className="group flex h-full flex-col justify-between gap-6 rounded-xl bg-primary p-6 text-primary-foreground transition-colors duration-150 hover:bg-primary/95 md:p-8"
           >
-            <DialogContent className="sm:max-w-[90vw] max-w-[95vw] max-h-[95vh] w-fit p-0 border-none bg-transparent shadow-none flex justify-center items-center gap-0">
-              <DialogTitle className="sr-only">Enlarged Image</DialogTitle>
-              <DialogDescription className="sr-only">
-                A larger view of the selected screenshot
-              </DialogDescription>
-              {selectedImage && (
-                <div className="relative flex items-center justify-center">
-                  <img
-                    src={selectedImage}
-                    alt="Enlarged view"
-                    className="w-auto h-auto max-w-[90vw] max-h-[90vh] object-contain rounded-lg shadow-2xl ring-1 ring-white/10"
-                    decoding="async"
-                  />
-                </div>
-              )}
-            </DialogContent>
-          </Dialog>
-
-          <div className="grid md:grid-cols-2 gap-8">
-            {[
-              { icon: Activity },
-              { icon: Gauge },
-              { icon: Sparkles },
-              { icon: Search },
-            ].map((item, index) => {
-              const feature = t.advancedCapabilities.features[index];
-              return (
-                <div key={index} className="flex gap-4">
-                  <div className="w-12 h-12 rounded bg-accent/10 flex items-center justify-center flex-shrink-0">
-                    <item.icon className="h-5 w-5 text-accent" />
-                  </div>
-                  <div className="space-y-2">
-                    <h3 className="font-bold text-lg">{feature.title}</h3>
-                    <p className="text-sm text-muted-foreground leading-relaxed">
-                      {feature.description}
-                    </p>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* Versatility Section */}
-      <section className="py-24">
-        <div className="container">
-          <div className="text-center mb-16 space-y-4">
-            <div className="section-label text-primary">
-              {t.versatility.label}
-            </div>
-            <h2 className="text-4xl md:text-5xl font-bold">
-              {t.versatility.title}
-            </h2>
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              {t.versatility.description}
-            </p>
-          </div>
-
-          <div className="mb-12">
-            <img
-              src="/images/robot-types-illustration.webp"
-              alt="Robot Types: SCARA, Delta, Gantry, Cobot, Custom"
-              className="w-full h-auto"
-              loading="lazy"
-              decoding="async"
-            />
-          </div>
-
-          <div className="grid md:grid-cols-2 lg:grid-cols-5 gap-6">
-            {t.versatility.robots.map((robot, index) => (
-              <div key={index} className="space-y-3">
-                <h3 className="font-bold text-base">{robot.title}</h3>
-                <p className="text-sm text-muted-foreground leading-relaxed">
-                  {robot.description}
-                </p>
+            <div className="flex flex-col gap-4">
+              <div className="flex items-center justify-between gap-4">
+                <span className="rounded-full bg-primary-foreground/10 px-3 py-1 font-mono text-[13px] text-signal">
+                  {t.einstieg.motionaMarke}
+                </span>
+                <ArrowUpRight className="h-5 w-5 text-signal" />
               </div>
-            ))}
-          </div>
+              <h2 className="text-[26px] leading-8 text-primary-foreground md:text-[34px] md:leading-[42px]">
+                {t.einstieg.motionaTitel}
+              </h2>
+              <p className="text-[15px] leading-6 text-accent">
+                {t.motiona.kernsatz}
+              </p>
+            </div>
+            <div className="flex items-center justify-between border-t border-signal/30 pt-4 text-sm font-semibold text-signal">
+              {t.einstieg.motionaLink}
+              <ArrowRight className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-1" />
+            </div>
+          </Link>
+
+          <a
+            href={t.systemplaner.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group flex h-full flex-col justify-between gap-6 rounded-xl border border-border bg-card p-6 transition-colors duration-150 hover:border-primary md:p-8"
+          >
+            <div className="flex flex-col gap-4">
+              <div className="flex items-center justify-between gap-4">
+                <span className="min-w-0 truncate rounded-full bg-accent px-3 py-1 font-mono text-[13px] text-primary">
+                  systems.duebon-engineering.de
+                </span>
+                <ArrowUpRight className="h-5 w-5 shrink-0 text-primary" />
+              </div>
+              <h2 className="text-[26px] leading-8 md:text-[34px] md:leading-[42px]">
+                {t.einstieg.planerTitel}
+              </h2>
+              <p className="text-[15px] leading-6 text-muted-foreground">
+                {t.hero.shopBadge} — {t.hero.shopSubtitle}
+              </p>
+            </div>
+            <div className="flex items-center justify-between border-t border-border pt-4 text-sm font-semibold text-primary">
+              {t.einstieg.planerLink}
+              <ExternalLink className="h-4 w-4" />
+            </div>
+          </a>
         </div>
       </section>
 
-      {/* Engineering Expertise Section */}
-      <section className="py-24 bg-muted/30 scroll-animation">
-        <div className="container">
-          <div className="text-center mb-16 space-y-4">
-            <div className="section-label text-primary">
-              {t.expertise.label}
-            </div>
-            <h2 className="text-4xl md:text-5xl font-bold">
-              {t.expertise.title}
-            </h2>
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              {t.expertise.description}
-            </p>
-          </div>
-
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {[
-              { icon: ShieldCheck },
-              { icon: Server },
-              { icon: CircuitBoard },
-              { icon: Gauge },
-              { icon: Network },
-              { icon: Radio },
-            ].map((item, index) => {
-              const area = t.expertise.areas[index];
-              const featured = index < 2;
-              return (
-                <Card
-                  key={index}
-                  className={`transition-colors ${featured ? "border-2 border-primary" : "border-border hover:border-primary"}`}
-                >
-                  <CardContent className="p-6 space-y-3 h-full flex flex-col">
-                    <div className="flex items-center justify-between">
-                      <div className="w-12 h-12 rounded bg-primary/10 flex items-center justify-center">
-                        <item.icon className="h-6 w-6 text-primary" />
-                      </div>
+      {/* ------------------------------------------------ Leistungen */}
+      <Abschnitt id="leistungen" weiss>
+        <div className="scroll-animation">
+          <Kopf
+            label={t.expertise.label}
+            title={t.expertise.title}
+            description={t.expertise.description}
+          />
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {[ShieldCheck, Server, CircuitBoard, Gauge, Network, Radio].map(
+              (icon, index) => {
+                const area = t.expertise.areas[index];
+                return (
+                  <article
+                    key={index}
+                    className={`${KARTE} flex h-full flex-col gap-2 bg-background p-6`}
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <Symbol icon={icon} />
                       {area.tag && (
-                        <span className="text-xs font-semibold uppercase tracking-wider text-primary bg-primary/10 rounded-full px-3 py-1">
+                        <span className="rounded-full bg-accent px-3 py-1 text-xs font-semibold uppercase tracking-wider text-accent-foreground">
                           {area.tag}
                         </span>
                       )}
                     </div>
-                    <h3 className="font-bold text-lg">{area.title}</h3>
-                    <p className="text-sm text-muted-foreground leading-relaxed">
+                    <h3 className="mt-1 text-xl">{area.title}</h3>
+                    <p className="text-[15px] leading-6 text-muted-foreground">
                       {area.description}
                     </p>
-                  </CardContent>
-                </Card>
+                  </article>
+                );
+              }
+            )}
+          </div>
+        </div>
+      </Abschnitt>
+
+      {/* ------------------------------------------------ Produkte */}
+      <Abschnitt id="products">
+        <div className="scroll-animation">
+          <Kopf
+            label={t.productsHub.label}
+            title={t.productsHub.title}
+            description={t.productsHub.description}
+          />
+          <div className="grid gap-6 md:grid-cols-3">
+            {t.productsHub.products.map(product => {
+              // Nur lokal gehostete Bilder: products.ts nennt teils Squarespace-
+              // Adressen, die würden ohne Einwilligung von einem fremden
+              // Server laden.
+              const bild = getProductBySlug(product.id)?.images.find(b =>
+                b.url.startsWith("/")
+              );
+              return (
+                /* Jedes Produkt im Hub hat eine eigene Seite. */
+                <Link
+                  key={product.id}
+                  href={`/product/${product.id}`}
+                  className={`${KARTE} group flex h-full flex-col overflow-hidden bg-card transition-colors duration-150 hover:border-primary`}
+                >
+                  {bild && (
+                    <div className="border-b border-border bg-muted p-4">
+                      <img
+                        src={bild.url}
+                        alt={bild.alt}
+                        className="aspect-[4/3] w-full rounded-lg bg-white object-contain"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </div>
+                  )}
+                  <div className="flex flex-1 flex-col gap-2 p-6">
+                    <span className="self-start rounded-full bg-accent px-3 py-1 text-xs font-semibold text-accent-foreground">
+                      {product.category}
+                    </span>
+                    <h3 className="text-xl">{product.name}</h3>
+                    <p className="text-[13px] leading-5 text-muted-foreground">
+                      {product.description}
+                    </p>
+                  </div>
+                  <div className="flex items-center gap-1.5 border-t border-border px-6 py-4 text-sm font-semibold text-primary">
+                    {t.productsHub.learnMore}
+                    <ArrowRight className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-1" />
+                  </div>
+                </Link>
               );
             })}
           </div>
         </div>
-      </section>
+      </Abschnitt>
 
-      {/* Resources Section */}
-      <section className="py-24 bg-muted/30 scroll-animation">
-        <div className="container">
-          <div className="text-center mb-16 space-y-4">
-            <div className="section-label text-primary">
-              {t.resources.label}
-            </div>
-            <h2 className="text-4xl md:text-5xl font-bold">
-              {t.resources.title}
-            </h2>
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              {t.resources.description}
-            </p>
-          </div>
-
-          <div className="grid md:grid-cols-3 gap-8">
-            {[
-              {
-                ...t.resources.items[0],
-                url: "https://www.industrielle-automation.net/motion-control-neu-gedacht/",
-              },
-              {
-                ...t.resources.items[1],
-                url: PLAYLIST,
-              },
-              {
-                ...t.resources.items[2],
-                url: t.rbtx.produkt,
-              },
-            ].map((resource, index) => (
-              <Card
-                key={index}
-                className="border-border hover:border-primary transition-colors"
-              >
-                <CardContent className="p-6 space-y-4">
-                  <div>
-                    <h3 className="font-bold text-lg mb-1">{resource.title}</h3>
-                    <p className="text-sm font-medium text-primary">
-                      {resource.subtitle}
-                    </p>
-                  </div>
-                  <p className="text-sm text-muted-foreground leading-relaxed">
-                    {resource.description}
-                  </p>
-                  <a
-                    href={resource.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="block"
-                  >
-                    <Button variant="outline" className="w-full">
-                      {resource.cta}
-                      <ExternalLink className="ml-2 h-3 w-3" />
-                    </Button>
-                  </a>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-
-          <div className="text-center mt-12">
-            {/* Fuehrte auf eine Confluence-Seite hinter einer Zugriffssperre.
-                Auf RBTX steht ein gepflegter Preis. */}
-            <a href={t.rbtx.produkt} target="_blank" rel="noopener noreferrer">
-              <Button
-                size="lg"
-                className="bg-primary hover:bg-primary/90 text-primary-foreground"
-              >
-                {t.resources.viewPricing}
-              </Button>
-            </a>
-          </div>
-        </div>
-      </section>
-
-      {/* Products Hub Section */}
-      <section id="products" className="py-24 bg-background scroll-animation">
-        <div className="container">
-          <div className="text-center mb-16 space-y-4">
-            <div className="section-label text-primary">
-              {t.productsHub.label}
-            </div>
-            <h2 className="text-4xl md:text-5xl font-bold">
-              {t.productsHub.title}
-            </h2>
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              {t.productsHub.description}
-            </p>
-          </div>
-
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {t.productsHub.products.map((product, index) => (
-              <Card
-                key={product.id}
-                className="hover:shadow-lg transition-shadow duration-300"
-              >
-                <CardContent className="p-6 space-y-4 h-full flex flex-col">
-                  <div className="flex-1">
-                    <div className="inline-block px-3 py-1 bg-primary/10 rounded-full mb-3">
-                      <span className="text-xs font-semibold text-primary">
-                        {product.category}
-                      </span>
-                    </div>
-                    <h3 className="font-bold text-lg mb-2">{product.name}</h3>
-                    <p className="text-sm text-muted-foreground leading-relaxed">
-                      {product.description}
-                    </p>
-                  </div>
-                  {/* Jedes Produkt im Hub hat eine eigene Seite. Hier stand
-                      eine Verzweigung mit einem Confluence-Zweig fuer den Fall,
-                      dass eines keine hat — der Fall trat nie ein. */}
-                  <Link href={`/product/${product.id}`}>
-                    <Button
-                      variant="ghost"
-                      size="sm"
-                      className="w-full text-primary hover:bg-primary/10"
-                    >
-                      {t.productsHub.learnMore}
-                      <ArrowRight className="ml-2 h-4 w-4" />
-                    </Button>
-                  </Link>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Contact Section */}
-      <section id="contact" className="py-24 bg-muted/30 scroll-animation">
-        <div className="container">
-          <div className="text-center mb-16 space-y-4">
-            <div className="section-label text-primary">{t.contact.label}</div>
-            <h2 className="text-4xl md:text-5xl font-bold">
+      {/* ------------------------------------------------ Kontakt, dunkelgrün */}
+      <section
+        id="contact"
+        className="scroll-mt-16 bg-primary py-16 text-primary-foreground"
+      >
+        <div className="container grid items-center gap-8 lg:grid-cols-12">
+          <div className="flex flex-col gap-4 lg:col-span-7">
+            <div className="section-label text-signal">{t.contact.label}</div>
+            <h2 className="text-[26px] leading-8 text-primary-foreground md:text-[34px] md:leading-[42px]">
               {t.contact.title}
             </h2>
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+            <p className="max-w-prose text-[15px] leading-6 text-accent">
               {t.contact.description}
             </p>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-8 max-w-4xl mx-auto">
-            <Card>
-              <CardContent className="p-6 space-y-3 text-center">
-                <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mx-auto">
-                  <MapPin className="h-5 w-5 text-primary" />
-                </div>
-                <h3 className="font-bold">{t.contact.address.title}</h3>
-                <p className="text-sm text-muted-foreground">
-                  {t.contact.address.street}
-                  <br />
-                  {t.contact.address.city}
-                  <br />
+          <address className="flex flex-col gap-4 rounded-xl border border-primary-foreground/15 bg-black/15 p-6 not-italic md:p-8 lg:col-span-5">
+            <div className="flex items-start gap-3">
+              <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-signal" />
+              <div>
+                <span className="block text-xs font-semibold text-primary-foreground/70">
+                  {t.contact.address.title}
+                </span>
+                <span className="text-[15px] leading-6">
+                  {t.contact.address.street}, {t.contact.address.city},{" "}
                   {t.contact.address.country}
-                </p>
-              </CardContent>
-            </Card>
-
-            <Card>
-              <CardContent className="p-6 space-y-3 text-center">
-                <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mx-auto">
-                  <Phone className="h-5 w-5 text-primary" />
-                </div>
-                <h3 className="font-bold">{t.contact.phone.title}</h3>
+                </span>
+              </div>
+            </div>
+            <div className="flex items-start gap-3">
+              <Phone className="mt-0.5 h-5 w-5 shrink-0 text-signal" />
+              <div>
+                <span className="block text-xs font-semibold text-primary-foreground/70">
+                  {t.contact.phone.title}
+                </span>
                 <a
                   href="tel:+4970711384161"
-                  className="text-sm text-primary hover:underline block"
+                  className="font-mono text-[13px] hover:underline"
                 >
                   {t.contact.phone.number}
                 </a>
-              </CardContent>
-            </Card>
-
-            <Card>
-              <CardContent className="p-6 space-y-3 text-center">
-                <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mx-auto">
-                  <Mail className="h-5 w-5 text-primary" />
-                </div>
-                <h3 className="font-bold">{t.contact.email.title}</h3>
-                <a
-                  href="mailto:mail@duebon-engineering.de"
-                  className="text-sm text-primary hover:underline block"
-                >
-                  {t.contact.email.address}
-                </a>
-              </CardContent>
-            </Card>
-          </div>
+              </div>
+            </div>
+            <a
+              href="mailto:mail@duebon-engineering.de"
+              className={`${KNOPF} mt-2 w-full bg-signal text-accent-foreground hover:bg-accent`}
+              aria-label={`${t.contact.email.title}: ${t.contact.email.address}`}
+            >
+              <Mail className="h-4 w-4 shrink-0" />
+              <span className="min-w-0 break-all">
+                {t.contact.email.address}
+              </span>
+            </a>
+          </address>
         </div>
       </section>
-
-      {/* Footer */}
-      <footer className="bg-primary text-primary-foreground py-16">
-        <div className="container">
-          <div className="grid md:grid-cols-4 gap-12 mb-12">
-            <div className="space-y-4">
-              <img
-                src="/images/dubon-logo.png"
-                alt="Dübon Engineering"
-                className="h-10"
-                loading="lazy"
-                decoding="async"
-              />
-              <p className="text-sm opacity-80">{t.footer.tagline}</p>
-            </div>
-
-            <div>
-              <h4 className="font-bold mb-4 text-sm">{t.footer.products}</h4>
-              <ul className="space-y-2 text-sm opacity-80">
-                <li>
-                  <Link
-                    href="/videos"
-                    className="hover:opacity-100 transition-opacity"
-                  >
-                    {t.footer.productLinks.software}
-                  </Link>
-                </li>
-                <li>
-                  <a
-                    href={t.rbtx.produkt}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="hover:opacity-100 transition-opacity"
-                  >
-                    {t.footer.productLinks.spark}
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href={t.rbtx.produkt}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="hover:opacity-100 transition-opacity"
-                  >
-                    {t.footer.productLinks.pricing}
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href={t.systemplaner.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="hover:opacity-100 transition-opacity"
-                  >
-                    {t.systemplaner.hinweis}
-                  </a>
-                </li>
-              </ul>
-            </div>
-
-            <div>
-              <h4 className="font-bold mb-4 text-sm">{t.footer.resources}</h4>
-              <ul className="space-y-2 text-sm opacity-80">
-                <li>
-                  <a
-                    href={PLAYLIST}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="hover:opacity-100 transition-opacity"
-                  >
-                    {t.footer.resourceLinks.youtube}
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="https://www.industrielle-automation.net/motion-control-neu-gedacht/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="hover:opacity-100 transition-opacity"
-                  >
-                    {t.footer.resourceLinks.article}
-                  </a>
-                </li>
-              </ul>
-            </div>
-
-            <div>
-              <h4 className="font-bold mb-4 text-sm">{t.contact.label}</h4>
-              <ul className="space-y-2 text-sm opacity-80">
-                <li>{t.contact.address.street}</li>
-                <li>{t.contact.address.city}</li>
-                <li>{t.contact.address.country}</li>
-              </ul>
-            </div>
-          </div>
-
-          <div className="border-t border-primary-foreground/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-sm opacity-80">
-            <p>{t.footer.copyright}</p>
-            <div className="flex items-center gap-4">
-              <Link
-                href="/about"
-                className="hover:opacity-100 transition-opacity"
-              >
-                {t.about.title}
-              </Link>
-              <span>|</span>
-              <Link
-                href="/motiona"
-                className="hover:opacity-100 transition-opacity"
-              >
-                {t.motiona.title}
-              </Link>
-              <span>|</span>
-              <Link
-                href="/videos"
-                className="hover:opacity-100 transition-opacity"
-              >
-                {t.videos.title}
-              </Link>
-              <span>|</span>
-              <Link
-                href="/playground"
-                className="hover:opacity-100 transition-opacity"
-              >
-                {t.playground.title}
-              </Link>
-              <span>|</span>
-              <Link
-                href="/imprint"
-                className="hover:opacity-100 transition-opacity"
-              >
-                {t.footer.imprint}
-              </Link>
-              <span>|</span>
-              <Link
-                href="/privacy"
-                className="hover:opacity-100 transition-opacity"
-              >
-                {language === "de" ? "Datenschutz" : "Privacy Policy"}
-              </Link>
-              <span>|</span>
-              <p>{t.footer.footerAddress}</p>
-            </div>
-          </div>
-        </div>
-      </footer>
-    </div>
+    </SeitenRahmen>
   );
 }

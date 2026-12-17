@@ -1,4 +1,5 @@
 import { useState } from "react";
+import SeitenRahmen from '@/components/SeitenRahmen';
 import { useLanguage } from "@/contexts/LanguageContext";
 import { privacyContent } from "@/lib/privacy-translations";
 import { einwilligungWiderrufen } from "@/lib/analytics";
@@ -11,13 +12,11 @@ export default function PrivacyPolicy() {
   const [widerrufen, setWiderrufen] = useState(false);
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-slate-50 to-white">
-      {/* Header Spacing */}
-      <div className="h-20" />
+    <SeitenRahmen>
 
       {/* Main Content */}
-      <div className="container max-w-5xl py-16 px-4">
-        <h1 className="text-4xl font-bold text-slate-900 mb-8">
+      <div className="container max-w-5xl py-12 md:py-16">
+        <h1 className="mb-8 text-[32px] leading-[38px] md:text-5xl md:leading-[54px]">
           {content.title}
         </h1>
 
@@ -26,7 +25,7 @@ export default function PrivacyPolicy() {
           {content.intro.map((paragraph, index) => (
             <p
               key={index}
-              className={`text-slate-700 leading-relaxed ${index === 0 ? "text-lg" : ""}`}
+              className={`text-muted-foreground leading-relaxed ${index === 0 ? "text-lg" : ""}`}
             >
               {paragraph}
             </p>
@@ -35,22 +34,22 @@ export default function PrivacyPolicy() {
 
         {/* Section 1: Definitions */}
         <section className="mb-12">
-          <h2 className="text-2xl font-semibold text-slate-800 mb-4 pb-2 border-b-2 border-teal-600">
+          <h2 className="text-2xl font-semibold text-foreground mb-4 pb-2 border-b-2 border-primary">
             1. {content.sections.definitions.title}
           </h2>
-          <p className="text-slate-700 mb-4">
+          <p className="text-muted-foreground mb-4">
             {content.sections.definitions.intro}
           </p>
-          <p className="text-slate-700 mb-6">
+          <p className="text-muted-foreground mb-6">
             {content.sections.definitions.terms}
           </p>
 
           <div className="space-y-6 pl-4">
             <div>
-              <h3 className="font-semibold text-slate-800 mb-2">
+              <h3 className="font-semibold text-foreground mb-2">
                 {content.terms.personalData}
               </h3>
-              <p className="text-slate-700">
+              <p className="text-muted-foreground">
                 Personal data means any information relating to an identified or
                 identifiable natural person ("data subject"). An identifiable
                 natural person is one who can be identified, directly or
@@ -63,10 +62,10 @@ export default function PrivacyPolicy() {
             </div>
 
             <div>
-              <h3 className="font-semibold text-slate-800 mb-2">
+              <h3 className="font-semibold text-foreground mb-2">
                 {content.terms.dataSubject}
               </h3>
-              <p className="text-slate-700">
+              <p className="text-muted-foreground">
                 Data subject is any identified or identifiable natural person,
                 whose personal data is processed by the controller responsible
                 for the processing.
@@ -74,10 +73,10 @@ export default function PrivacyPolicy() {
             </div>
 
             <div>
-              <h3 className="font-semibold text-slate-800 mb-2">
+              <h3 className="font-semibold text-foreground mb-2">
                 {content.terms.processing}
               </h3>
-              <p className="text-slate-700">
+              <p className="text-muted-foreground">
                 Processing is any operation or set of operations which is
                 performed on personal data or on sets of personal data, whether
                 or not by automated means, such as collection, recording,
@@ -89,20 +88,20 @@ export default function PrivacyPolicy() {
             </div>
 
             <div>
-              <h3 className="font-semibold text-slate-800 mb-2">
+              <h3 className="font-semibold text-foreground mb-2">
                 {content.terms.restriction}
               </h3>
-              <p className="text-slate-700">
+              <p className="text-muted-foreground">
                 Restriction of processing is the marking of stored personal data
                 with the aim of limiting their processing in the future.
               </p>
             </div>
 
             <div>
-              <h3 className="font-semibold text-slate-800 mb-2">
+              <h3 className="font-semibold text-foreground mb-2">
                 {content.terms.profiling}
               </h3>
-              <p className="text-slate-700">
+              <p className="text-muted-foreground">
                 Profiling means any form of automated processing of personal
                 data consisting of the use of personal data to evaluate certain
                 personal aspects relating to a natural person, in particular to
@@ -114,10 +113,10 @@ export default function PrivacyPolicy() {
             </div>
 
             <div>
-              <h3 className="font-semibold text-slate-800 mb-2">
+              <h3 className="font-semibold text-foreground mb-2">
                 {content.terms.pseudonymisation}
               </h3>
-              <p className="text-slate-700">
+              <p className="text-muted-foreground">
                 Pseudonymisation is the processing of personal data in such a
                 manner that the personal data can no longer be attributed to a
                 specific data subject without the use of additional information,
@@ -129,10 +128,10 @@ export default function PrivacyPolicy() {
             </div>
 
             <div>
-              <h3 className="font-semibold text-slate-800 mb-2">
+              <h3 className="font-semibold text-foreground mb-2">
                 {content.terms.controller}
               </h3>
-              <p className="text-slate-700">
+              <p className="text-muted-foreground">
                 Controller or controller responsible for the processing is the
                 natural or legal person, public authority, agency or other body
                 which, alone or jointly with others, determines the purposes and
@@ -144,10 +143,10 @@ export default function PrivacyPolicy() {
             </div>
 
             <div>
-              <h3 className="font-semibold text-slate-800 mb-2">
+              <h3 className="font-semibold text-foreground mb-2">
                 {content.terms.processor}
               </h3>
-              <p className="text-slate-700">
+              <p className="text-muted-foreground">
                 Processor is a natural or legal person, public authority, agency
                 or other body which processes personal data on behalf of the
                 controller.
@@ -155,10 +154,10 @@ export default function PrivacyPolicy() {
             </div>
 
             <div>
-              <h3 className="font-semibold text-slate-800 mb-2">
+              <h3 className="font-semibold text-foreground mb-2">
                 {content.terms.recipient}
               </h3>
-              <p className="text-slate-700">
+              <p className="text-muted-foreground">
                 Recipient is a natural or legal person, public authority, agency
                 or another body, to which the personal data are disclosed,
                 whether a third party or not. However, public authorities which
@@ -172,10 +171,10 @@ export default function PrivacyPolicy() {
             </div>
 
             <div>
-              <h3 className="font-semibold text-slate-800 mb-2">
+              <h3 className="font-semibold text-foreground mb-2">
                 {content.terms.thirdParty}
               </h3>
-              <p className="text-slate-700">
+              <p className="text-muted-foreground">
                 Third party is a natural or legal person, public authority,
                 agency or body other than the data subject, controller,
                 processor and persons who, under the direct authority of the
@@ -185,10 +184,10 @@ export default function PrivacyPolicy() {
             </div>
 
             <div>
-              <h3 className="font-semibold text-slate-800 mb-2">
+              <h3 className="font-semibold text-foreground mb-2">
                 {content.terms.consent}
               </h3>
-              <p className="text-slate-700">
+              <p className="text-muted-foreground">
                 Consent of the data subject is any freely given, specific,
                 informed and unambiguous indication of the data subject's wishes
                 by which he or she, by a statement or by a clear affirmative
@@ -201,38 +200,38 @@ export default function PrivacyPolicy() {
 
         {/* Section 2: Controller Information */}
         <section className="mb-12">
-          <h2 className="text-2xl font-semibold text-slate-800 mb-4 pb-2 border-b-2 border-teal-600">
+          <h2 className="text-2xl font-semibold text-foreground mb-4 pb-2 border-b-2 border-primary">
             2. {content.sections.controller.title}
           </h2>
-          <p className="text-slate-700 mb-4">
+          <p className="text-muted-foreground mb-4">
             {content.sections.controller.intro}
           </p>
-          <div className="bg-slate-50 p-6 rounded-lg space-y-2">
-            <p className="font-semibold text-slate-900">
+          <div className="bg-muted p-6 rounded-lg space-y-2">
+            <p className="font-semibold text-foreground">
               Dübon Engineering GmbH
             </p>
-            <p className="text-slate-700">Teichäcker 4</p>
-            <p className="text-slate-700">72127 Kusterdingen</p>
-            <p className="text-slate-700">Deutschland</p>
-            <p className="text-slate-700 mt-4">
+            <p className="text-muted-foreground">Teichäcker 4</p>
+            <p className="text-muted-foreground">72127 Kusterdingen</p>
+            <p className="text-muted-foreground">Deutschland</p>
+            <p className="text-muted-foreground mt-4">
               <span className="font-semibold">Phone:</span> +4970711384161
             </p>
-            <p className="text-slate-700">
+            <p className="text-muted-foreground">
               <span className="font-semibold">Email:</span>{" "}
               <a
                 href="mailto:mail@duebon-engineering.de"
-                className="text-teal-600 hover:text-teal-700"
+                className="text-primary hover:text-primary/80"
               >
                 mail@duebon-engineering.de
               </a>
             </p>
-            <p className="text-slate-700">
+            <p className="text-muted-foreground">
               <span className="font-semibold">Website:</span>{" "}
               <a
                 href="https://www.duebon-engineering.de"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-teal-600 hover:text-teal-700"
+                className="text-primary hover:text-primary/80"
               >
                 www.duebon-engineering.de
               </a>
@@ -242,10 +241,10 @@ export default function PrivacyPolicy() {
 
         {/* Section 3: Collection of general data */}
         <section className="mb-12">
-          <h2 className="text-2xl font-semibold text-slate-800 mb-4 pb-2 border-b-2 border-teal-600">
+          <h2 className="text-2xl font-semibold text-foreground mb-4 pb-2 border-b-2 border-primary">
             3. {content.sections.collection.title}
           </h2>
-          <p className="text-slate-700 mb-4 leading-relaxed">
+          <p className="text-muted-foreground mb-4 leading-relaxed">
             The website of the Dübon Engineering GmbH collects a series of
             general data and information when a data subject or automated system
             calls up the website. This general data and information are stored
@@ -259,7 +258,7 @@ export default function PrivacyPolicy() {
             that may be used in the event of attacks on our information
             technology systems.
           </p>
-          <p className="text-slate-700 leading-relaxed">
+          <p className="text-muted-foreground leading-relaxed">
             When using these general data and information, the Dübon Engineering
             GmbH does not draw any conclusions about the data subject. Rather,
             this information is needed to (1) deliver the content of our website
@@ -279,10 +278,10 @@ export default function PrivacyPolicy() {
 
         {/* Section 4: Contact possibility */}
         <section className="mb-12">
-          <h2 className="text-2xl font-semibold text-slate-800 mb-4 pb-2 border-b-2 border-teal-600">
+          <h2 className="text-2xl font-semibold text-foreground mb-4 pb-2 border-b-2 border-primary">
             4. {content.sections.contact.title}
           </h2>
-          <p className="text-slate-700 leading-relaxed">
+          <p className="text-muted-foreground leading-relaxed">
             The website of the Dübon Engineering GmbH contains information that
             enables a quick electronic contact to our enterprise, as well as
             direct communication with us, which also includes a general address
@@ -295,7 +294,7 @@ export default function PrivacyPolicy() {
             this personal data to third parties.
           </p>
           {/* Playground: eigenes Formular, postet an PLAYGROUND_ORIGIN/link */}
-          <p className="mt-4 text-slate-700 leading-relaxed">
+          <p className="mt-4 text-muted-foreground leading-relaxed">
             {content.sections.contact.playground[0]}{" "}
             {new URL(PLAYGROUND_ORIGIN).host}
             {content.sections.contact.playground[1]}{" "}
@@ -303,7 +302,7 @@ export default function PrivacyPolicy() {
               href={`${PLAYGROUND_ORIGIN}/datenschutz`}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-teal-600 hover:text-teal-700"
+              className="text-primary hover:text-primary/80"
             >
               {content.sections.contact.playground[2]}
             </a>
@@ -313,17 +312,17 @@ export default function PrivacyPolicy() {
 
         {/* Section 5: Routine erasure */}
         <section className="mb-12">
-          <h2 className="text-2xl font-semibold text-slate-800 mb-4 pb-2 border-b-2 border-teal-600">
+          <h2 className="text-2xl font-semibold text-foreground mb-4 pb-2 border-b-2 border-primary">
             5. {content.sections.erasure.title}
           </h2>
-          <p className="text-slate-700 mb-4 leading-relaxed">
+          <p className="text-muted-foreground mb-4 leading-relaxed">
             The data controller shall process and store the personal data of the
             data subject only for the period necessary to achieve the purpose of
             storage, or as far as this is granted by the European legislator or
             other legislators in laws or regulations to which the controller is
             subject to.
           </p>
-          <p className="text-slate-700 leading-relaxed">
+          <p className="text-muted-foreground leading-relaxed">
             If the storage purpose is not applicable, or if a storage period
             prescribed by the European legislator or another competent
             legislator expires, the personal data are routinely blocked or
@@ -333,16 +332,16 @@ export default function PrivacyPolicy() {
 
         {/* Section 6: Rights of the data subject */}
         <section className="mb-12">
-          <h2 className="text-2xl font-semibold text-slate-800 mb-4 pb-2 border-b-2 border-teal-600">
+          <h2 className="text-2xl font-semibold text-foreground mb-4 pb-2 border-b-2 border-primary">
             6. {content.sections.rights.title}
           </h2>
 
           <div className="space-y-6 pl-4">
             <div>
-              <h3 className="font-semibold text-slate-800 mb-2">
+              <h3 className="font-semibold text-foreground mb-2">
                 {content.rightsTerms.confirmation}
               </h3>
-              <p className="text-slate-700">
+              <p className="text-muted-foreground">
                 Each data subject shall have the right granted by the European
                 legislator to obtain from the controller the confirmation as to
                 whether or not personal data concerning him or her are being
@@ -353,10 +352,10 @@ export default function PrivacyPolicy() {
             </div>
 
             <div>
-              <h3 className="font-semibold text-slate-800 mb-2">
+              <h3 className="font-semibold text-foreground mb-2">
                 {content.rightsTerms.access}
               </h3>
-              <p className="text-slate-700 mb-3">
+              <p className="text-muted-foreground mb-3">
                 Each data subject shall have the right granted by the European
                 legislator to obtain from the controller free information about
                 his or her personal data stored at any time and a copy of this
@@ -364,7 +363,7 @@ export default function PrivacyPolicy() {
                 regulations grant the data subject access to the following
                 information:
               </p>
-              <ul className="list-disc list-inside space-y-2 text-slate-700 mb-3">
+              <ul className="list-disc list-inside space-y-2 text-muted-foreground mb-3">
                 <li>the purposes of the processing;</li>
                 <li>the categories of personal data concerned;</li>
                 <li>
@@ -392,7 +391,7 @@ export default function PrivacyPolicy() {
                   profiling.
                 </li>
               </ul>
-              <p className="text-slate-700">
+              <p className="text-muted-foreground">
                 If a data subject wishes to avail himself of this right of
                 access, he or she may, at any time, contact any employee of the
                 controller.
@@ -400,10 +399,10 @@ export default function PrivacyPolicy() {
             </div>
 
             <div>
-              <h3 className="font-semibold text-slate-800 mb-2">
+              <h3 className="font-semibold text-foreground mb-2">
                 {content.rightsTerms.rectification}
               </h3>
-              <p className="text-slate-700">
+              <p className="text-muted-foreground">
                 Each data subject shall have the right granted by the European
                 legislator to obtain from the controller without undue delay the
                 rectification of inaccurate personal data concerning him or her.
@@ -415,16 +414,16 @@ export default function PrivacyPolicy() {
             </div>
 
             <div>
-              <h3 className="font-semibold text-slate-800 mb-2">
+              <h3 className="font-semibold text-foreground mb-2">
                 {content.rightsTerms.erasure}
               </h3>
-              <p className="text-slate-700 mb-3">
+              <p className="text-muted-foreground mb-3">
                 Each data subject shall have the right granted by the European
                 legislator to obtain from the controller the erasure of personal
                 data concerning him or her without undue delay, where one of the
                 following grounds applies:
               </p>
-              <ul className="list-disc list-inside space-y-2 text-slate-700">
+              <ul className="list-disc list-inside space-y-2 text-muted-foreground">
                 <li>
                   The personal data are no longer necessary in relation to the
                   purposes for which they were collected;
@@ -446,14 +445,14 @@ export default function PrivacyPolicy() {
             </div>
 
             <div>
-              <h3 className="font-semibold text-slate-800 mb-2">
+              <h3 className="font-semibold text-foreground mb-2">
                 {content.rightsTerms.restriction}
               </h3>
-              <p className="text-slate-700 mb-3">
+              <p className="text-muted-foreground mb-3">
                 Each data subject shall have the right to obtain restriction of
                 processing where one of the following applies:
               </p>
-              <ul className="list-disc list-inside space-y-2 text-slate-700">
+              <ul className="list-disc list-inside space-y-2 text-muted-foreground">
                 <li>
                   The accuracy of the personal data is contested by the data
                   subject;
@@ -474,10 +473,10 @@ export default function PrivacyPolicy() {
             </div>
 
             <div>
-              <h3 className="font-semibold text-slate-800 mb-2">
+              <h3 className="font-semibold text-foreground mb-2">
                 {content.rightsTerms.portability}
               </h3>
-              <p className="text-slate-700">
+              <p className="text-muted-foreground">
                 Each data subject shall have the right to receive the personal
                 data concerning him or her in a structured, commonly used and
                 machine-readable format, and have the right to transmit those
@@ -488,10 +487,10 @@ export default function PrivacyPolicy() {
             </div>
 
             <div>
-              <h3 className="font-semibold text-slate-800 mb-2">
+              <h3 className="font-semibold text-foreground mb-2">
                 {content.rightsTerms.object}
               </h3>
-              <p className="text-slate-700 mb-3">
+              <p className="text-muted-foreground mb-3">
                 Each data subject shall have the right to object, on grounds
                 relating to his or her particular situation, at any time, to
                 processing of personal data concerning him or her. The Dübon
@@ -500,7 +499,7 @@ export default function PrivacyPolicy() {
                 processing which override the interests, rights and freedoms of
                 the data subject.
               </p>
-              <p className="text-slate-700">
+              <p className="text-muted-foreground">
                 If the Dübon Engineering GmbH processes personal data for direct
                 marketing purposes, the data subject shall have the right to
                 object at any time to such processing.
@@ -508,10 +507,10 @@ export default function PrivacyPolicy() {
             </div>
 
             <div>
-              <h3 className="font-semibold text-slate-800 mb-2">
+              <h3 className="font-semibold text-foreground mb-2">
                 {content.rightsTerms.automated}
               </h3>
-              <p className="text-slate-700">
+              <p className="text-muted-foreground">
                 Each data subject shall have the right not to be subject to a
                 decision based solely on automated processing, including
                 profiling, which produces legal effects concerning him or her,
@@ -522,10 +521,10 @@ export default function PrivacyPolicy() {
             </div>
 
             <div>
-              <h3 className="font-semibold text-slate-800 mb-2">
+              <h3 className="font-semibold text-foreground mb-2">
                 {content.rightsTerms.withdraw}
               </h3>
-              <p className="text-slate-700">
+              <p className="text-muted-foreground">
                 Each data subject shall have the right to withdraw his or her
                 consent to processing of personal data at any time. If the data
                 subject wishes to exercise this right, he or she may contact any
@@ -537,10 +536,10 @@ export default function PrivacyPolicy() {
 
         {/* Section 7: Legal basis */}
         <section className="mb-12">
-          <h2 className="text-2xl font-semibold text-slate-800 mb-4 pb-2 border-b-2 border-teal-600">
+          <h2 className="text-2xl font-semibold text-foreground mb-4 pb-2 border-b-2 border-primary">
             7. {content.sections.legal.title}
           </h2>
-          <p className="text-slate-700 leading-relaxed">
+          <p className="text-muted-foreground leading-relaxed">
             Art. 6(1) lit. a GDPR serves as the legal basis for processing
             operations for which we obtain consent. If the processing of
             personal data is necessary for the performance of a contract, the
@@ -558,10 +557,10 @@ export default function PrivacyPolicy() {
 
         {/* Section 8: Legitimate interests */}
         <section className="mb-12">
-          <h2 className="text-2xl font-semibold text-slate-800 mb-4 pb-2 border-b-2 border-teal-600">
+          <h2 className="text-2xl font-semibold text-foreground mb-4 pb-2 border-b-2 border-primary">
             8. {content.sections.interests.title}
           </h2>
-          <p className="text-slate-700 leading-relaxed">
+          <p className="text-muted-foreground leading-relaxed">
             Where the processing of personal data is based on Article 6(1) lit.
             f GDPR our legitimate interest is to carry out our business in favor
             of the well-being of all our employees and the shareholders.
@@ -570,10 +569,10 @@ export default function PrivacyPolicy() {
 
         {/* Section 9: Storage period */}
         <section className="mb-12">
-          <h2 className="text-2xl font-semibold text-slate-800 mb-4 pb-2 border-b-2 border-teal-600">
+          <h2 className="text-2xl font-semibold text-foreground mb-4 pb-2 border-b-2 border-primary">
             9. {content.sections.storage.title}
           </h2>
-          <p className="text-slate-700 leading-relaxed">
+          <p className="text-muted-foreground leading-relaxed">
             The criteria used to determine the period of storage of personal
             data is the respective statutory retention period. After expiration
             of that period, the corresponding data is routinely deleted, as long
@@ -584,10 +583,10 @@ export default function PrivacyPolicy() {
 
         {/* Section 10: Provision of personal data */}
         <section className="mb-12">
-          <h2 className="text-2xl font-semibold text-slate-800 mb-4 pb-2 border-b-2 border-teal-600">
+          <h2 className="text-2xl font-semibold text-foreground mb-4 pb-2 border-b-2 border-primary">
             10. {content.sections.provision.title}
           </h2>
-          <p className="text-slate-700 leading-relaxed">
+          <p className="text-muted-foreground leading-relaxed">
             We clarify that the provision of personal data is partly required by
             law (e.g. tax regulations) or can also result from contractual
             provisions. Sometimes it may be necessary to conclude a contract
@@ -605,10 +604,10 @@ export default function PrivacyPolicy() {
 
         {/* Section 11: Automated decision-making */}
         <section className="mb-12">
-          <h2 className="text-2xl font-semibold text-slate-800 mb-4 pb-2 border-b-2 border-teal-600">
+          <h2 className="text-2xl font-semibold text-foreground mb-4 pb-2 border-b-2 border-primary">
             11. {content.sections.automated.title}
           </h2>
-          <p className="text-slate-700 leading-relaxed">
+          <p className="text-muted-foreground leading-relaxed">
             As a responsible company, we do not use automatic decision-making or
             profiling.
           </p>
@@ -625,11 +624,11 @@ export default function PrivacyPolicy() {
           dass der Widerruf so einfach ist wie die Erteilung.
         */}
         <section className="mb-12">
-          <h2 className="text-2xl font-semibold text-slate-800 mb-4 pb-2 border-b-2 border-teal-600">
+          <h2 className="text-2xl font-semibold text-foreground mb-4 pb-2 border-b-2 border-primary">
             12. {content.sections.analytics.title}
           </h2>
           {content.sections.analytics.paragraphs.map((absatz, i) => (
-            <p key={i} className="text-slate-700 mb-4 leading-relaxed">
+            <p key={i} className="text-muted-foreground mb-4 leading-relaxed">
               {absatz}
             </p>
           ))}
@@ -640,7 +639,7 @@ export default function PrivacyPolicy() {
               setWiderrufen(true);
             }}
             disabled={widerrufen}
-            className="mt-2 px-6 py-2.5 rounded-lg font-medium transition-colors duration-200 bg-slate-100 text-slate-700 hover:bg-slate-200 disabled:cursor-default disabled:bg-teal-50 disabled:text-teal-700"
+            className="mt-2 px-6 py-2.5 rounded-lg font-medium transition-colors duration-200 bg-secondary text-muted-foreground hover:bg-accent disabled:cursor-default disabled:bg-accent disabled:text-accent-foreground"
           >
             {widerrufen
               ? content.sections.analytics.revoked
@@ -648,6 +647,6 @@ export default function PrivacyPolicy() {
           </button>
         </section>
       </div>
-    </div>
+    </SeitenRahmen>
   );
 }

@@ -9,7 +9,7 @@ import KinetikLayout from "./KinetikLayout";
 import { SPALTE } from "./seiten";
 import { useKinetikTexte } from "./texte";
 
-/** Eine Eigenschaft aus „Das prägt, wie MotionA gebaut ist". */
+/** Eine Eigenschaft aus „Das prägt, wie Kinetakt gebaut ist". */
 function Eigenschaft({ titel, text }: { titel: string; text: string }) {
   return (
     <div>

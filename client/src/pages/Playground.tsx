@@ -1,5 +1,5 @@
 /**
- * Playground — MotionA im Browser ausprobieren.
+ * Playground — Kinetakt im Browser ausprobieren.
  *
  * Die Seite erklärt kurz, was man bekommt, und trägt das Formular für den
  * Zugangslink. Das Formular ist ein schlichtes HTML-POST an den

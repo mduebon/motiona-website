@@ -69,7 +69,7 @@ export default function AufwandUndPerspektive() {
         </h2>
         <p className="mt-6 leading-relaxed text-foreground/90">{s.kontakt}</p>
         <a
-          href={`mailto:${KONTAKT_MAIL}?subject=MotionA`}
+          href={`mailto:${KONTAKT_MAIL}?subject=Kinetakt`}
           className="mt-6 inline-flex items-center gap-2 font-medium text-primary hover:underline"
         >
           <Mail className="h-4 w-4" />

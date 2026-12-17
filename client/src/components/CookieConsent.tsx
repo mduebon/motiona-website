@@ -53,19 +53,19 @@ export default function CookieConsent() {
 
   return (
     <div className="fixed bottom-0 left-0 right-0 z-50 animate-in slide-in-from-bottom duration-500">
-      <div className="bg-white border-t-2 border-teal-600 shadow-2xl">
+      <div className="bg-card border-t-2 border-primary shadow-lg">
         <div className="container max-w-6xl mx-auto px-4 py-6">
           <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
             {/* Content */}
             <div className="flex-1 pr-4">
-              <h3 className="text-lg font-semibold text-slate-900 mb-2">
+              <h3 className="text-lg font-semibold text-foreground mb-2">
                 {t.cookieConsent.title}
               </h3>
-              <p className="text-slate-600 text-sm leading-relaxed mb-2">
+              <p className="text-muted-foreground text-sm leading-relaxed mb-2">
                 {t.cookieConsent.description}
               </p>
               <Link href="/privacy">
-                <span className="text-teal-600 hover:text-teal-700 text-sm font-medium underline cursor-pointer">
+                <span className="text-primary hover:text-primary/80 text-sm font-medium underline cursor-pointer">
                   {t.cookieConsent.learnMore}
                 </span>
               </Link>
@@ -75,19 +75,19 @@ export default function CookieConsent() {
             <div className="flex items-center gap-3 flex-shrink-0">
               <button
                 onClick={handleDecline}
-                className="px-6 py-2.5 text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg font-medium transition-colors duration-200"
+                className="px-6 py-2.5 text-muted-foreground bg-secondary hover:bg-accent rounded-lg font-medium transition-colors duration-200"
               >
                 {t.cookieConsent.decline}
               </button>
               <button
                 onClick={handleAccept}
-                className="px-6 py-2.5 text-white bg-teal-600 hover:bg-teal-700 rounded-lg font-medium transition-colors duration-200 shadow-md hover:shadow-lg"
+                className="px-6 py-2.5 text-primary-foreground bg-primary hover:bg-primary/90 rounded-lg font-medium transition-colors duration-200 "
               >
                 {t.cookieConsent.accept}
               </button>
               <button
                 onClick={handleClose}
-                className="p-2 text-slate-400 hover:text-slate-600 transition-colors duration-200"
+                className="p-2 text-muted-foreground hover:text-foreground transition-colors duration-200"
                 aria-label="Close"
               >
                 <X className="w-5 h-5" />
