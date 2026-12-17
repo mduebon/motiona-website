@@ -92,16 +92,17 @@ export default function Home() {
               >
                 {t.hero.systemplanerCta}
               </a>
-              {/* Führte früher auf eine YouTube-Playlist; die eigene
-                    Videoseite zeigt dasselbe, ohne Besucher zu Google zu
-                    schicken. */}
-              <Link
-                href="/videos"
+              {/* Auf die Demos von /kinetakt, nicht auf die ganze Sammlung:
+                  /videos steht nicht mehr im Menü und ist von den Demos aus
+                  verlinkt. Schlichtes <a>, damit useAnker beim Laden zum
+                  Anker springt. */}
+              <a
+                href="/kinetakt#demos"
                 className="inline-flex min-h-11 items-center gap-1.5 px-2 text-sm font-semibold text-primary hover:underline"
               >
                 <PlayCircle className="h-5 w-5" />
                 {t.hero.watchDemo}
-              </Link>
+              </a>
             </div>
           </div>
 

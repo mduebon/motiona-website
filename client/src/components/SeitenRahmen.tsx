@@ -60,7 +60,6 @@ function SeitenKopf() {
     { href: startAnker("leistungen"), label: t.header.services, anker: true },
     { href: "/cyber-resilience-act", label: t.cra.nav },
     { href: startAnker("products"), label: t.header.products, anker: true },
-    { href: "/videos", label: t.videos.title },
     { href: "/playground", label: t.playground.title },
     { href: "/about", label: t.about.title },
     { href: startAnker("contact"), label: t.header.contact, anker: true },
