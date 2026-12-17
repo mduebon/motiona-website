@@ -407,6 +407,88 @@ export const translations = {
       register: "Commercial register HRB 760981 · VAT ID DE311221880",
       impressumHinweis: "Full legal notice",
     },
+    // Cyber Resilience Act: eigene Seite /cyber-resilience-act und Band auf
+    // der Startseite. Fristen aus der Verordnung (EU) 2024/2847, Art. 71.
+    // Angebot nur, was wir liefern: Umsetzung beim Hersteller und
+    // Kinetakt mit SBOM (im Systemplaner das "CRA-Paket").
+    cra: {
+      nav: "CRA",
+      label: "Regulation (EU) 2024/2847",
+      title: "Cyber Resilience Act",
+      intro:
+        "Anyone who places products with digital elements on the EU market — devices with software and a data connection — must meet the cybersecurity requirements of the CRA. Reporting obligations have applied since 11 September 2026; all obligations apply from 11 December 2027.",
+      kontaktKnopf: "Talk to us",
+      angebotKnopf: "What we deliver",
+      bandText:
+        "Reporting obligations have applied since 11 September 2026, all obligations from 11 December 2027. We implement SBOM, secure boot, signed updates and the documentation — for your product and for your Kinetakt controller.",
+      bandKnopf: "CRA in detail",
+      fristenLabel: "TIMELINE",
+      fristenH: "What applies when",
+      fristen: [
+        {
+          datum: "10 Dec 2024",
+          status: "In force",
+          text: "The regulation entered into force. The transition periods started.",
+        },
+        {
+          datum: "11 Sep 2026",
+          status: "Applies",
+          text: "Reporting obligations: actively exploited vulnerabilities and severe security incidents must be reported — an early warning within 24 hours.",
+        },
+        {
+          datum: "11 Dec 2027",
+          status: "All obligations",
+          text: "Products placed on the market from this date must meet all requirements, with conformity assessment and CE marking.",
+        },
+      ],
+      pflichtenLabel: "REQUIREMENTS",
+      pflichtenH: "What the CRA requires of manufacturers",
+      pflichten: [
+        {
+          titel: "Security by design",
+          text: "Cybersecurity is considered from the design stage. At release, the product has no known exploitable vulnerabilities and ships with a secure default configuration.",
+        },
+        {
+          titel: "Software bill of materials",
+          text: "A machine-readable SBOM lists the software components in the product. It is the basis for finding out quickly whether a newly published vulnerability affects you.",
+        },
+        {
+          titel: "Vulnerabilities and updates",
+          text: "Vulnerabilities are handled in a defined process and fixed with security updates throughout the support period.",
+        },
+        {
+          titel: "Documentation and CE",
+          text: "Technical documentation, conformity assessment and EU declaration of conformity. Without them, no CE marking — and no placing on the market.",
+        },
+      ],
+      angebotLabel: "OUR CONTRIBUTION",
+      angebotH: "What we deliver",
+      produktH: "For your own product",
+      produktText:
+        "For manufacturers of connected devices, we implement the technical requirements on the embedded side:",
+      produkt: [
+        "Software bill of materials (SBOM), generated from the build",
+        "Secure boot and signed updates",
+        "Coordinated vulnerability handling",
+        "Technical documentation for the conformity assessment and CE marking",
+      ],
+      kinetaktH: "For Kinetakt controllers",
+      kinetaktText:
+        "Kinetakt runs on an open system. That is exactly why every component belongs in the inventory:",
+      kinetakt: [
+        "Kinetakt images come with a software bill of materials (SBOM)",
+        "We support you in integrating Kinetakt into your cybersecurity concept",
+        "And with your CRA requirements at system level",
+      ],
+      kinetaktLink: "Selectable in the System Planner as the CRA package",
+      rolle:
+        "Responsibility as manufacturer remains with you. We are neither a notified body nor a law firm; we deliver the technology and the documentation that the conformity assessment needs.",
+      kontaktLabel: "CONTACT",
+      kontaktH: "How far along is your product?",
+      kontaktText:
+        "Tell us what your product is and what software runs on it. We will tell you what is missing by December 2027 and what we can take on.",
+    },
+
     playground: {
       title: "Playground",
       kernsatz:
@@ -935,6 +1017,88 @@ export const translations = {
       register: "Handelsregister HRB 760981 · USt-IdNr. DE311221880",
       impressumHinweis: "Vollständiges Impressum",
     },
+    // Cyber Resilience Act: eigene Seite /cyber-resilience-act und Band auf
+    // der Startseite. Fristen aus der Verordnung (EU) 2024/2847, Art. 71.
+    // Angebot nur, was wir liefern: Umsetzung beim Hersteller und
+    // Kinetakt mit SBOM (im Systemplaner das "CRA-Paket").
+    cra: {
+      nav: "CRA",
+      label: "Verordnung (EU) 2024/2847",
+      title: "Cyber Resilience Act",
+      intro:
+        "Wer Produkte mit digitalen Elementen in der EU in Verkehr bringt — Geräte mit Software und Datenverbindung —, muss die Cybersicherheitsanforderungen des CRA erfüllen. Die Meldepflichten gelten seit dem 11. September 2026, alle Pflichten ab dem 11. Dezember 2027.",
+      kontaktKnopf: "Mit uns sprechen",
+      angebotKnopf: "Was wir liefern",
+      bandText:
+        "Meldepflichten seit 11. September 2026, alle Pflichten ab 11. Dezember 2027. Wir setzen SBOM, Secure Boot, signierte Updates und die Dokumentation um — für Ihr Produkt und für Ihre Kinetakt-Steuerung.",
+      bandKnopf: "Zum CRA",
+      fristenLabel: "FRISTEN",
+      fristenH: "Was wann gilt",
+      fristen: [
+        {
+          datum: "10.12.2024",
+          status: "In Kraft",
+          text: "Die Verordnung ist in Kraft getreten. Die Übergangsfristen laufen seitdem.",
+        },
+        {
+          datum: "11.09.2026",
+          status: "Gilt",
+          text: "Meldepflichten: Aktiv ausgenutzte Schwachstellen und schwere Sicherheitsvorfälle sind zu melden, eine Frühwarnung binnen 24 Stunden.",
+        },
+        {
+          datum: "11.12.2027",
+          status: "Alle Pflichten",
+          text: "Produkte, die ab diesem Tag in Verkehr kommen, müssen alle Anforderungen erfüllen, mit Konformitätsbewertung und CE-Kennzeichnung.",
+        },
+      ],
+      pflichtenLabel: "ANFORDERUNGEN",
+      pflichtenH: "Was der CRA von Herstellern verlangt",
+      pflichten: [
+        {
+          titel: "Sicherheit ab dem Entwurf",
+          text: "Cybersicherheit wird ab der Konzeption berücksichtigt. Bei Auslieferung hat das Produkt keine bekannten ausnutzbaren Schwachstellen und kommt mit einer sicheren Grundeinstellung.",
+        },
+        {
+          titel: "Software-Stückliste",
+          text: "Eine maschinenlesbare SBOM listet die Softwarekomponenten im Produkt. Sie ist die Grundlage, um schnell zu prüfen, ob eine neu bekannte Schwachstelle Sie betrifft.",
+        },
+        {
+          titel: "Schwachstellen und Updates",
+          text: "Schwachstellen werden in einem festgelegten Prozess behandelt und über den gesamten Unterstützungszeitraum mit Sicherheitsupdates behoben.",
+        },
+        {
+          titel: "Dokumentation und CE",
+          text: "Technische Dokumentation, Konformitätsbewertung und EU-Konformitätserklärung. Ohne sie keine CE-Kennzeichnung und kein Inverkehrbringen.",
+        },
+      ],
+      angebotLabel: "UNSER BEITRAG",
+      angebotH: "Was wir liefern",
+      produktH: "Für Ihr eigenes Produkt",
+      produktText:
+        "Für Hersteller vernetzter Geräte setzen wir die technischen Anforderungen auf der Embedded-Seite um:",
+      produkt: [
+        "Software-Stückliste (SBOM), erzeugt aus dem Build",
+        "Secure Boot und signierte Updates",
+        "Koordiniertes Schwachstellen-Management",
+        "Technische Dokumentation für Konformitätsbewertung und CE-Kennzeichnung",
+      ],
+      kinetaktH: "Für Kinetakt-Steuerungen",
+      kinetaktText:
+        "Kinetakt läuft auf einem offenen System. Gerade deshalb gehört jede Komponente in die Stückliste:",
+      kinetakt: [
+        "Kinetakt-Images kommen mit Software-Stückliste (SBOM)",
+        "Wir unterstützen Sie bei der Integration von Kinetakt in Ihr Cybersecurity-Konzept",
+        "und bei Ihren CRA-Anforderungen auf Systemebene",
+      ],
+      kinetaktLink: "Im Systemplaner als CRA-Paket wählbar",
+      rolle:
+        "Die Verantwortung als Hersteller bleibt bei Ihnen. Wir sind weder benannte Stelle noch Kanzlei; wir liefern die Technik und die Unterlagen, die die Konformitätsbewertung braucht.",
+      kontaktLabel: "KONTAKT",
+      kontaktH: "Wie weit ist Ihr Produkt?",
+      kontaktText:
+        "Sagen Sie uns, was Ihr Produkt ist und welche Software darauf läuft. Wir sagen Ihnen, was bis Dezember 2027 fehlt und was wir davon übernehmen können.",
+    },
+
     playground: {
       title: "Playground",
       kernsatz:

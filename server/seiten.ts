@@ -47,6 +47,11 @@ const OEFFENTLICH: Record<string, Meta | null> = {
     description:
       "Kinetakt im Browser ausprobieren: VS Code mit ActionGraph-Beispielen und dem Simulator mit 3D-Ansicht, ohne Installation. Zugangslink per E-Mail.",
   },
+  "/cyber-resilience-act": {
+    title: `Cyber Resilience Act (CRA) — ${FIRMA}`,
+    description:
+      "Was der Cyber Resilience Act von Herstellern verlangt, welche Fristen gelten und was wir liefern: SBOM, Secure Boot, signierte Updates, Dokumentation, auch für Kinetakt-Steuerungen.",
+  },
   "/imprint": {
     title: `Impressum — ${FIRMA}`,
     description: `Impressum der ${FIRMA}, Kusterdingen.`,

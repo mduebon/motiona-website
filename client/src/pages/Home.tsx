@@ -63,46 +63,46 @@ export default function Home() {
               Ballast-Leiste darunter ist der Blickfang. Das Herz-Motiv steht
               als Video auf /kinetakt und wird hier nicht wiederholt. */}
           <div className="flex max-w-4xl flex-col items-start gap-6">
-              <p className="inline-flex items-center gap-2 rounded-full bg-accent px-3 py-1.5 text-xs font-semibold text-accent-foreground">
-                <span
-                  className="h-2 w-2 shrink-0 rounded-full bg-signal-deep"
-                  aria-hidden="true"
-                />
-                {t.hero.label}
-              </p>
+            <p className="inline-flex items-center gap-2 rounded-full bg-accent px-3 py-1.5 text-xs font-semibold text-accent-foreground">
+              <span
+                className="h-2 w-2 shrink-0 rounded-full bg-signal-deep"
+                aria-hidden="true"
+              />
+              {t.hero.label}
+            </p>
 
-              <h1 className="text-[36px] leading-[42px] md:text-6xl md:leading-[68px]">
-                {t.hero.title}
-              </h1>
+            <h1 className="text-[36px] leading-[42px] md:text-6xl md:leading-[68px]">
+              {t.hero.title}
+            </h1>
 
-              <p className="max-w-2xl text-lg leading-7 text-muted-foreground md:text-xl md:leading-8">
-                {t.hero.description}
-              </p>
+            <p className="max-w-2xl text-lg leading-7 text-muted-foreground md:text-xl md:leading-8">
+              {t.hero.description}
+            </p>
 
-              <div className="flex flex-wrap items-center gap-4">
-                <Link href="/kinetakt" className={KNOPF_PRIMAER}>
-                  {t.hero.motionaCta}
-                  <ArrowRight className="h-4 w-4" />
-                </Link>
-                <a
-                  href={t.systemplaner.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={KNOPF_SEKUNDAER}
-                >
-                  {t.hero.systemplanerCta}
-                </a>
-                {/* Führte früher auf eine YouTube-Playlist; die eigene
+            <div className="flex flex-wrap items-center gap-4">
+              <Link href="/kinetakt" className={KNOPF_PRIMAER}>
+                {t.hero.motionaCta}
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+              <a
+                href={t.systemplaner.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={KNOPF_SEKUNDAER}
+              >
+                {t.hero.systemplanerCta}
+              </a>
+              {/* Führte früher auf eine YouTube-Playlist; die eigene
                     Videoseite zeigt dasselbe, ohne Besucher zu Google zu
                     schicken. */}
-                <Link
-                  href="/videos"
-                  className="inline-flex min-h-11 items-center gap-1.5 px-2 text-sm font-semibold text-primary hover:underline"
-                >
-                  <PlayCircle className="h-5 w-5" />
-                  {t.hero.watchDemo}
-                </Link>
-              </div>
+              <Link
+                href="/videos"
+                className="inline-flex min-h-11 items-center gap-1.5 px-2 text-sm font-semibold text-primary hover:underline"
+              >
+                <PlayCircle className="h-5 w-5" />
+                {t.hero.watchDemo}
+              </Link>
+            </div>
           </div>
 
           {/* Der Ballast der klassischen SPS, durchgestrichen, und was
@@ -120,6 +120,32 @@ export default function Home() {
               ))}
             </ul>
           </div>
+        </div>
+      </section>
+
+      {/* ------------------------------------------------ CRA-Band
+          Direkt unter dem Aufmacher: Die Fristen laufen, das Thema soll
+          nicht erst unter "Leistungen" auftauchen. */}
+      <section className="border-b border-border bg-accent">
+        <div className="container flex flex-col items-start gap-4 py-6 md:flex-row md:items-center md:justify-between md:gap-8">
+          <div className="flex items-start gap-4">
+            <Symbol icon={ShieldCheck} />
+            <div className="flex flex-col gap-1">
+              <div className="section-label text-accent-foreground">
+                {t.cra.title}
+              </div>
+              <p className="max-w-3xl text-[15px] leading-6 text-accent-foreground">
+                {t.cra.bandText}
+              </p>
+            </div>
+          </div>
+          <Link
+            href="/cyber-resilience-act"
+            className={`${KNOPF_PRIMAER} shrink-0`}
+          >
+            {t.cra.bandKnopf}
+            <ArrowRight className="h-4 w-4" />
+          </Link>
         </div>
       </section>
 
@@ -210,6 +236,16 @@ export default function Home() {
                     <p className="text-[15px] leading-6 text-muted-foreground">
                       {area.description}
                     </p>
+                    {/* Die CRA-Karte führt auf die eigene Seite */}
+                    {index === 0 && (
+                      <Link
+                        href="/cyber-resilience-act"
+                        className="mt-auto inline-flex items-center gap-2 pt-2 text-sm font-semibold text-primary hover:underline"
+                      >
+                        {t.cra.bandKnopf}
+                        <ArrowRight className="h-4 w-4" />
+                      </Link>
+                    )}
                   </article>
                 );
               }
