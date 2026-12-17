@@ -17,13 +17,6 @@
  */
 
 import {
-  Carousel,
-  CarouselContent,
-  CarouselItem,
-  CarouselNext,
-  CarouselPrevious,
-} from "@/components/ui/carousel";
-import {
   ArrowLeftRight,
   Zap,
   Layers,
@@ -32,10 +25,7 @@ import {
   Cpu,
   Monitor,
   Settings,
-  Activity,
   Gauge,
-  Sparkles,
-  Search,
   ArrowRight,
   ArrowUpRight,
   ExternalLink,
@@ -54,13 +44,6 @@ import {
   FileText,
   ShoppingBag,
 } from "lucide-react";
-import { useState } from "react";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogTitle,
-} from "@/components/ui/dialog";
 import { Link } from "wouter";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
@@ -78,9 +61,8 @@ import {
 } from "@/components/Bausteine";
 
 export default function Home() {
-  const { t } = useLanguage();
+  const { language, t } = useLanguage();
   useScrollAnimation();
-  const [selectedImage, setSelectedImage] = useState<string | null>(null);
 
   return (
     <SeitenRahmen>
@@ -166,9 +148,15 @@ export default function Home() {
                 </div>
                 <div className="p-4">
                   <img
-                    src="/images/hero-robot-arm.png"
-                    alt="Delta Robot Arm with Technical Diagram"
-                    className="h-auto w-full rounded-lg"
+                    src="/images/video/RgzSc_ilglc.webp"
+                    alt={
+                      language === "de"
+                        ? "SCARA, XY-Portal und Delta-Roboter, alle mit derselben Steuerungslogik"
+                        : "SCARA, XY gantry and delta robot, all driven by the same control logic"
+                    }
+                    width={1280}
+                    height={720}
+                    className="aspect-video h-auto w-full rounded-lg object-cover"
                     fetchPriority="high"
                     decoding="async"
                   />
@@ -310,99 +298,8 @@ export default function Home() {
         </div>
       </Abschnitt>
 
-      {/* ------------------------------------------------ Erweiterte Funktionen */}
-      <Abschnitt weiss>
-        <div className="scroll-animation">
-          <Kopf
-            label={t.advancedCapabilities.label}
-            title={t.advancedCapabilities.title}
-            description={t.advancedCapabilities.description}
-          />
-
-          <div
-            className={`${KARTE} mb-8 bg-background px-12 py-6 md:px-16`}
-          >
-            <Carousel className="mx-auto w-full" opts={{ loop: true }}>
-              <CarouselContent className="-ml-4">
-                {[
-                  "/images/caroussel/Screenshot 2026-02-18 110631.webp",
-                  "/images/caroussel/Screenshot 2026-02-18 110649.webp",
-                  "/images/caroussel/Screenshot 2026-02-18 110808.webp",
-                  "/images/caroussel/Screenshot 2026-02-18 110819.webp",
-                  "/images/caroussel/Screenshot 2026-02-18 110911.webp",
-                  "/images/caroussel/Screenshot 2026-02-18 110919.webp",
-                ].map((imagePath, index) => (
-                  <CarouselItem
-                    key={index}
-                    className="basis-full pl-4 md:basis-1/2 lg:basis-1/3"
-                  >
-                    <button
-                      type="button"
-                      className="relative block aspect-video w-full cursor-pointer overflow-hidden rounded-lg border border-border"
-                      onClick={() => setSelectedImage(imagePath)}
-                    >
-                      <img
-                        src={imagePath}
-                        alt={`MotionA Interface Screenshot ${index + 1}`}
-                        className="h-full w-full object-cover transition-transform duration-300 hover:scale-105"
-                        loading="lazy"
-                        decoding="async"
-                      />
-                    </button>
-                  </CarouselItem>
-                ))}
-              </CarouselContent>
-              <CarouselPrevious className="-left-10 border-border bg-card hover:bg-primary hover:text-primary-foreground md:-left-12" />
-              <CarouselNext className="-right-10 border-border bg-card hover:bg-primary hover:text-primary-foreground md:-right-12" />
-            </Carousel>
-          </div>
-
-          <Dialog
-            open={!!selectedImage}
-            onOpenChange={open => !open && setSelectedImage(null)}
-          >
-            <DialogContent className="flex max-h-[95vh] w-fit max-w-[95vw] items-center justify-center gap-0 border-none bg-transparent p-0 shadow-none sm:max-w-[90vw]">
-              <DialogTitle className="sr-only">Enlarged Image</DialogTitle>
-              <DialogDescription className="sr-only">
-                A larger view of the selected screenshot
-              </DialogDescription>
-              {selectedImage && (
-                <div className="relative flex items-center justify-center">
-                  <img
-                    src={selectedImage}
-                    alt="Enlarged view"
-                    className="h-auto max-h-[90vh] w-auto max-w-[90vw] rounded-lg object-contain shadow-2xl ring-1 ring-white/10"
-                    decoding="async"
-                  />
-                </div>
-              )}
-            </DialogContent>
-          </Dialog>
-
-          <div className="grid gap-4 md:grid-cols-2">
-            {[Activity, Gauge, Sparkles, Search].map((icon, index) => {
-              const feature = t.advancedCapabilities.features[index];
-              return (
-                <div
-                  key={index}
-                  className={`${KARTE} flex gap-4 bg-background p-6`}
-                >
-                  <Symbol icon={icon} />
-                  <div className="space-y-2">
-                    <h3 className="text-lg">{feature.title}</h3>
-                    <p className="text-sm leading-relaxed text-muted-foreground">
-                      {feature.description}
-                    </p>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </Abschnitt>
-
       {/* ------------------------------------------------ Kinematiken */}
-      <Abschnitt>
+      <Abschnitt weiss>
         <Kopf
           label={t.versatility.label}
           title={t.versatility.title}
@@ -421,7 +318,7 @@ export default function Home() {
           {t.versatility.robots.map((robot, index) => (
             <div
               key={index}
-              className={`${KARTE} flex h-full flex-col gap-1 bg-card p-4`}
+              className={`${KARTE} flex h-full flex-col gap-1 bg-background p-4`}
             >
               <h3 className="text-base">{robot.title}</h3>
               <p className="text-[13px] leading-5 text-muted-foreground">
@@ -433,7 +330,7 @@ export default function Home() {
       </Abschnitt>
 
       {/* ------------------------------------------------ Leistungen */}
-      <Abschnitt id="leistungen" weiss>
+      <Abschnitt id="leistungen">
         <div className="scroll-animation">
           <Kopf
             label={t.expertise.label}
@@ -447,7 +344,7 @@ export default function Home() {
                 return (
                   <article
                     key={index}
-                    className={`${KARTE} flex h-full flex-col gap-2 bg-background p-6`}
+                    className={`${KARTE} flex h-full flex-col gap-2 bg-card p-6`}
                   >
                     <div className="flex items-center justify-between gap-2">
                       <Symbol icon={icon} />
@@ -470,7 +367,7 @@ export default function Home() {
       </Abschnitt>
 
       {/* ------------------------------------------------ Produkte */}
-      <Abschnitt id="products">
+      <Abschnitt id="products" weiss>
         <div className="scroll-animation">
           <Kopf
             label={t.productsHub.label}
@@ -490,7 +387,7 @@ export default function Home() {
                 <Link
                   key={product.id}
                   href={`/product/${product.id}`}
-                  className={`${KARTE} group flex h-full flex-col overflow-hidden bg-card transition-colors duration-150 hover:border-primary`}
+                  className={`${KARTE} group flex h-full flex-col overflow-hidden bg-background transition-colors duration-150 hover:border-primary`}
                 >
                   {bild && (
                     <div className="border-b border-border bg-muted p-4">
@@ -524,7 +421,7 @@ export default function Home() {
       </Abschnitt>
 
       {/* ------------------------------------------------ Ressourcen */}
-      <Abschnitt weiss>
+      <Abschnitt>
         <div className="scroll-animation">
           <Kopf
             label={t.resources.label}
@@ -542,7 +439,7 @@ export default function Home() {
                 href={resource.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`${KARTE} flex h-full flex-col gap-3 bg-background p-6 transition-colors duration-150 hover:border-primary`}
+                className={`${KARTE} flex h-full flex-col gap-3 bg-card p-6 transition-colors duration-150 hover:border-primary`}
               >
                 <div className="flex items-start justify-between gap-4">
                   <div className="flex items-center gap-4">
