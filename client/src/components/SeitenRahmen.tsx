@@ -1,7 +1,7 @@
 /**
  * Kopf und Fuß aller öffentlichen Seiten, nach dem Stitch-Entwurf (derselbe
  * wie die Startseite von systems.duebon-engineering.de): weiße, klebende
- * Kopfzeile mit Zeichen und Wortmarke, Hauptmenü, Systemplaner als
+ * Kopfzeile mit Firmenlogo, Hauptmenü, Systemplaner als
  * umrandeter Knopf; weiße Fußzeile mit Rechtslinks.
  *
  * Früher hatte die Startseite ihren eigenen Kopf mit reinen Ankern, die
@@ -29,29 +29,16 @@ function useStartAnker() {
     ort === "/" ? `#${anker}` : `/?lang=${language}#${anker}`;
 }
 
-/** Zeichen aus dem Stitch-Entwurf: Winkel und Diagonale, Endpunkt in Signalgrün. */
-function Marke() {
+/** Firmenlogo. Breite aus dem Seitenverhältnis der Datei (2048 × 587). */
+function Logo({ className }: { className: string }) {
   return (
-    <span
-      className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary text-primary-foreground"
-      aria-hidden="true"
-    >
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-        <path
-          d="M4 18V6H16"
-          stroke="currentColor"
-          strokeWidth="2.2"
-          strokeLinecap="square"
-        />
-        <path
-          d="M9 18L20 7"
-          stroke="var(--signal)"
-          strokeWidth="2.2"
-          strokeLinecap="square"
-        />
-        <circle cx="20" cy="7" r="2.2" fill="var(--signal)" />
-      </svg>
-    </span>
+    <img
+      src="/images/dubon-logo.png"
+      alt="Dübon Engineering"
+      width={2048}
+      height={587}
+      className={`w-auto ${className}`}
+    />
   );
 }
 
@@ -99,16 +86,8 @@ function SeitenKopf() {
   return (
     <header className="sticky top-0 z-50 border-b border-border bg-card">
       <div className="container flex h-16 items-center justify-between gap-4">
-        <Link href="/" className="flex shrink-0 items-center gap-2">
-          <Marke />
-          <span className="flex flex-col leading-tight">
-            <span className="text-base font-semibold tracking-tight text-foreground">
-              MotionA
-            </span>
-            <span className="text-[11px] font-medium text-muted-foreground">
-              Dübon Engineering GmbH
-            </span>
-          </span>
+        <Link href="/" className="flex shrink-0 items-center">
+          <Logo className="h-9 md:h-10" />
         </Link>
 
         <nav
@@ -183,12 +162,7 @@ function SeitenFuss() {
     <footer className="border-t border-border bg-card text-sm">
       <div className="container grid gap-8 py-12 sm:grid-cols-2 lg:grid-cols-4">
         <div className="space-y-3">
-          <div className="flex items-center gap-2">
-            <Marke />
-            <span className="text-base font-semibold text-foreground">
-              Dübon Engineering GmbH
-            </span>
-          </div>
+          <Logo className="h-10" />
           <p className="text-muted-foreground">{t.footer.tagline}</p>
         </div>
 
