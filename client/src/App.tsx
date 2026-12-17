@@ -32,7 +32,7 @@ function Router() {
       <Route path={"/about"} component={About} />
       <Route path={"/videos"} component={Videos} />
       <Route path={"/playground"} component={Playground} />
-      <Route path={"/motiona"} component={Motiona} />
+      <Route path={"/kinetakt"} component={Motiona} />
 
       {/*
         Der unverlinkte Kinetik-Bereich. Basispfad und Reihenfolge stehen in

@@ -1,19 +1,19 @@
 /**
- * MotionA Website - Home Page (Firmen-Startseite der Dübon Engineering GmbH)
+ * Kinetakt Website - Home Page (Firmen-Startseite der Dübon Engineering GmbH)
  *
  * Aufbau und Gestaltung nach dem Stitch-Screen „Firmen-Startseite — Dübon
  * Engineering" (Projekt 6460301256328872172), im selben Design-System wie
  * systems.duebon-engineering.de:
  * - Aufmacher weiß, Text links, Bildkarte rechts; darunter der Ballast der
- *   klassischen SPS (durchgestrichen) und was MotionA stattdessen tut
+ *   klassischen SPS (durchgestrichen) und was Kinetakt stattdessen tut
  * - schmale Förderleiste, darunter zwei große Einstiegskarten
- *   (MotionA dunkelgrün, Systemplaner weiß)
+ *   (Kinetakt dunkelgrün, Systemplaner weiß)
  * - Abschnitte abwechselnd hellgrau und weiß, Kopf links: Versalzeile + Überschrift
  * - Kontakt als dunkelgrüner Block am Ende
  * - Flächen über Tokens (bg-background, bg-card, bg-primary), keine Schatten
  *
- * Die Startseite ist die Firmenseite: Einstieg zu MotionA und Systemplaner,
- * Leistungen, Produkte, Kontakt. Was MotionA im Einzelnen kann (Anwendungs-
+ * Die Startseite ist die Firmenseite: Einstieg zu Kinetakt und Systemplaner,
+ * Leistungen, Produkte, Kontakt. Was Kinetakt im Einzelnen kann (Anwendungs-
  * fälle, Kinematiken, Artikel und App Notes), steht auf /motiona und wird
  * hier bewusst nicht wiederholt. Die BSFZ steht in der Förderleiste, nicht
  * noch einmal als Vertrauensmerkmal im Aufmacher.
@@ -78,7 +78,7 @@ export default function Home() {
               </p>
 
               <div className="flex flex-wrap items-center gap-4">
-                <Link href="/motiona" className={KNOPF_PRIMAER}>
+                <Link href="/kinetakt" className={KNOPF_PRIMAER}>
                   {t.hero.motionaCta}
                   <ArrowRight className="h-4 w-4" />
                 </Link>
@@ -114,7 +114,7 @@ export default function Home() {
                     {t.hero.realtime} · {t.hero.precise}
                   </span>
                   <span className="font-mono text-[13px] leading-5 text-muted-foreground">
-                    MotionA
+                    Kinetakt
                   </span>
                 </div>
                 <div className="p-4">
@@ -137,7 +137,7 @@ export default function Home() {
           </div>
 
           {/* Der Ballast der klassischen SPS, durchgestrichen, und was
-              MotionA stattdessen tut */}
+              Kinetakt stattdessen tut */}
           <div className="mt-10 border-t border-border pt-8">
             <div className="section-label mb-4">{t.hero.ballastLabel}</div>
             <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
@@ -161,7 +161,7 @@ export default function Home() {
       <section className="py-16">
         <div className="container grid items-stretch gap-6 md:grid-cols-2">
           <Link
-            href="/motiona"
+            href="/kinetakt"
             className="group flex h-full flex-col justify-between gap-6 rounded-xl bg-primary p-6 text-primary-foreground transition-colors duration-150 hover:bg-primary/95 md:p-8"
           >
             <div className="flex flex-col gap-4">

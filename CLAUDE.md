@@ -1,12 +1,19 @@
-# CLAUDE.md — MotionA Website
+# CLAUDE.md — Kinetakt-Website
 
 ## Was das ist
 
-Die Website zu MotionA, dem Bewegungssteuerungs-Produkt der
+Die Website zu Kinetakt, dem Bewegungssteuerungs-Produkt der
 **Dübon Engineering GmbH** (Kusterdingen). Eine React-Single-Page-Anwendung,
 ausgeliefert von einem schlanken Express-Server.
 
-Wichtig: Es gibt keine separate Firma „MotionA GmbH" oder „MotionA-Art". Alles
+Das Produkt hieß bis Dezember 2026 **MotionA**. Geschrieben wird es
+**Kinetakt** (nicht KineTakt). Die Seite liegt unter `/kinetakt`, `/motiona`
+leitet per 301 dorthin. Ausnahme: Die integrierte Steuerung heißt auf RBTX
+noch **MotionA-Spark** und bleibt auf der Website so, bis die Seite dort
+umbenannt ist. Die Subdomains `motiona.…` und `motionashow.…` sind Adressen,
+keine Texte, und bleiben.
+
+Wichtig: Es gibt keine separate Firma „Kinetakt GmbH" oder „Kinetakt-Art". Alles
 läuft unter Dübon Engineering GmbH. Der Firmenname wird immer so geschrieben —
 nicht DueBon, nicht Duebon.
 
@@ -158,7 +165,7 @@ Regeln:
 Soll der Bereich später öffentlich werden: Basispfad sprechend machen, Ausnahme
 im Server entfernen, Link in die Navigation aufnehmen.
 
-## Inhaltliche Regeln für MotionA-Texte
+## Inhaltliche Regeln für Kinetakt-Texte
 
 - Der Kernsatz, der nie verschwinden darf: *„Beschrieben wird nicht ein fest
   programmierter Weg, sondern eine Beziehung zwischen Objekten — und daraus
@@ -171,7 +178,7 @@ im Server entfernen, Link in die Navigation aufnehmen.
   Steuerung mit anderer Hardware-Anbindung. Wo eine Szene simuliert ist, wird
   das gesagt — als Stärke formuliert, nie entschuldigend.
 - **Nicht „sicher" im Sinne funktionaler Sicherheit behaupten** (SIL, PL,
-  ISO 13849). MotionA ist dort nicht zertifiziert. Stattdessen konkret:
+  ISO 13849). Kinetakt ist dort nicht zertifiziert. Stattdessen konkret:
   deterministische Ausführung, statische Prüfung, Verifikation im Zwilling.
 - **Nicht „hochverfügbar" behaupten.** Verfügbarkeit ist eine Eigenschaft einer
   betriebenen Anlage, nicht einer Software.

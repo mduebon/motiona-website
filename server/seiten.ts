@@ -33,19 +33,19 @@ const OEFFENTLICH: Record<string, Meta | null> = {
       "Die Dübon Engineering GmbH entwickelt eingebettete Echtzeit- und KI-Systeme in Kusterdingen bei Tübingen. Inhabergeführt, seit 2017 eine GmbH.",
   },
   "/videos": {
-    title: `Videos zu MotionA — ${FIRMA}`,
+    title: `Videos zu Kinetakt — ${FIRMA}`,
     description:
-      "Aufnahmen der Bewegungssteuerung MotionA aus industriellen Anwendungen. Die Steuerungslogik darin ist dieselbe, die auf der realen Anlage läuft.",
+      "Aufnahmen der Bewegungssteuerung Kinetakt aus industriellen Anwendungen. Die Steuerungslogik darin ist dieselbe, die auf der realen Anlage läuft.",
   },
-  "/motiona": {
-    title: `MotionA — Bewegungssteuerung — ${FIRMA}`,
+  "/kinetakt": {
+    title: `Kinetakt — Bewegungssteuerung — ${FIRMA}`,
     description:
-      "MotionA beschreibt Bewegung als Beziehung zwischen Objekten. Demos, Playground im Browser, Dokumentation und Bezug der Steuerung.",
+      "Kinetakt beschreibt Bewegung als Beziehung zwischen Objekten. Demos, Playground im Browser, Dokumentation und Bezug der Steuerung.",
   },
   "/playground": {
-    title: `MotionA Playground — ${FIRMA}`,
+    title: `Kinetakt Playground — ${FIRMA}`,
     description:
-      "MotionA im Browser ausprobieren: VS Code mit ActionGraph-Beispielen und dem Simulator mit 3D-Ansicht, ohne Installation. Zugangslink per E-Mail.",
+      "Kinetakt im Browser ausprobieren: VS Code mit ActionGraph-Beispielen und dem Simulator mit 3D-Ansicht, ohne Installation. Zugangslink per E-Mail.",
   },
   "/imprint": {
     title: `Impressum — ${FIRMA}`,
@@ -93,6 +93,8 @@ const ALT: Record<string, string> = {
   "/motionc": "/product/motionc-flex",
   "/motioncontroller": "/product/motionc-flex",
   "/hardware-2": "/",
+  // Das Produkt hieß bis Dezember 2026 MotionA.
+  "/motiona": "/kinetakt",
 };
 
 /** Sprachpräfixe der früheren Website: /nl/home, /fr/software, /en/home … */

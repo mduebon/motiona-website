@@ -1,14 +1,14 @@
 /**
- * MotionA — Landingpage des Produkts.
+ * Kinetakt — Landingpage des Produkts.
  *
- * Bündelt, was zu MotionA gehört: Kernsatz und Rollenklärung, Demos,
+ * Bündelt, was zu Kinetakt gehört: Kernsatz und Rollenklärung, Demos,
  * Playground, Doku, API, Bezug, Förderung. Die bisherige Doku-Seite
  * motiona.duebon-engineering.de soll hier aufgehen und später hierher
  * weiterleiten.
  *
- * Aufbau nach dem Stitch-Screen „MotionA — Produktseite" (Projekt
- * 6460301256328872172): Aufmacher mit dunkler Bildkarte, „Was MotionA macht"
- * als vier Karten, „Wann MotionA passt" und die Kinematiken (beides früher
+ * Aufbau nach dem Stitch-Screen „Kinetakt — Produktseite" (Projekt
+ * 6460301256328872172): Aufmacher mit dunkler Bildkarte, „Was Kinetakt macht"
+ * als vier Karten, „Wann Kinetakt passt" und die Kinematiken (beides früher
  * auf der Startseite), Artikel und App Notes nach den Demos, Demos als Videokarten, Playground als dunkelgrünes Band,
  * Bezug als zwei Karten, Doku und API kompakt, Förderleiste, Kontaktkarte.
  * Der Ablauf in drei Schritten aus dem Entwurf fehlt bewusst: Dafür gibt es
@@ -73,7 +73,7 @@ export default function Motiona() {
                   className="h-2 w-2 shrink-0 rounded-full bg-signal-deep"
                   aria-hidden="true"
                 />
-                MotionA · ActionGraph · Simulator
+                Kinetakt · ActionGraph · Simulator
               </p>
               <h1 className="text-[32px] leading-[38px] md:text-5xl md:leading-[54px]">
                 {s.title}
@@ -109,14 +109,14 @@ export default function Motiona() {
                       className="h-2.5 w-2.5 rounded-full bg-signal"
                       aria-hidden="true"
                     />
-                    MotionA
+                    Kinetakt
                   </span>
                   <span className="text-signal">ActionGraph</span>
                 </div>
                 <div className="p-4">
                   <img
                     src="/images/caroussel/Screenshot 2026-02-18 110631.webp"
-                    alt="MotionA Interface Screenshot"
+                    alt="Kinetakt Interface Screenshot"
                     className="aspect-video w-full rounded-lg object-cover"
                     fetchPriority="high"
                     decoding="async"
@@ -128,9 +128,9 @@ export default function Motiona() {
         </div>
       </section>
 
-      {/* ------------------------------------------------ Was MotionA macht */}
+      {/* ------------------------------------------------ Was Kinetakt macht */}
       <Abschnitt>
-        <Kopf label="MotionA" title={s.wasH} />
+        <Kopf label="Kinetakt" title={s.wasH} />
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
           {[Boxes, Network, View, ShieldCheck].map((icon, i) => {
             const punkt = s.was[i];
@@ -148,7 +148,7 @@ export default function Motiona() {
         </div>
       </Abschnitt>
 
-      {/* ------------------------------------------------ Wann MotionA passt */}
+      {/* ------------------------------------------------ Wann Kinetakt passt */}
       <Abschnitt weiss>
         <Kopf label={s.passtLabel} title={s.passtH} />
         <div className="grid gap-4 md:grid-cols-3">
@@ -289,7 +289,7 @@ export default function Motiona() {
         <div className="container grid items-center gap-8 lg:grid-cols-12">
           <div className="flex flex-col gap-4 lg:col-span-7">
             <div className="section-label text-signal">
-              MotionA {s.playgroundH}
+              Kinetakt {s.playgroundH}
             </div>
             <h2 className="text-[26px] leading-8 text-primary-foreground md:text-[34px] md:leading-[42px]">
               {s.playgroundText}

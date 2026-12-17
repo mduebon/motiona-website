@@ -40,19 +40,19 @@ export const translations = {
     // Einstiegskarten unter der Förderleiste
     einstieg: {
       motionaMarke: "Flagship controller",
-      motionaTitel: "MotionA – the motion controller",
-      motionaLink: "Go to MotionA",
+      motionaTitel: "Kinetakt – the motion controller",
+      motionaLink: "Go to Kinetakt",
       planerTitel: "System Planner – configure axes, motors and controller",
       planerLink: "Open the System Planner (German)",
     },
     hero: {
-      motionaCta: "Discover MotionA",
+      motionaCta: "Discover Kinetakt",
       systemplanerCta: "Open the System Planner",
-      label: "MotionA motion control",
+      label: "Kinetakt motion control",
       title: "Industrial control and motion without the ballast.",
       description:
-        "MotionA is the alternative to the classic PLC: hard real time where motion needs it, and the freedom of your own software everywhere else.",
-      // Je Zeile ein Ballast der klassischen SPS und was MotionA stattdessen
+        "Kinetakt is the alternative to the classic PLC: hard real time where motion needs it, and the freedom of your own software everywhere else.",
+      // Je Zeile ein Ballast der klassischen SPS und was Kinetakt stattdessen
       // tut. Bewusst ohne Zahlen: Für Zeit- oder Kostenersparnis gibt es
       // keinen Beleg, deshalb steht der Ablauf da und nicht die Ersparnis.
       ballastLabel: "What you leave behind",
@@ -71,11 +71,11 @@ export const translations = {
         },
         {
           titel: "Lack of openness",
-          text: "An open system: install whatever your application needs. MotionA provides the real time around it.",
+          text: "An open system: install whatever your application needs. Kinetakt provides the real time around it.",
         },
       ],
       exploreSolutions: "Explore Solutions",
-      watchDemo: "MotionA in 4 minutes",
+      watchDemo: "Kinetakt in 4 minutes",
       realtime: "Real-time",
       precise: "Precise",
       shopBadge: "Online shop",
@@ -95,7 +95,7 @@ export const translations = {
       label: "VERSATILITY",
       title: "From Cobots to Gantries",
       description:
-        "Whether you choose the software core or the integrated hardware, MotionA provides a robust foundation for a wide spectrum of robotic applications.",
+        "Whether you choose the software core or the integrated hardware, Kinetakt provides a robust foundation for a wide spectrum of robotic applications.",
       robots: [
         {
           title: "SCARA Robots",
@@ -206,7 +206,7 @@ export const translations = {
       label: "GET IN TOUCH",
       title: "Let's Discuss Your Requirements",
       description:
-        "Whether MotionA, the System Planner or embedded development: write to us or give us a call.",
+        "Whether Kinetakt, the System Planner or embedded development: write to us or give us a call.",
       address: {
         title: "Address",
         street: "Teichäcker 4",
@@ -222,7 +222,7 @@ export const translations = {
         address: "mail@duebon-engineering.de",
       },
       funding:
-        "MotionA received research funding from the BSFZ due to its innovative nature.",
+        "Kinetakt received research funding from the BSFZ due to its innovative nature.",
     },
     // Footer
     footer: {
@@ -230,7 +230,7 @@ export const translations = {
       tagline: "Advanced motion control solutions for modern robotics.",
       products: "Products",
       productLinks: {
-        software: "MotionA Software",
+        software: "Kinetakt Software",
         spark: "MotionA-Spark",
       },
       resources: "Resources",
@@ -273,7 +273,7 @@ export const translations = {
       intro: "Videos load from YouTube only after you click.",
       gesamt: "total running time",
       kategorien: {
-        einstieg: "MotionA in four minutes",
+        einstieg: "Kinetakt in four minutes",
         produkt: "Products",
         anwendung: "Applications",
         art: "Explorations",
@@ -283,7 +283,7 @@ export const translations = {
           kategorie: "einstieg",
           titel: "One controller for robots, gantries and milling machines",
           text: [
-            "MotionA is a complete controller for robots, gantries and milling machines, and at the same time the platform for operation, monitoring and connectivity. In a minute and a half the video shows what it consists of: fanless industrial computers in two performance classes, set up from a PC with a single line.",
+            "Kinetakt is a complete controller for robots, gantries and milling machines, and at the same time the platform for operation, monitoring and connectivity. In a minute and a half the video shows what it consists of: fanless industrial computers in two performance classes, set up from a PC with a single line.",
             "Machines can be moved in 3D before they are built. In operation the controller monitors every drive and records the minutes before a fault; the operator interface runs directly on it, without an additional industrial PC. At the end the same program runs on a real delta robot. The video is in German.",
           ],
           varianten: [{ id: "GAQODMv6Zp8", label: "" }],
@@ -310,7 +310,7 @@ export const translations = {
           kategorie: "anwendung",
           titel: "Picking parts off a moving belt — delta, SCARA or cobot",
           text: [
-            "On the left the Python script, on the right the simulation: a robot picks parts off a running conveyor and drops them into a bin — driven by around thirty lines of code. A camera reports each new part once; the script attaches that position to the moving belt, and from then on the part’s current position follows from the belt’s motion. For MotionA it is simply a moving target in the world model.",
+            "On the left the Python script, on the right the simulation: a robot picks parts off a running conveyor and drops them into a bin — driven by around thirty lines of code. A camera reports each new part once; the script attaches that position to the moving belt, and from then on the part’s current position follows from the belt’s motion. For Kinetakt it is simply a moving target in the world model.",
             "Only the sequence is described for each part: catch up, travel with the belt, grip while moving, then drop it in the bin. Switch the machine above — delta, SCARA or cobot: only the machine file and the drop position change, the sequence in the script stays the same.",
           ],
           varianten: [
@@ -322,9 +322,9 @@ export const translations = {
         {
           kategorie: "anwendung",
           titel:
-            "MotionA App Note — coupling stamping axes to an externally driven carousel",
+            "Kinetakt App Note — coupling stamping axes to an externally driven carousel",
           text: [
-            "On the left the machine file and the Python script, on the right a simulated stamping station: four linear axes stamp parts on a carousel. The carousel is not part of the station — a foreign drive moves it unevenly and at times backwards. MotionA does not control that drive, it only reads its position and velocity; in the machine file the carousel is a reference frame, and so are the six parts riding on it.",
+            "On the left the machine file and the Python script, on the right a simulated stamping station: four linear axes stamp parts on a carousel. The carousel is not part of the station — a foreign drive moves it unevenly and at times backwards. Kinetakt does not control that drive, it only reads its position and velocity; in the machine file the carousel is a reference frame, and so are the six parts riding on it.",
             "In the script a single step couples each stamp to the parts passing by, much like an electronic cam: lower, touch at the working point, lift — even when the carousel changes speed or reverses. Every touch is reported back to the script as an event; the script counts along and stops the station after twelve stampings, lifting the stamps while the carousel keeps running.",
           ],
           varianten: [{ id: "dkIKtRiM0uQ", label: "" }],
@@ -332,10 +332,10 @@ export const translations = {
         {
           kategorie: "anwendung",
           titel:
-            "MotionA App Note — setting smoothness via maximum acceleration",
+            "Kinetakt App Note — setting smoothness via maximum acceleration",
           text: [
             "On the left the Python script, on the right a simulated pipettor filling a plate column by column. How smoothly the pipette moves depends on the maximum permitted acceleration, and the script changes that limit while the program runs — first 3 m/s², then 0.3 m/s², then 3 m/s² again.",
-            "MotionA re-plans the path under the new constraints each time; maximum velocity and maximum jerk stay as they were. At 0.3 m/s² the pipette starts visibly more gently and brakes more softly, but needs roughly twice as long for the column. That is how the trade-off between smooth running and cycle time gets set — without reprogramming the motion sequence itself.",
+            "Kinetakt re-plans the path under the new constraints each time; maximum velocity and maximum jerk stay as they were. At 0.3 m/s² the pipette starts visibly more gently and brakes more softly, but needs roughly twice as long for the column. That is how the trade-off between smooth running and cycle time gets set — without reprogramming the motion sequence itself.",
           ],
           varianten: [{ id: "e_F5ZE4q62g", label: "" }],
         },
@@ -354,8 +354,8 @@ export const translations = {
           titel:
             "From text to machine motion — AI-generated movement drives a SCARA and a cobot",
           text: [
-            "Type a sentence, get motion. An open-source neural network (MoMask) generates human movement from a text prompt. MotionA describes the relationships between the skeleton’s points with a few simple rules and runs the skeleton and the machines as one control program. The prompt in this clip, in German: “Mache einen langsamen Hampelmann” (do a slow jumping jack).",
-            "The SCARA on the left and the cobot on the right are simulated, but MotionA uses the same control logic it would use for physical machines: it solves their inverse kinematics and calculates a trajectory for each axis, respecting joint limits and limits on velocity, acceleration and jerk. The remaining skeleton points are virtual and have no mechanical constraints — both run in a single program. The wait for motion generation has been cut.",
+            "Type a sentence, get motion. An open-source neural network (MoMask) generates human movement from a text prompt. Kinetakt describes the relationships between the skeleton’s points with a few simple rules and runs the skeleton and the machines as one control program. The prompt in this clip, in German: “Mache einen langsamen Hampelmann” (do a slow jumping jack).",
+            "The SCARA on the left and the cobot on the right are simulated, but Kinetakt uses the same control logic it would use for physical machines: it solves their inverse kinematics and calculates a trajectory for each axis, respecting joint limits and limits on velocity, acceleration and jerk. The remaining skeleton points are virtual and have no mechanical constraints — both run in a single program. The wait for motion generation has been cut.",
           ],
           varianten: [{ id: "QQZd5wQ8_tQ", label: "" }],
         },
@@ -363,7 +363,7 @@ export const translations = {
           kategorie: "produkt",
           titel: "From profile to motion cell — the concept in two minutes",
           text: [
-            "Linear units, servo motors and drives from a manufacturer’s catalogue, plus peripherals of any make, become a complete test cell. You choose a template, the MotionA controller and whether the application runs in simulation or on the real machine, and describe the process in plain language, in Python or through other interfaces. From that, the bill of materials, the EtherCAT configuration, a readable program and the simulation are generated.",
+            "Linear units, servo motors and drives from a manufacturer’s catalogue, plus peripherals of any make, become a complete test cell. You choose a template, the Kinetakt controller and whether the application runs in simulation or on the real machine, and describe the process in plain language, in Python or through other interfaces. From that, the bill of materials, the EtherCAT configuration, a readable program and the simulation are generated.",
             "On the left the program, on the right the simulated cell measuring a workpiece while it is being moved — three lines of code, because the measuring points are attached to the workpiece. The simulator is the controller with a different hardware connection, so switching to the real machine leaves the program unchanged. The studio shown is a concept study.",
           ],
           varianten: [{ id: "4b69MoPO7Z0", label: "" }],
@@ -371,10 +371,10 @@ export const translations = {
         {
           kategorie: "produkt",
           titel:
-            "MotionA Measure — adaptive measuring, first simulated then real",
+            "Kinetakt Measure — adaptive measuring, first simulated then real",
           text: [
-            "MotionA Measure inspects parts without contact, on site at the customer — a rentable system built from aluminium profiles, a measuring head and the MotionController, described and operated with MotionA. The measuring sequence is built entirely in simulation first; later the real components are connected and nothing about the sequence changes.",
-            "Instead of fixed programmed positions, MotionA keeps track of how everything relates while it measures: the part, the reference body, the individual measuring fields. Each result becomes the starting point for the next — in the video the beam stays on the reference sphere while the table brings the next field into place, with nothing reprogrammed for it. The system can also react to its own results, tracking the sensor when a surface leaves the measuring range or re-measuring specific areas.",
+            "Kinetakt Measure inspects parts without contact, on site at the customer — a rentable system built from aluminium profiles, a measuring head and the MotionController, described and operated with Kinetakt. The measuring sequence is built entirely in simulation first; later the real components are connected and nothing about the sequence changes.",
+            "Instead of fixed programmed positions, Kinetakt keeps track of how everything relates while it measures: the part, the reference body, the individual measuring fields. Each result becomes the starting point for the next — in the video the beam stays on the reference sphere while the table brings the next field into place, with nothing reprogrammed for it. The system can also react to its own results, tracking the sensor when a surface leaves the measuring range or re-measuring specific areas.",
           ],
           varianten: [{ id: "Qjs5bP1fkxQ", label: "" }],
         },
@@ -387,11 +387,11 @@ export const translations = {
       werH: "What we do",
       wer: [
         "We build control technology for industrial customers — devices that go into series production and have to run in the field for years without anyone standing next to them.",
-        "MotionA is our own product: a control system that carries a model of space with it. Motion is described as a relationship between objects rather than as a programmed path.",
+        "Kinetakt is our own product: a control system that carries a model of space with it. Motion is described as a relationship between objects rather than as a programmed path.",
       ],
       foerderH: "Supported and funded by",
       foerderText:
-        "Development work on MotionA is recognised as research and development under the German research allowance (BSFZ) and is supported by Covision and MFG Baden-Württemberg.",
+        "Development work on Kinetakt is recognised as research and development under the German research allowance (BSFZ) and is supported by Covision and MFG Baden-Württemberg.",
       vertriebH: "Where to get it",
       vertriebText:
         "MotionA-Spark, the integrated controller, is sold through RBTX, the igus marketplace. Specifications and current pricing are listed there.",
@@ -412,12 +412,12 @@ export const translations = {
     playground: {
       title: "Playground",
       kernsatz:
-        "Try MotionA in your browser: an editor, the examples and the simulator with a 3D view — nothing to install.",
+        "Try Kinetakt in your browser: an editor, the examples and the simulator with a 3D view — nothing to install.",
       intro:
         "Each visitor gets a session of their own. We send the access link by email.",
       wasH: "What you get",
       was: [
-        "VS Code in the browser, set up for ActionGraph, the language MotionA is programmed in.",
+        "VS Code in the browser, set up for ActionGraph, the language Kinetakt is programmed in.",
         "Ready-to-run ActionGraph examples to read, change and run.",
         "The simulator with a 3D view. The simulator is the controller itself, connected to simulated instead of real drives — what runs here runs the same way on a real machine.",
         "No installation and no account. A current browser is enough.",
@@ -435,19 +435,19 @@ export const translations = {
       senden: "Send access link",
     },
     /*
-     * MotionA-Landingpage (/motiona). Doku und API sind bewusst Platzhalter
+     * Kinetakt-Landingpage (/motiona). Doku und API sind bewusst Platzhalter
      * ohne Links: Die Doku kommt spaeter als Release-Paket aus dem
      * ActionGraph-Repo, die API-Referenz erst mit der neuen API-Version.
      */
     motiona: {
-      title: "MotionA",
+      title: "Kinetakt",
       kernsatz:
         "What is described is not a fixed, programmed path but a relationship between objects — and the motion follows from it.",
       intro:
-        "MotionA is the motion control system of Dübon Engineering GmbH for robots, gantries and machines. Our contribution ends at the motors: control, spatial model, choreography, simulation and commissioning come from us; the mechanics are built by you or your machine builder.",
+        "Kinetakt is the motion control system of Dübon Engineering GmbH for robots, gantries and machines. Our contribution ends at the motors: control, spatial model, choreography, simulation and commissioning come from us; the mechanics are built by you or your machine builder.",
       playgroundKnopf: "Try it in the Playground",
       demosKnopf: "Watch demos",
-      wasH: "What MotionA does",
+      wasH: "What Kinetakt does",
       was: [
         "A spatial model: the controller knows where every object is and how the objects relate to each other.",
         "Choreography instead of paths: motion is described as a relationship, the controller computes the path from it.",
@@ -456,7 +456,7 @@ export const translations = {
       ],
       demosH: "Demos",
       demosIntro:
-        "Three short videos as a sequence: what MotionA is, how you get to a system, how you work with it.",
+        "Three short videos as a sequence: what Kinetakt is, how you get to a system, how you work with it.",
       alleVideos: "All videos",
       playgroundH: "Playground",
       playgroundText:
@@ -493,7 +493,7 @@ export const translations = {
       // Anwendungsfälle und fünf Kernfunktionen, die sich gegenseitig
       // wiederholten.
       passtLabel: "Use cases",
-      passtH: "When MotionA fits",
+      passtH: "When Kinetakt fits",
       passt: [
         {
           titel: "An alternative to the PLC",
@@ -505,7 +505,7 @@ export const translations = {
         },
         {
           titel: "New and existing machines",
-          text: "The architecture is adaptable: MotionA fits into new and existing robot systems, from prototype to series. AI functions can be part of the motion task.",
+          text: "The architecture is adaptable: Kinetakt fits into new and existing robot systems, from prototype to series. AI functions can be part of the motion task.",
         },
       ],
       weiterlesenLabel: "Read more",
@@ -563,19 +563,19 @@ export const translations = {
     // Einstiegskarten unter der Förderleiste
     einstieg: {
       motionaMarke: "Flaggschiff-Steuerung",
-      motionaTitel: "MotionA – die Bewegungssteuerung",
-      motionaLink: "Zur MotionA-Seite",
+      motionaTitel: "Kinetakt – die Bewegungssteuerung",
+      motionaLink: "Zur Kinetakt-Seite",
       planerTitel: "Systemplaner – Achsen, Motoren und Steuerung konfigurieren",
       planerLink: "Systemplaner öffnen",
     },
     hero: {
-      motionaCta: "MotionA entdecken",
+      motionaCta: "Kinetakt entdecken",
       systemplanerCta: "Zum Systemplaner",
-      label: "Bewegungssteuerung MotionA",
+      label: "Bewegungssteuerung Kinetakt",
       title: "Industrielle Steuerung und Bewegung ohne Ballast.",
       description:
-        "MotionA ist die Alternative zur klassischen SPS: harte Echtzeit dort, wo die Bewegung sie braucht, und sonst die Freiheit Ihrer eigenen Software.",
-      // Je Zeile ein Ballast der klassischen SPS und was MotionA stattdessen
+        "Kinetakt ist die Alternative zur klassischen SPS: harte Echtzeit dort, wo die Bewegung sie braucht, und sonst die Freiheit Ihrer eigenen Software.",
+      // Je Zeile ein Ballast der klassischen SPS und was Kinetakt stattdessen
       // tut. Bewusst ohne Zahlen: Für Zeit- oder Kostenersparnis gibt es
       // keinen Beleg, deshalb steht der Ablauf da und nicht die Ersparnis.
       ballastLabel: "Was Sie hinter sich lassen",
@@ -594,11 +594,11 @@ export const translations = {
         },
         {
           titel: "Fehlende Offenheit",
-          text: "Ein offenes System: Installieren Sie, was Ihre Anwendung braucht. MotionA sorgt für die Echtzeit drumherum.",
+          text: "Ein offenes System: Installieren Sie, was Ihre Anwendung braucht. Kinetakt sorgt für die Echtzeit drumherum.",
         },
       ],
       exploreSolutions: "Lösungen entdecken",
-      watchDemo: "MotionA in 4 Minuten",
+      watchDemo: "Kinetakt in 4 Minuten",
       realtime: "Echtzeit",
       precise: "Präzise",
       shopBadge: "Online-Shop",
@@ -618,7 +618,7 @@ export const translations = {
       label: "VIELSEITIGKEIT",
       title: "Von Cobots bis zu Portalsystemen",
       description:
-        "Egal ob Sie sich für den Software-Kern oder die integrierte Hardware entscheiden – MotionA bietet das Fundament für ein breites Spektrum an Anwendungen.",
+        "Egal ob Sie sich für den Software-Kern oder die integrierte Hardware entscheiden – Kinetakt bietet das Fundament für ein breites Spektrum an Anwendungen.",
       robots: [
         {
           title: "SCARA-Roboter",
@@ -729,7 +729,7 @@ export const translations = {
       label: "KONTAKT",
       title: "Sprechen wir über Ihre Anforderungen",
       description:
-        "Ob MotionA, Systemplaner oder Embedded-Entwicklung: Schreiben Sie uns oder rufen Sie an.",
+        "Ob Kinetakt, Systemplaner oder Embedded-Entwicklung: Schreiben Sie uns oder rufen Sie an.",
       address: {
         title: "Anschrift",
         street: "Teichäcker 4",
@@ -745,7 +745,7 @@ export const translations = {
         address: "mail@duebon-engineering.de",
       },
       funding:
-        "MotionA wird aufgrund seiner innovativen Natur durch das BSFZ gefördert.",
+        "Kinetakt wird aufgrund seiner innovativen Natur durch das BSFZ gefördert.",
     },
     // Footer
     footer: {
@@ -753,7 +753,7 @@ export const translations = {
       tagline: "Fortschrittliche Motion-Control-Lösungen für moderne Robotik.",
       products: "Produkte",
       productLinks: {
-        software: "MotionA Software",
+        software: "Kinetakt Software",
         spark: "MotionA-Spark",
       },
       resources: "Ressourcen",
@@ -796,7 +796,7 @@ export const translations = {
       intro: "Videos werden erst nach einem Klick von YouTube geladen.",
       gesamt: "Gesamtdauer",
       kategorien: {
-        einstieg: "MotionA in vier Minuten",
+        einstieg: "Kinetakt in vier Minuten",
         produkt: "Produkte",
         anwendung: "Anwendungen",
         art: "Freie Arbeiten",
@@ -806,7 +806,7 @@ export const translations = {
           kategorie: "einstieg",
           titel: "Die eine Steuerung für Roboter, Portale und Fräsen",
           text: [
-            "MotionA ist eine komplette Steuerung für Roboter, Portale und Fräsen und zugleich die Plattform für Bedienung, Überwachung und Anbindung. Das Video zeigt in anderthalb Minuten, woraus sie besteht: lüfterlose Industrierechner in zwei Leistungsklassen, eingerichtet vom PC aus mit einer Zeile.",
+            "Kinetakt ist eine komplette Steuerung für Roboter, Portale und Fräsen und zugleich die Plattform für Bedienung, Überwachung und Anbindung. Das Video zeigt in anderthalb Minuten, woraus sie besteht: lüfterlose Industrierechner in zwei Leistungsklassen, eingerichtet vom PC aus mit einer Zeile.",
             "Maschinen lassen sich in 3D fahren, bevor sie stehen. Im Betrieb überwacht die Steuerung jeden Antrieb und zeichnet die Minuten vor einem Fehler auf; die Bedienoberfläche läuft direkt auf ihr, ohne zusätzlichen Industrie-PC. Zum Schluss läuft dasselbe Programm auf einem echten Delta-Roboter.",
           ],
           varianten: [{ id: "GAQODMv6Zp8", label: "" }],
@@ -833,7 +833,7 @@ export const translations = {
           kategorie: "anwendung",
           titel: "Teile vom laufenden Band greifen — Delta, SCARA oder Cobot",
           text: [
-            "Links das Python-Skript, rechts die Simulation: Ein Roboter greift Teile von einem laufenden Förderband und legt sie im Behälter ab — gesteuert von rund dreißig Zeilen Code. Eine Kamera meldet jedes neue Teil einmalig; das Skript ordnet dessen Position dem laufenden Band zu. Von da an ergibt sich die aktuelle Position aus der Bewegung des Bandes — für MotionA ist es ein bewegtes Ziel im Weltmodell.",
+            "Links das Python-Skript, rechts die Simulation: Ein Roboter greift Teile von einem laufenden Förderband und legt sie im Behälter ab — gesteuert von rund dreißig Zeilen Code. Eine Kamera meldet jedes neue Teil einmalig; das Skript ordnet dessen Position dem laufenden Band zu. Von da an ergibt sich die aktuelle Position aus der Bewegung des Bandes — für Kinetakt ist es ein bewegtes Ziel im Weltmodell.",
             "Beschrieben wird je Teil nur der Ablauf: einholen, mit dem Band mitfahren, während der Bewegung greifen, im Behälter ablegen. Wechseln Sie oben die Maschine — Delta, SCARA oder Cobot: Es ändern sich nur die Maschinendatei und die Ablageposition, der Ablauf im Skript bleibt derselbe.",
           ],
           varianten: [
@@ -845,20 +845,20 @@ export const translations = {
         {
           kategorie: "anwendung",
           titel:
-            "MotionA App Note — Stempelachsen an ein fremd angetriebenes Karussell koppeln",
+            "Kinetakt App Note — Stempelachsen an ein fremd angetriebenes Karussell koppeln",
           text: [
-            "Links die Maschinendatei und das Python-Skript, rechts die Simulation einer Stanzstation: Vier Linearachsen stempeln Teile auf einem Karussell. Das Karussell gehört nicht zur Station — ein fremder Antrieb bewegt es ungleichmäßig und zeitweise rückwärts. MotionA steuert diesen Antrieb nicht, sondern liest nur Position und Geschwindigkeit mit; in der Maschinendatei ist das Karussell ein Bezugssystem, die sechs Teile darauf ebenso.",
-            "Im Skript koppelt ein einziger Schritt jeden Stempel an die vorbeilaufenden Teile, ähnlich einer elektronischen Kurvenscheibe: absenken, am Arbeitspunkt berühren, abheben — auch wenn das Karussell seine Geschwindigkeit ändert oder die Richtung wechselt. Jede Berührung meldet MotionA als Ereignis an das Skript zurück; das zählt mit und hält die Station nach zwölf Stempelvorgängen an — die Stempel fahren hoch, während das Karussell weiterläuft.",
+            "Links die Maschinendatei und das Python-Skript, rechts die Simulation einer Stanzstation: Vier Linearachsen stempeln Teile auf einem Karussell. Das Karussell gehört nicht zur Station — ein fremder Antrieb bewegt es ungleichmäßig und zeitweise rückwärts. Kinetakt steuert diesen Antrieb nicht, sondern liest nur Position und Geschwindigkeit mit; in der Maschinendatei ist das Karussell ein Bezugssystem, die sechs Teile darauf ebenso.",
+            "Im Skript koppelt ein einziger Schritt jeden Stempel an die vorbeilaufenden Teile, ähnlich einer elektronischen Kurvenscheibe: absenken, am Arbeitspunkt berühren, abheben — auch wenn das Karussell seine Geschwindigkeit ändert oder die Richtung wechselt. Jede Berührung meldet Kinetakt als Ereignis an das Skript zurück; das zählt mit und hält die Station nach zwölf Stempelvorgängen an — die Stempel fahren hoch, während das Karussell weiterläuft.",
           ],
           varianten: [{ id: "dkIKtRiM0uQ", label: "" }],
         },
         {
           kategorie: "anwendung",
           titel:
-            "MotionA App Note — Laufruhe über die maximale Beschleunigung einstellen",
+            "Kinetakt App Note — Laufruhe über die maximale Beschleunigung einstellen",
           text: [
             "Links das Python-Skript, rechts die Simulation eines Pipettierers, der eine Platte Spalte für Spalte füllt. Wie ruhig sich die Pipette bewegt, hängt an der maximal erlaubten Beschleunigung — und das Skript ändert diesen Grenzwert im laufenden Programm: erst 3 m/s², dann 0,3 m/s², dann wieder 3 m/s².",
-            "MotionA plant die Bahn jeweils unter den neuen Randbedingungen neu; maximale Geschwindigkeit und maximaler Ruck bleiben unverändert. Bei 0,3 m/s² fährt die Pipette sichtbar sanfter an und bremst weicher ab, braucht für die Spalte aber ungefähr doppelt so lange. So lässt sich der Kompromiss zwischen Laufruhe und Taktzeit einstellen, ohne den Bewegungsablauf neu zu programmieren.",
+            "Kinetakt plant die Bahn jeweils unter den neuen Randbedingungen neu; maximale Geschwindigkeit und maximaler Ruck bleiben unverändert. Bei 0,3 m/s² fährt die Pipette sichtbar sanfter an und bremst weicher ab, braucht für die Spalte aber ungefähr doppelt so lange. So lässt sich der Kompromiss zwischen Laufruhe und Taktzeit einstellen, ohne den Bewegungsablauf neu zu programmieren.",
           ],
           varianten: [{ id: "e_F5ZE4q62g", label: "" }],
         },
@@ -877,8 +877,8 @@ export const translations = {
           titel:
             "Von Text zu Maschinenbewegung — KI-erzeugte Bewegung treibt SCARA und Cobot",
           text: [
-            "Ein Satz Text, daraus eine Bewegung: Ein quelloffenes neuronales Netz (MoMask) erzeugt menschliche Bewegung aus einem Prompt. MotionA beschreibt mit wenigen einfachen Regeln, wie die Punkte des Skeletts zueinander stehen, und führt Skelett und Maschinen als ein einziges Steuerungsprogramm aus. Der Prompt in diesem Ausschnitt lautete „Mache einen langsamen Hampelmann“.",
-            "SCARA links und Cobot rechts sind simuliert, die Steuerungslogik ist dieselbe wie für echte Maschinen: MotionA löst ihre inverse Kinematik und rechnet für jede Achse eine Bahn, die Gelenkgrenzen sowie Grenzen für Geschwindigkeit, Beschleunigung und Ruck einhält. Die übrigen Skelettpunkte sind virtuell und haben keine mechanischen Grenzen — beides läuft in einem Programm. Die Wartezeit auf die Bewegungserzeugung ist herausgeschnitten.",
+            "Ein Satz Text, daraus eine Bewegung: Ein quelloffenes neuronales Netz (MoMask) erzeugt menschliche Bewegung aus einem Prompt. Kinetakt beschreibt mit wenigen einfachen Regeln, wie die Punkte des Skeletts zueinander stehen, und führt Skelett und Maschinen als ein einziges Steuerungsprogramm aus. Der Prompt in diesem Ausschnitt lautete „Mache einen langsamen Hampelmann“.",
+            "SCARA links und Cobot rechts sind simuliert, die Steuerungslogik ist dieselbe wie für echte Maschinen: Kinetakt löst ihre inverse Kinematik und rechnet für jede Achse eine Bahn, die Gelenkgrenzen sowie Grenzen für Geschwindigkeit, Beschleunigung und Ruck einhält. Die übrigen Skelettpunkte sind virtuell und haben keine mechanischen Grenzen — beides läuft in einem Programm. Die Wartezeit auf die Bewegungserzeugung ist herausgeschnitten.",
           ],
           varianten: [{ id: "QQZd5wQ8_tQ", label: "" }],
         },
@@ -886,7 +886,7 @@ export const translations = {
           kategorie: "produkt",
           titel: "Vom Profil zur Bewegungszelle — das Konzept in zwei Minuten",
           text: [
-            "Lineareinheiten, Servomotoren und Regler aus dem Katalog eines Herstellers und Peripherie beliebiger Hersteller werden zu einer kompletten Prüfzelle. Sie wählen eine Vorlage, die Steuerung MotionA und ob die Anwendung in der Simulation oder auf der echten Anlage läuft, und beschreiben den Ablauf in eigenen Worten, in Python oder über andere Schnittstellen. Daraus entstehen Stückliste, EtherCAT-Konfiguration, ein lesbares Programm und die Simulation.",
+            "Lineareinheiten, Servomotoren und Regler aus dem Katalog eines Herstellers und Peripherie beliebiger Hersteller werden zu einer kompletten Prüfzelle. Sie wählen eine Vorlage, die Steuerung Kinetakt und ob die Anwendung in der Simulation oder auf der echten Anlage läuft, und beschreiben den Ablauf in eigenen Worten, in Python oder über andere Schnittstellen. Daraus entstehen Stückliste, EtherCAT-Konfiguration, ein lesbares Programm und die Simulation.",
             "Links das Programm, rechts die simulierte Zelle, die ein Werkstück misst, während es verschoben wird — mit drei Zeilen Code, weil die Messpunkte am Werkstück hängen. Der Simulator ist die Steuerung mit anderer Hardware-Anbindung; beim Wechsel auf die echte Anlage bleibt das Programm dasselbe. Das gezeigte Studio ist eine Konzeptstudie, das Video ist englisch.",
           ],
           varianten: [{ id: "4b69MoPO7Z0", label: "" }],
@@ -894,10 +894,10 @@ export const translations = {
         {
           kategorie: "produkt",
           titel:
-            "MotionA Measure — adaptive Messsysteme, erst simuliert, dann real",
+            "Kinetakt Measure — adaptive Messsysteme, erst simuliert, dann real",
           text: [
-            "MotionA Measure misst Bauteile berührungslos beim Kunden vor Ort — eine mietbare Anlage aus Aluprofilen, Messkopf und MotionController, beschrieben und betrieben mit MotionA. Der Messablauf entsteht zuerst vollständig in der Simulation; später werden die echten Komponenten angeschlossen, am Ablauf selbst ändert sich nichts.",
-            "Statt fest programmierter Positionen führt MotionA während der Messung mit, wie alles zusammenhängt: Bauteil, Referenzkörper, die einzelnen Messfelder. Das Ergebnis einer Messung ist der Ausgangspunkt der nächsten — im Video bleibt der Messstrahl auf der Referenzkugel, während der Tisch das nächste Feld heranfährt, ohne dass dafür etwas nachprogrammiert wird. Die Anlage kann zudem auf ihre eigenen Ergebnisse reagieren: den Sensor nachführen, wenn eine Fläche aus dem Messbereich läuft, oder Bereiche gezielt nachmessen.",
+            "Kinetakt Measure misst Bauteile berührungslos beim Kunden vor Ort — eine mietbare Anlage aus Aluprofilen, Messkopf und MotionController, beschrieben und betrieben mit Kinetakt. Der Messablauf entsteht zuerst vollständig in der Simulation; später werden die echten Komponenten angeschlossen, am Ablauf selbst ändert sich nichts.",
+            "Statt fest programmierter Positionen führt Kinetakt während der Messung mit, wie alles zusammenhängt: Bauteil, Referenzkörper, die einzelnen Messfelder. Das Ergebnis einer Messung ist der Ausgangspunkt der nächsten — im Video bleibt der Messstrahl auf der Referenzkugel, während der Tisch das nächste Feld heranfährt, ohne dass dafür etwas nachprogrammiert wird. Die Anlage kann zudem auf ihre eigenen Ergebnisse reagieren: den Sensor nachführen, wenn eine Fläche aus dem Messbereich läuft, oder Bereiche gezielt nachmessen.",
           ],
           varianten: [{ id: "Qjs5bP1fkxQ", label: "" }],
         },
@@ -910,11 +910,11 @@ export const translations = {
       werH: "Was wir machen",
       wer: [
         "Wir bauen Steuerungstechnik für Industriekunden — Geräte, die in Serie gehen und über Jahre im Feld laufen müssen, ohne dass jemand danebensteht.",
-        "MotionA ist unser eigenes Produkt: eine Steuerung, die ein Modell des Raums mitführt. Bewegung wird als Beziehung zwischen Objekten beschrieben statt als programmierte Bahn.",
+        "Kinetakt ist unser eigenes Produkt: eine Steuerung, die ein Modell des Raums mitführt. Bewegung wird als Beziehung zwischen Objekten beschrieben statt als programmierte Bahn.",
       ],
       foerderH: "Unterstützt und gefördert durch",
       foerderText:
-        "Die Entwicklung an MotionA ist im Rahmen der Forschungszulage als Forschung und Entwicklung anerkannt (BSFZ) und wird von Covision und der MFG Baden-Württemberg unterstützt.",
+        "Die Entwicklung an Kinetakt ist im Rahmen der Forschungszulage als Forschung und Entwicklung anerkannt (BSFZ) und wird von Covision und der MFG Baden-Württemberg unterstützt.",
       vertriebH: "Woher Sie es bekommen",
       vertriebText:
         "MotionA-Spark, die integrierte Steuerung, wird über RBTX vertrieben, den Marktplatz von igus. Datenblatt und aktueller Preis stehen dort.",
@@ -935,12 +935,12 @@ export const translations = {
     playground: {
       title: "Playground",
       kernsatz:
-        "MotionA im Browser ausprobieren: Editor, Beispiele und der Simulator mit 3D-Ansicht — ohne Installation.",
+        "Kinetakt im Browser ausprobieren: Editor, Beispiele und der Simulator mit 3D-Ansicht — ohne Installation.",
       intro:
         "Jeder Besucher bekommt eine eigene Sitzung. Den Zugangslink schicken wir per E-Mail.",
       wasH: "Was Sie bekommen",
       was: [
-        "VS Code im Browser, eingerichtet für ActionGraph, die Sprache, in der MotionA programmiert wird.",
+        "VS Code im Browser, eingerichtet für ActionGraph, die Sprache, in der Kinetakt programmiert wird.",
         "Lauffähige ActionGraph-Beispiele zum Lesen, Ändern und Ausführen.",
         "Den Simulator mit 3D-Ansicht. Der Simulator ist die Steuerung selbst, nur an simulierte statt an reale Antriebe angebunden — was hier läuft, läuft auf der realen Anlage genauso.",
         "Keine Installation und kein Konto. Ein aktueller Browser genügt.",
@@ -958,14 +958,14 @@ export const translations = {
       senden: "Zugangslink anfordern",
     },
     motiona: {
-      title: "MotionA",
+      title: "Kinetakt",
       kernsatz:
         "Beschrieben wird nicht ein fest programmierter Weg, sondern eine Beziehung zwischen Objekten — und daraus ergibt sich die Bewegung.",
       intro:
-        "MotionA ist die Bewegungssteuerung der Dübon Engineering GmbH für Roboter, Portale und Maschinen. Unser Beitrag endet bei den Motoren: Steuerung, räumliches Modell, Choreografie, Simulation und Inbetriebnahme kommen von uns, die Mechanik bauen Sie oder Ihr Maschinenbauer.",
+        "Kinetakt ist die Bewegungssteuerung der Dübon Engineering GmbH für Roboter, Portale und Maschinen. Unser Beitrag endet bei den Motoren: Steuerung, räumliches Modell, Choreografie, Simulation und Inbetriebnahme kommen von uns, die Mechanik bauen Sie oder Ihr Maschinenbauer.",
       playgroundKnopf: "Im Playground ausprobieren",
       demosKnopf: "Demos ansehen",
-      wasH: "Was MotionA macht",
+      wasH: "Was Kinetakt macht",
       was: [
         "Ein räumliches Modell: Die Steuerung weiß, wo jedes Objekt steht und wie die Objekte zueinander stehen.",
         "Choreografie statt Bahnen: Beschrieben wird eine Beziehung, die Bahn rechnet die Steuerung daraus.",
@@ -974,7 +974,7 @@ export const translations = {
       ],
       demosH: "Demos",
       demosIntro:
-        "Drei kurze Videos als Folge: was MotionA ist, wie Sie zu einer Anlage kommen, wie Sie damit arbeiten.",
+        "Drei kurze Videos als Folge: was Kinetakt ist, wie Sie zu einer Anlage kommen, wie Sie damit arbeiten.",
       alleVideos: "Alle Videos",
       playgroundH: "Playground",
       playgroundText:
@@ -1011,7 +1011,7 @@ export const translations = {
       // Anwendungsfälle und fünf Kernfunktionen, die sich gegenseitig
       // wiederholten.
       passtLabel: "Anwendungsfälle",
-      passtH: "Wann MotionA passt",
+      passtH: "Wann Kinetakt passt",
       passt: [
         {
           titel: "Alternative zur SPS",
@@ -1023,7 +1023,7 @@ export const translations = {
         },
         {
           titel: "Neue und bestehende Anlagen",
-          text: "Die Architektur ist anpassbar: MotionA lässt sich in neue und bestehende Robotersysteme einbinden, vom Prototyp bis zur Serie. KI-Funktionen können Teil der Bewegungsaufgabe sein.",
+          text: "Die Architektur ist anpassbar: Kinetakt lässt sich in neue und bestehende Robotersysteme einbinden, vom Prototyp bis zur Serie. KI-Funktionen können Teil der Bewegungsaufgabe sein.",
         },
       ],
       weiterlesenLabel: "Weiterlesen",

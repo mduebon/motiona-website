@@ -55,7 +55,7 @@ function SeitenKopf() {
     anker?: boolean;
     extern?: boolean;
   }[] = [
-    { href: "/motiona", label: t.motiona.title },
+    { href: "/kinetakt", label: t.motiona.title },
     { href: t.systemplaner.url, label: t.systemplaner.label, extern: true },
     { href: startAnker("leistungen"), label: t.header.services, anker: true },
     { href: startAnker("products"), label: t.header.products, anker: true },
@@ -198,7 +198,7 @@ function SeitenFuss() {
             <h2 className={kopf}>{t.footer.products}</h2>
             <ul className="space-y-2">
               <li>
-                <Link href="/motiona" className={link}>
+                <Link href="/kinetakt" className={link}>
                   {t.motiona.title}
                 </Link>
               </li>

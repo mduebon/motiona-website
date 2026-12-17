@@ -1,5 +1,5 @@
 /**
- * Gerüst für öffentliche Unterseiten (Über uns, Videos, MotionA, Playground).
+ * Gerüst für öffentliche Unterseiten (Über uns, Videos, Kinetakt, Playground).
  *
  * Warum überhaupt: Die Startseite ist eine lange Seite mit klebendem Kopf,
  * ihre Navigation besteht aus Ankern (#features, #products). Auf einer eigenen

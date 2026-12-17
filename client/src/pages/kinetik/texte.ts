@@ -224,12 +224,12 @@ const de: KinetikTexte = {
 
   uebersicht: {
     kernsatz:
-      "MotionA ist eine Steuerung, die ein Modell des Raums mitführt. Beschrieben wird nicht ein fest programmierter Weg, sondern eine Beziehung zwischen Objekten — und daraus ergibt sich die Bewegung.",
+      "Kinetakt ist eine Steuerung, die ein Modell des Raums mitführt. Beschrieben wird nicht ein fest programmierter Weg, sondern eine Beziehung zwischen Objekten — und daraus ergibt sich die Bewegung.",
     einleitung:
       "Damit werden Arbeiten umsetzbar, die bisher weniger an der Idee als am Steuerungsaufwand gescheitert sind: in Kunst und Kunst am Bau, in Ausstellungen, auf der Bühne. Viele Achsen, mehrere Mechaniken, Licht, Sensorik und Besucher gehören dabei in ein Modell statt in fünf getrennte Systeme.",
     worumH: "Worum es auf dieser Seite geht",
     worum: [
-      "Diese Seite ist kein Prospekt. Sie sammelt ein paar Informationen über MotionA, damit im Gespräch schnell klar wird, worüber wir eigentlich reden.",
+      "Diese Seite ist kein Prospekt. Sie sammelt ein paar Informationen über Kinetakt, damit im Gespräch schnell klar wird, worüber wir eigentlich reden.",
       "Gesucht sind Künstlerinnen und Künstler mit Ideen für komplexe Bewegungen — gern solche, die bisher als zu aufwendig, zu speziell oder schlicht als nicht steuerbar zurückgestellt wurden. Es muss dafür kein Roboter aus dem Katalog sein: Eigene Kinematiken lassen sich beschreiben und fahren. Eine Skulptur, die einen Flügelschlag ausführt. Eine Gliederpuppe, die tanzt. Ein Mechanismus, den es so noch nicht gibt.",
       "Ebenso angesprochen sind Ausstellungsbüros, Kuratorinnen und Kuratoren, Bühnenbild, Museen und Werkstätten, die für ein Vorhaben die Bewegungstechnik suchen.",
     ],
@@ -283,7 +283,7 @@ const de: KinetikTexte = {
     textZuBewegungVideoTitel:
       "Ein Satz wird zu menschlicher Bewegung — und die fährt zwei Maschinen",
     textZuBewegung: [
-      "„Mache einen langsamen Hampelmann“ — ein neuronales Netz macht daraus einen Bewegungsentwurf. Gefahren wird er von der Steuerung: Für den SCARA links und den Cobot rechts löst MotionA die inverse Kinematik und rechnet je Achse eine Bahn, die Gelenkgrenzen sowie Grenzen für Geschwindigkeit, Beschleunigung und Ruck einhält. Was die Maschinen nicht können, fahren sie auch hier nicht.",
+      "„Mache einen langsamen Hampelmann“ — ein neuronales Netz macht daraus einen Bewegungsentwurf. Gefahren wird er von der Steuerung: Für den SCARA links und den Cobot rechts löst Kinetakt die inverse Kinematik und rechnet je Achse eine Bahn, die Gelenkgrenzen sowie Grenzen für Geschwindigkeit, Beschleunigung und Ruck einhält. Was die Maschinen nicht können, fahren sie auch hier nicht.",
       "Die übrigen Punkte des Skeletts sind frei und haben keine mechanischen Zwänge. Beides läuft in einem Programm — zwangsgebundene Maschinen und frei bewegliche Körper im selben Modell. Genau diese Mischung ist eine Installation.",
       "Das Netz liefert die Absicht. Ob sie sich fahren lässt, entscheidet die Steuerung.",
     ],
@@ -319,7 +319,7 @@ const de: KinetikTexte = {
     signatur: "Matthias Dübon · Dübon Engineering GmbH · Kusterdingen",
     foerderLabel: "Unterstützt und gefördert durch",
     foerderText:
-      "Die Entwicklung an MotionA ist im Rahmen der Forschungszulage als Forschung und Entwicklung anerkannt (BSFZ) und wird von Covision und der MFG Baden-Württemberg unterstützt. Dübon Engineering ist seit 2017 eine GmbH, inhabergeführt.",
+      "Die Entwicklung an Kinetakt ist im Rahmen der Forschungszulage als Forschung und Entwicklung anerkannt (BSFZ) und wird von Covision und der MFG Baden-Württemberg unterstützt. Dübon Engineering ist seit 2017 eine GmbH, inhabergeführt.",
   },
 
   beispiele: {
@@ -370,11 +370,11 @@ const de: KinetikTexte = {
     mechanikBetont:
       "Für solche Aufbauten existiert kein fertiger Controller, weil es das Produkt nicht gibt.",
     mechanik2:
-      " Genau dort entsteht der Aufwand, an dem Ideen scheitern — und genau dort setzt MotionA an: Wer die Kinematik beschreiben kann, kann sie fahren. Die Mechanik darf mit dem Werk entstehen, statt sich nach dem zu richten, wofür es zufällig eine Steuerung gibt.",
+      " Genau dort entsteht der Aufwand, an dem Ideen scheitern — und genau dort setzt Kinetakt an: Wer die Kinematik beschreiben kann, kann sie fahren. Die Mechanik darf mit dem Werk entstehen, statt sich nach dem zu richten, wofür es zufällig eine Steuerung gibt.",
     mechanik3:
       "Daneben werden Delta, SCARA, Portal, Cobot und Sechsachs-Arme direkt unterstützt. Jede Maschine wird einmal beschrieben — Struktur, Gelenke, Grenzen. Kommandiert wird danach in Bezugssystemen und Zielen, nicht in Gelenkwinkeln. Dieselbe Bewegungslogik läuft deshalb auf allen.",
     mechanik4:
-      "Vorhandene Steuerungen müssen dabei nicht ersetzt werden. Wo ein Roboter mit funktionierendem Controller steht, kann er bleiben — MotionA bildet ihn gemeinsam mit den übrigen Achsen, Licht und Sensorik in einem Modell ab.",
+      "Vorhandene Steuerungen müssen dabei nicht ersetzt werden. Wo ein Roboter mit funktionierendem Controller steht, kann er bleiben — Kinetakt bildet ihn gemeinsam mit den übrigen Achsen, Licht und Sensorik in einem Modell ab.",
     verweisVor:
       "Wie das in echten Aufbauten aussieht — Omniwheel-Plattform, ein Prompt auf drei Maschinen — steht unter ",
     verweisNach: ".",
@@ -407,9 +407,9 @@ const de: KinetikTexte = {
     dauerbetriebH: "Was Dauerbetrieb verlangt",
     dauerbetrieb: [
       "Eine Installation im Foyer, im Museum oder auf der Bühne muss über Jahre laufen, ohne dass jemand danebensteht. Das ist eine andere Anforderung als ein Aufbau, der zur Eröffnung funktioniert.",
-      "MotionA kommt aus fünfzehn Jahren Embedded-Entwicklung, von Mikrocontrollern bis zu Linux-Echtzeitsystemen. Dübon Engineering baut Steuerungstechnik für Industriekunden — Geräte, die in Serie gehen und über Jahre im Feld laufen, ohne dass jemand danebensteht. Für MotionA gelten dieselben Maßstäbe.",
+      "Kinetakt kommt aus fünfzehn Jahren Embedded-Entwicklung, von Mikrocontrollern bis zu Linux-Echtzeitsystemen. Dübon Engineering baut Steuerungstechnik für Industriekunden — Geräte, die in Serie gehen und über Jahre im Feld laufen, ohne dass jemand danebensteht. Für Kinetakt gelten dieselben Maßstäbe.",
     ],
-    praegtEinleitung: "Das prägt, wie MotionA gebaut ist:",
+    praegtEinleitung: "Das prägt, wie Kinetakt gebaut ist:",
     eigenschaften: [
       {
         titel: "Deterministische Ausführung",
@@ -461,7 +461,7 @@ const de: KinetikTexte = {
       "Unterm Strich verschiebt sich der Anteil, der sonst in Integration und Nacharbeit geht, in Richtung dessen, was am Ende zu sehen ist.",
     perspektiveH: "Wo wir damit hinwollen",
     perspektive: [
-      "Damit die Ausgangslage klar ist: MotionA ist ein Produkt, das wir mittel- und langfristig verkaufen wollen. Der Hauptmarkt dafür ist die Industrie.",
+      "Damit die Ausgangslage klar ist: Kinetakt ist ein Produkt, das wir mittel- und langfristig verkaufen wollen. Der Hauptmarkt dafür ist die Industrie.",
       "Kunst, Kunst am Bau und Bildung sind für uns trotzdem nicht nur ein Anwendungsfeld zum Ausprobieren. Wir sehen dort eigenständige kommerzielle Möglichkeiten — etwa wiederverwendbare Aufbauten, Vermietung, Lizenzen oder ein gemeinsam entwickeltes Produkt.",
       "Wenn sich aus einer Zusammenarbeit so etwas ergibt, ist das ausdrücklich erwünscht. Voraussetzung ist es nicht. Ein einzelnes Werk, das gut wird, ist für uns genauso interessant.",
     ],
@@ -494,12 +494,12 @@ const en: KinetikTexte = {
 
   uebersicht: {
     kernsatz:
-      "MotionA is a control system that carries a model of space with it. What you describe is not a fixed programmed path but a relationship between objects — and the motion follows from it.",
+      "Kinetakt is a control system that carries a model of space with it. What you describe is not a fixed programmed path but a relationship between objects — and the motion follows from it.",
     einleitung:
       "This makes work feasible that used to fail less on the idea than on the control effort behind it: in art and art in architecture, in exhibitions, on stage. Many axes, several mechanisms, light, sensors and visitors belong in one model rather than in five separate systems.",
     worumH: "What this section is for",
     worum: [
-      "This is not a brochure. It gathers a few facts about MotionA so that a conversation can start from a shared understanding of what we are actually talking about.",
+      "This is not a brochure. It gathers a few facts about Kinetakt so that a conversation can start from a shared understanding of what we are actually talking about.",
       "We are looking for artists with ideas for complex motion — ideally the ones that were set aside as too costly, too specific or simply not controllable. It does not have to be a robot from a catalogue: custom kinematics can be described and driven. A sculpture performing a wing beat. An articulated figure that dances. A mechanism that does not exist yet.",
       "The same applies to exhibition designers, curators, stage design, museums and workshops looking for the motion technology behind a project.",
     ],
@@ -552,7 +552,7 @@ const en: KinetikTexte = {
     textZuBewegungVideoTitel:
       "A sentence becomes human motion — and that motion drives two machines",
     textZuBewegung: [
-      "“Mache einen langsamen Hampelmann” — German for “do a slow jumping jack”. A neural network turns the sentence into a draft of the movement. The control system then drives it: for the SCARA on the left and the cobot on the right, MotionA solves the inverse kinematics and computes a trajectory per axis that respects joint limits as well as limits on velocity, acceleration and jerk. What the machines cannot do, they do not do here either.",
+      "“Mache einen langsamen Hampelmann” — German for “do a slow jumping jack”. A neural network turns the sentence into a draft of the movement. The control system then drives it: for the SCARA on the left and the cobot on the right, Kinetakt solves the inverse kinematics and computes a trajectory per axis that respects joint limits as well as limits on velocity, acceleration and jerk. What the machines cannot do, they do not do here either.",
       "The remaining points of the skeleton are free and have no mechanical constraints. Both run in one program — constrained machines and freely moving bodies in the same model. That mixture is exactly what an installation is.",
       "The network supplies the intent. The control system decides whether it can be driven.",
     ],
@@ -589,7 +589,7 @@ const en: KinetikTexte = {
     signatur: "Matthias Dübon · Dübon Engineering GmbH · Kusterdingen, Germany",
     foerderLabel: "Supported and funded by",
     foerderText:
-      "Work on MotionA is recognised as research and development under the German research allowance (BSFZ) and is supported by Covision and MFG Baden-Württemberg. Dübon Engineering has been a GmbH since 2017, owner-led.",
+      "Work on Kinetakt is recognised as research and development under the German research allowance (BSFZ) and is supported by Covision and MFG Baden-Württemberg. Dübon Engineering has been a GmbH since 2017, owner-led.",
   },
 
   beispiele: {
@@ -640,11 +640,11 @@ const en: KinetikTexte = {
     mechanikBetont:
       "For setups like these no off-the-shelf controller exists, because the product does not exist.",
     mechanik2:
-      " That is exactly where the effort arises on which ideas fail — and exactly where MotionA starts: if you can describe the kinematics, you can drive them. The mechanics may take shape along with the work instead of conforming to whatever happens to have a controller.",
+      " That is exactly where the effort arises on which ideas fail — and exactly where Kinetakt starts: if you can describe the kinematics, you can drive them. The mechanics may take shape along with the work instead of conforming to whatever happens to have a controller.",
     mechanik3:
       "Alongside that, delta, SCARA, gantry, cobot and six-axis arms are supported directly. Each machine is described once — structure, joints, limits. After that, commands are given in reference frames and targets, not in joint angles. The same motion logic therefore runs on all of them.",
     mechanik4:
-      "Existing controllers do not have to be replaced. Where a robot with a working controller is already in place, it can stay — MotionA represents it in one model together with the remaining axes, the light and the sensors.",
+      "Existing controllers do not have to be replaced. Where a robot with a working controller is already in place, it can stay — Kinetakt represents it in one model together with the remaining axes, the light and the sensors.",
     verweisVor:
       "What that looks like in real setups — the omniwheel platform, one prompt on three machines — is shown under ",
     verweisNach: ".",
@@ -677,9 +677,9 @@ const en: KinetikTexte = {
     dauerbetriebH: "What continuous operation demands",
     dauerbetrieb: [
       "An installation in a foyer, a museum or on stage has to run for years without anyone standing next to it. That is a different requirement from a setup that works on opening night.",
-      "MotionA comes out of fifteen years of embedded development, from microcontrollers through to Linux real-time systems. Dübon Engineering builds control technology for industrial customers — devices that go into series production and run in the field for years without anyone standing next to them. The same standards apply to MotionA.",
+      "Kinetakt comes out of fifteen years of embedded development, from microcontrollers through to Linux real-time systems. Dübon Engineering builds control technology for industrial customers — devices that go into series production and run in the field for years without anyone standing next to them. The same standards apply to Kinetakt.",
     ],
-    praegtEinleitung: "That shapes how MotionA is built:",
+    praegtEinleitung: "That shapes how Kinetakt is built:",
     eigenschaften: [
       {
         titel: "Deterministic execution",
@@ -731,7 +731,7 @@ const en: KinetikTexte = {
       "On balance, the share that would otherwise go into integration and rework shifts towards what is actually visible in the end.",
     perspektiveH: "Where we want to take this",
     perspektive: [
-      "So that the starting point is clear: MotionA is a product we intend to sell in the medium and long term. Its main market is industry.",
+      "So that the starting point is clear: Kinetakt is a product we intend to sell in the medium and long term. Its main market is industry.",
       "Even so, art, art in architecture and education are not merely a field to try things out in. We see genuine commercial possibilities there — reusable setups, rental, licensing, or a jointly developed product.",
       "If something like that comes out of a collaboration, it is expressly welcome. It is not a precondition. A single work that turns out well is just as interesting to us.",
     ],

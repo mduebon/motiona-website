@@ -1,6 +1,6 @@
 /**
  * Bausteine nach dem Stitch-Entwurf, gemeinsam für Startseite und
- * MotionA-Seite: Knöpfe, Karte, Symbolfeld, Abschnitt mit Kopf, Förderleiste.
+ * Kinetakt-Seite: Knöpfe, Karte, Symbolfeld, Abschnitt mit Kopf, Förderleiste.
  */
 
 import type { ComponentType, ReactNode } from "react";
