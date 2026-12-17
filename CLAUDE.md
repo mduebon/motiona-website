@@ -53,7 +53,8 @@ deploy.sh               git pull, pnpm install, pnpm build, pm2 reload
 Die Gestaltung folgt dem Stitch-Entwurf, nach dem auch die Startseite von
 systems.duebon-engineering.de gebaut ist (Stitch-Projekt 6460301256328872172).
 Tokens in `client/src/index.css`, Kopf und Fuß aller öffentlichen Seiten in
-`client/src/components/SeitenRahmen.tsx`:
+`client/src/components/SeitenRahmen.tsx`, Knöpfe, Karten, Abschnitt und
+Förderleiste in `client/src/components/Bausteine.tsx`:
 
 - Flächen hellgrau (`bg-background`), Karten und Bänder weiß (`bg-card`) mit
   feiner Linie (`border-border`), keine Schatten

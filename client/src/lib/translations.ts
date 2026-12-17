@@ -34,9 +34,20 @@ export const translations = {
       documentation: "Documentation",
       dubon: "DÜBON ENGINEERING",
       advancedMotionControl: "Advanced Motion Control",
+      services: "Services",
     },
     // Hero Section
+    // Einstiegskarten unter der Förderleiste
+    einstieg: {
+      motionaMarke: "Flagship controller",
+      motionaTitel: "MotionA – the motion controller",
+      motionaLink: "Go to MotionA",
+      planerTitel: "System Planner – configure axes, motors and controller",
+      planerLink: "Open the System Planner (German)",
+    },
     hero: {
+      motionaCta: "Discover MotionA",
+      systemplanerCta: "Open the System Planner",
       label: "Embedded · Real-Time · AI · Motion Control",
       title1: "Engineering for",
       title2: "embedded real-time",
@@ -341,6 +352,7 @@ export const translations = {
     },
     // Footer
     footer: {
+      company: "Company",
       tagline: "Advanced motion control solutions for modern robotics.",
       products: "Products",
       productLinks: {
@@ -641,9 +653,20 @@ export const translations = {
       documentation: "Dokumentation",
       dubon: "DÜBON ENGINEERING",
       advancedMotionControl: "Advanced Motion Control",
+      services: "Leistungen",
     },
     // Hero Section
+    // Einstiegskarten unter der Förderleiste
+    einstieg: {
+      motionaMarke: "Flaggschiff-Steuerung",
+      motionaTitel: "MotionA – die Bewegungssteuerung",
+      motionaLink: "Zur MotionA-Seite",
+      planerTitel: "Systemplaner – Achsen, Motoren und Steuerung konfigurieren",
+      planerLink: "Systemplaner öffnen",
+    },
     hero: {
+      motionaCta: "MotionA entdecken",
+      systemplanerCta: "Zum Systemplaner",
       label: "Embedded · Echtzeit · KI · Motion Control",
       title1: "Engineering für",
       title2: "eingebettete Echtzeit-",
@@ -948,6 +971,7 @@ export const translations = {
     },
     // Footer
     footer: {
+      company: "Unternehmen",
       tagline: "Fortschrittliche Motion-Control-Lösungen für moderne Robotik.",
       products: "Produkte",
       productLinks: {

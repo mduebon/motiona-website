@@ -48,10 +48,17 @@ function SeitenKopf() {
   const startAnker = useStartAnker();
   const menue = useRef<HTMLDetailsElement>(null);
 
-  const eintraege: { href: string; label: string; anker?: boolean }[] = [
-    { href: startAnker("features"), label: t.header.features, anker: true },
-    { href: startAnker("products"), label: t.header.products, anker: true },
+  // Reihenfolge wie im Stitch-Screen „Firmen-Startseite"
+  const eintraege: {
+    href: string;
+    label: string;
+    anker?: boolean;
+    extern?: boolean;
+  }[] = [
     { href: "/motiona", label: t.motiona.title },
+    { href: t.systemplaner.url, label: t.systemplaner.label, extern: true },
+    { href: startAnker("leistungen"), label: t.header.services, anker: true },
+    { href: startAnker("products"), label: t.header.products, anker: true },
     { href: "/videos", label: t.videos.title },
     { href: "/playground", label: t.playground.title },
     { href: "/about", label: t.about.title },
@@ -61,11 +68,24 @@ function SeitenKopf() {
   const linkKlasse =
     "flex min-h-11 items-center border-b-2 text-sm font-semibold transition-colors duration-150";
   const eintrag = (e: (typeof eintraege)[number], imMenue = false) => {
-    const aktiv = !e.anker && ort === e.href;
+    const aktiv = !e.anker && !e.extern && ort === e.href;
     const klasse = imMenue
       ? `flex min-h-11 items-center rounded-lg px-3 text-sm font-semibold ${aktiv ? "bg-accent text-accent-foreground" : "text-muted-foreground hover:bg-secondary hover:text-primary"}`
       : `${linkKlasse} ${aktiv ? "border-primary text-primary" : "border-transparent text-muted-foreground hover:text-primary"}`;
     const schliessen = () => menue.current?.removeAttribute("open");
+    if (e.extern)
+      return (
+        <a
+          key={e.label}
+          href={e.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={`${klasse} gap-1`}
+        >
+          {e.label}
+          <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+        </a>
+      );
     return e.anker ? (
       <a key={e.label} href={e.href} className={klasse} onClick={schliessen}>
         {e.label}
@@ -98,25 +118,25 @@ function SeitenKopf() {
         </nav>
 
         <div className="flex shrink-0 items-center gap-2">
-          <a
-            href={t.systemplaner.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hidden min-h-10 items-center gap-1.5 rounded-lg border border-border bg-card px-4 text-sm font-semibold text-primary transition-colors duration-150 hover:bg-accent/50 sm:inline-flex"
+          {/* Sprachumschalter als Segment wie im Entwurf: beide Sprachen
+              sichtbar, die aktive gefüllt */}
+          <div
+            role="group"
+            aria-label={language === "de" ? "Sprache wählen" : "Choose language"}
+            className="inline-flex items-center rounded-lg border border-border bg-muted p-0.5"
           >
-            {t.systemplaner.label}
-            <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-          </a>
-          <button
-            type="button"
-            onClick={() => setLanguage(language === "en" ? "de" : "en")}
-            className="min-h-10 rounded-lg px-3 text-sm font-semibold text-muted-foreground transition-colors duration-150 hover:bg-secondary hover:text-primary"
-            aria-label={
-              language === "en" ? "Auf Deutsch umschalten" : "Switch to English"
-            }
-          >
-            {language === "en" ? "DE" : "EN"}
-          </button>
+            {(["de", "en"] as const).map(sprache => (
+              <button
+                key={sprache}
+                type="button"
+                onClick={() => setLanguage(sprache)}
+                aria-pressed={language === sprache}
+                className={`min-h-9 min-w-10 rounded-md px-2.5 text-xs font-semibold uppercase transition-colors duration-150 ${language === sprache ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground"}`}
+              >
+                {sprache}
+              </button>
+            ))}
+          </div>
 
           {/* Unterhalb von 1280 px: Menü zum Aufklappen. details statt
               Zustand, damit es auch ohne JavaScript funktioniert. */}
@@ -132,15 +152,6 @@ function SeitenKopf() {
               className="absolute right-0 top-12 flex w-64 flex-col gap-1 rounded-xl border border-border bg-card p-2 shadow-lg"
             >
               {eintraege.map(e => eintrag(e, true))}
-              <a
-                href={t.systemplaner.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-1 flex min-h-11 items-center justify-between rounded-lg border-t border-border px-3 text-sm font-semibold text-primary hover:bg-secondary sm:hidden"
-              >
-                {t.systemplaner.label}
-                <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-              </a>
             </nav>
           </details>
         </div>
@@ -150,139 +161,119 @@ function SeitenKopf() {
 }
 
 /**
- * Inhalte wie in der früheren Fußzeile der Startseite; nur die Gestaltung
- * folgt jetzt Stitch (weiß statt grün, Spalten oben, Rechtliches unten).
+ * Fußzeile nach dem Stitch-Screen: Firma mit Anschrift über zwei Spalten,
+ * dann Produkte, Ressourcen, Unternehmen; darunter Copyright und Rechtliches.
+ * Inhalte wie in der früheren Fußzeile der Startseite.
  */
 function SeitenFuss() {
   const { language, t } = useLanguage();
   const startAnker = useStartAnker();
   const link = "text-muted-foreground transition-colors hover:text-primary";
+  const kopf = "mb-3 text-sm font-semibold text-foreground";
+  const extern = { target: "_blank", rel: "noopener noreferrer" } as const;
 
   return (
     <footer className="border-t border-border bg-card text-sm">
-      <div className="container grid gap-8 py-12 sm:grid-cols-2 lg:grid-cols-4">
-        <div className="space-y-3">
-          <Logo className="h-10" />
-          <p className="text-muted-foreground">{t.footer.tagline}</p>
-        </div>
-
-        <div>
-          <h2 className="section-label mb-3 font-label">
-            {t.footer.products}
-          </h2>
-          <ul className="space-y-2">
-            <li>
-              <Link href="/videos" className={link}>
-                {t.footer.productLinks.software}
-              </Link>
-            </li>
-            <li>
-              <a
-                href={t.rbtx.produkt}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={link}
-              >
-                {t.footer.productLinks.spark}
-              </a>
-            </li>
-            <li>
-              <a
-                href={t.rbtx.produkt}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={link}
-              >
-                {t.footer.productLinks.pricing}
-              </a>
-            </li>
-            <li>
-              <a
-                href={t.systemplaner.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={link}
-              >
-                {t.systemplaner.hinweis}
-              </a>
-            </li>
-          </ul>
-        </div>
-
-        <div>
-          <h2 className="section-label mb-3 font-label">
-            {t.footer.resources}
-          </h2>
-          <ul className="space-y-2">
-            <li>
-              <Link href="/motiona" className={link}>
-                {t.motiona.title}
-              </Link>
-            </li>
-            <li>
-              <Link href="/playground" className={link}>
-                {t.playground.title}
-              </Link>
-            </li>
-            <li>
-              <a
-                href={PLAYLIST}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={link}
-              >
-                {t.footer.resourceLinks.youtube}
-              </a>
-            </li>
-            <li>
-              <a
-                href={ARTIKEL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={link}
-              >
-                {t.footer.resourceLinks.article}
-              </a>
-            </li>
-          </ul>
-        </div>
-
-        <div>
-          <h2 className="section-label mb-3 font-label">{t.contact.label}</h2>
-          <address className="space-y-2 not-italic text-muted-foreground">
-            <p>
-              {t.contact.address.street}
-              <br />
-              {t.contact.address.city}
-              <br />
-              {t.contact.address.country}
+      <div className="container py-12 md:py-16">
+        <div className="grid gap-8 border-b border-border pb-8 sm:grid-cols-2 lg:grid-cols-5">
+          <div className="space-y-3 lg:col-span-2">
+            <Logo className="h-10" />
+            <p className="max-w-xs text-muted-foreground">
+              {t.footer.tagline}
             </p>
-            <p>
+            <address className="not-italic text-muted-foreground">
+              {t.contact.address.street}, {t.contact.address.city}
+              <br />
               <a href="tel:+4970711384161" className={link}>
                 {t.contact.phone.number}
               </a>
-              <br />
+              {" · "}
               <a href="mailto:mail@duebon-engineering.de" className={link}>
                 {t.contact.email.address}
               </a>
-            </p>
-          </address>
-        </div>
-      </div>
+            </address>
+          </div>
 
-      <div className="border-t border-border">
-        <div className="container flex flex-col gap-3 py-6 text-muted-foreground md:flex-row md:items-center md:justify-between">
+          <div>
+            <h2 className={kopf}>{t.footer.products}</h2>
+            <ul className="space-y-2">
+              <li>
+                <Link href="/motiona" className={link}>
+                  {t.motiona.title}
+                </Link>
+              </li>
+              <li>
+                <Link href="/videos" className={link}>
+                  {t.footer.productLinks.software}
+                </Link>
+              </li>
+              <li>
+                <a href={t.rbtx.produkt} {...extern} className={link}>
+                  {t.footer.productLinks.spark}
+                </a>
+              </li>
+              <li>
+                <a href={t.rbtx.produkt} {...extern} className={link}>
+                  {t.footer.productLinks.pricing}
+                </a>
+              </li>
+              <li>
+                <a href={t.systemplaner.url} {...extern} className={link}>
+                  {t.systemplaner.hinweis}
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h2 className={kopf}>{t.footer.resources}</h2>
+            <ul className="space-y-2">
+              <li>
+                <Link href="/playground" className={link}>
+                  {t.playground.title}
+                </Link>
+              </li>
+              <li>
+                <a href={PLAYLIST} {...extern} className={link}>
+                  {t.footer.resourceLinks.youtube}
+                </a>
+              </li>
+              <li>
+                <a href={ARTIKEL} {...extern} className={link}>
+                  {t.footer.resourceLinks.article}
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h2 className={kopf}>{t.footer.company}</h2>
+            <ul className="space-y-2">
+              <li>
+                <Link href="/about" className={link}>
+                  {t.about.title}
+                </Link>
+              </li>
+              <li>
+                <a href={startAnker("leistungen")} className={link}>
+                  {t.header.services}
+                </a>
+              </li>
+              <li>
+                <a href={startAnker("contact")} className={link}>
+                  {t.header.contact}
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div className="flex flex-col gap-3 pt-6 text-muted-foreground md:flex-row md:items-center md:justify-between">
           <p>{t.footer.copyright}</p>
           <nav
             aria-label={language === "de" ? "Rechtliches" : "Legal"}
             className="flex flex-wrap gap-x-6 gap-y-2"
           >
-            <Link href="/about" className={link}>
-              {t.about.title}
-            </Link>
-            <a href={startAnker("contact")} className={link}>
-              {t.header.contact}
-            </a>
             <Link href="/imprint" className={link}>
               {t.footer.imprint}
             </Link>
