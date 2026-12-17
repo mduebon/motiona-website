@@ -1,10 +1,10 @@
 # Lokale Schriften
 
-Manrope und DM Sans als Variable Fonts, heruntergeladen von Google Fonts und
-hier abgelegt, damit beim Seitenaufruf **keine** Verbindung zu
-`fonts.googleapis.com` oder `fonts.gstatic.com` entsteht — ein solcher Link
-überträgt die IP jedes Besuchers an Google, bevor ein Cookie-Banner überhaupt
-erscheinen kann.
+Alatsi, Instrument Sans und Red Hat Mono — die Schriften des Stitch-Entwurfs,
+nach dem auch systems.duebon-engineering.de gestaltet ist. Sie liegen hier,
+damit beim Seitenaufruf **keine** Verbindung zu `fonts.googleapis.com` oder
+`fonts.gstatic.com` entsteht — ein solcher Link überträgt die IP jedes
+Besuchers an Google, bevor ein Cookie-Banner überhaupt erscheinen kann.
 
 Eingebunden per `@font-face` am Kopf von `client/src/index.css`. Dort stehen
 auch die `unicode-range`-Angaben; sie stammen unverändert von Google, damit der
@@ -12,13 +12,18 @@ Browser `latin-ext` nur nachlädt, wenn der Text es braucht.
 
 | Datei | Familie | Subset |
 |---|---|---|
-| `manrope-latin.woff2` | Manrope, Gewicht 200–800 | latin |
-| `manrope-latin-ext.woff2` | Manrope, Gewicht 200–800 | latin-ext |
-| `dm-sans-latin.woff2` | DM Sans, Gewicht 100–1000 | latin |
-| `dm-sans-latin-ext.woff2` | DM Sans, Gewicht 100–1000 | latin-ext |
+| `alatsi-latin.woff2` | Alatsi 400 (Überschriften) | latin |
+| `alatsi-latin-ext.woff2` | Alatsi 400 | latin-ext |
+| `instrument-sans-latin.woff2` | Instrument Sans, Gewicht 400–700 (Text) | latin |
+| `instrument-sans-latin-ext.woff2` | Instrument Sans, Gewicht 400–700 | latin-ext |
+| `red-hat-mono-latin.woff2` | Red Hat Mono, Gewicht 300–700 (Daten, Code) | latin |
+| `red-hat-mono-latin-ext.woff2` | Red Hat Mono, Gewicht 300–700 | latin-ext |
 
-Beide stehen unter der SIL Open Font License 1.1, lokales Hosten ist erlaubt.
+Alle stehen unter der SIL Open Font License 1.1, lokales Hosten ist erlaubt.
+Bezogen aus den npm-Paketen `@fontsource/alatsi`,
+`@fontsource-variable/instrument-sans` und `@fontsource-variable/red-hat-mono`
+(Version 5.3.1), Dateien `*-wght-normal.woff2` bzw. `*-400-normal.woff2`.
 
-Zum Aktualisieren: die CSS von Google mit einem modernen User-Agent abrufen,
-die `woff2`-URLs herausziehen und die Dateien ersetzen. Die `@font-face`-Blöcke
-müssen nur angefasst werden, wenn sich die `unicode-range` ändert.
+Zum Aktualisieren: `npm pack` der drei Pakete, die Dateien aus `files/`
+umbenannt hierher kopieren. Die `@font-face`-Blöcke müssen nur angefasst
+werden, wenn sich die `unicode-range` ändert.

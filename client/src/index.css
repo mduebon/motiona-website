@@ -2,53 +2,71 @@
 @import "tw-animate-css";
 
 /*
- * Schriften liegen lokal unter client/public/fonts/ und werden NICHT von
+ * Schriften nach dem Stitch-Entwurf (derselbe wie die Startseite von
+ * systems.duebon-engineering.de): Alatsi für Überschriften, Instrument Sans
+ * für Text und Labels, Red Hat Mono für Daten und Code.
+ *
+ * Sie liegen lokal unter client/public/fonts/ und werden NICHT von
  * fonts.googleapis.com geladen. Ein Google-Fonts-Link überträgt bei jedem
  * Seitenaufruf die IP der Besucher an Google, und zwar bevor irgendein
- * Cookie-Banner erscheinen kann — dieselbe Lücke, die beim Analytics-Skript
- * geschlossen wurde.
+ * Cookie-Banner erscheinen kann.
  *
- * Es sind Variable Fonts: eine Datei je Subset deckt den gesamten
- * Strichstärkenbereich ab, deshalb font-weight als Bereich.
- *
- * Die unicode-range-Angaben stammen unverändert von Google. Deutscher Text
- * (ä ö ü ß, „Anführungszeichen", Gedankenstrich) liegt vollständig in „latin";
- * „latin-ext" wird nur für Namen mit selteneren Akzenten nachgeladen.
+ * Instrument Sans und Red Hat Mono sind Variable Fonts (font-weight als
+ * Bereich), Alatsi gibt es nur in 400. Die unicode-range-Angaben stammen
+ * unverändert von Google; deutscher Text liegt vollständig in „latin".
  */
 
 @font-face {
-  font-family: 'Manrope';
+  font-family: 'Alatsi';
   font-style: normal;
-  font-weight: 200 800;
+  font-weight: 400;
   font-display: swap;
-  src: url('/fonts/manrope-latin.woff2') format('woff2');
+  src: url('/fonts/alatsi-latin.woff2') format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
 @font-face {
-  font-family: 'Manrope';
+  font-family: 'Alatsi';
   font-style: normal;
-  font-weight: 200 800;
+  font-weight: 400;
   font-display: swap;
-  src: url('/fonts/manrope-latin-ext.woff2') format('woff2');
+  src: url('/fonts/alatsi-latin-ext.woff2') format('woff2');
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
 @font-face {
-  font-family: 'DM Sans';
+  font-family: 'Instrument Sans';
   font-style: normal;
-  font-weight: 100 1000;
+  font-weight: 400 700;
   font-display: swap;
-  src: url('/fonts/dm-sans-latin.woff2') format('woff2');
+  src: url('/fonts/instrument-sans-latin.woff2') format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
 @font-face {
-  font-family: 'DM Sans';
+  font-family: 'Instrument Sans';
   font-style: normal;
-  font-weight: 100 1000;
+  font-weight: 400 700;
   font-display: swap;
-  src: url('/fonts/dm-sans-latin-ext.woff2') format('woff2');
+  src: url('/fonts/instrument-sans-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Red Hat Mono';
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url('/fonts/red-hat-mono-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Red Hat Mono';
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url('/fonts/red-hat-mono-latin-ext.woff2') format('woff2');
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
@@ -93,62 +111,72 @@
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
   
-  /* Custom fonts for Swiss Precision Modernism */
-  --font-display: 'Manrope', system-ui, sans-serif;
-  --font-body: 'Inter', system-ui, sans-serif;
-  --font-label: 'DM Sans', system-ui, sans-serif;
+  /* Signalgrün für Punkte und Markierungen (Stitch: accent-green) */
+  --color-signal: var(--signal);
+  --color-signal-deep: var(--signal-deep);
+
+  /* Schriften nach dem Stitch-Entwurf */
+  --font-display: 'Alatsi', system-ui, sans-serif;
+  --font-body: 'Instrument Sans', system-ui, sans-serif;
+  --font-label: 'Instrument Sans', system-ui, sans-serif;
+  --font-mono: 'Red Hat Mono', ui-monospace, monospace;
 }
 
-/* Swiss Precision Modernism Color Palette */
+/*
+ * Farben nach dem Stitch-Entwurf: Flächen hellgrau, Karten weiß, dunkles
+ * Waldgrün als Primärfarbe. Die shadcn-Namen bleiben, damit die Komponenten
+ * unter components/ui ohne Änderung passen. „accent" ist bei shadcn die
+ * Hover-Fläche, deshalb das zarte Grün; das kräftige Signalgrün heißt „signal".
+ */
 :root {
-  /* Primary: Deep forest green */
-  --primary: oklch(0.35 0.08 160);
-  --primary-foreground: oklch(0.98 0.01 160);
-  
-  /* Accent: Bright lime */
-  --accent: oklch(0.88 0.18 130);
-  --accent-foreground: oklch(0.2 0.05 160);
-  
-  --sidebar-primary: oklch(0.35 0.08 160);
-  --sidebar-primary-foreground: oklch(0.98 0.01 160);
-  
-  --chart-1: oklch(0.88 0.18 130);
-  --chart-2: oklch(0.35 0.08 160);
-  --chart-3: oklch(0.45 0.1 160);
-  --chart-4: oklch(0.55 0.12 160);
-  --chart-5: oklch(0.65 0.14 160);
-  
-  --radius: 0.25rem;
-  
-  /* Light theme - Cool grays */
-  --background: oklch(0.99 0.002 220);
-  --foreground: oklch(0.25 0.01 220);
-  
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.25 0.01 220);
-  
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.25 0.01 220);
-  
-  --secondary: oklch(0.96 0.005 220);
-  --secondary-foreground: oklch(0.35 0.01 220);
-  
-  --muted: oklch(0.96 0.005 220);
-  --muted-foreground: oklch(0.55 0.01 220);
-  
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.985 0 0);
-  
-  --border: oklch(0.90 0.005 220);
-  --input: oklch(0.90 0.005 220);
-  --ring: oklch(0.35 0.08 160);
-  
-  --sidebar: oklch(0.99 0.002 220);
-  --sidebar-foreground: oklch(0.25 0.01 220);
-  --sidebar-accent: oklch(0.96 0.005 220);
-  --sidebar-accent-foreground: oklch(0.25 0.01 220);
-  --sidebar-border: oklch(0.90 0.005 220);
-  --sidebar-ring: oklch(0.35 0.08 160);
+  --primary: #1f4a3a;
+  --primary-foreground: #ffffff;
+
+  --accent: #d4e7dc;
+  --accent-foreground: #093729;
+
+  --signal: #52b788;
+  --signal-deep: #2d7a58;
+
+  --sidebar-primary: #1f4a3a;
+  --sidebar-primary-foreground: #ffffff;
+
+  --chart-1: #52b788;
+  --chart-2: #1f4a3a;
+  --chart-3: #2d7a58;
+  --chart-4: #51625a;
+  --chart-5: #a3d0bb;
+
+  --radius: 0.5rem;
+
+  --background: #f3f4f1;
+  --foreground: #1a1c1b;
+
+  --card: #ffffff;
+  --card-foreground: #1a1c1b;
+
+  --popover: #ffffff;
+  --popover-foreground: #1a1c1b;
+
+  --secondary: #edeeeb;
+  --secondary-foreground: #1a1c1b;
+
+  --muted: #f8f9f7;
+  --muted-foreground: #414944;
+
+  --destructive: #ba1a1a;
+  --destructive-foreground: #ffffff;
+
+  --border: #c8cfcb;
+  --input: #717974;
+  --ring: #1f4a3a;
+
+  --sidebar: #ffffff;
+  --sidebar-foreground: #1a1c1b;
+  --sidebar-accent: #edeeeb;
+  --sidebar-accent-foreground: #1a1c1b;
+  --sidebar-border: #c8cfcb;
+  --sidebar-ring: #1f4a3a;
 }
 
 .dark {
@@ -199,10 +227,25 @@
     font-family: var(--font-body);
   }
   
-  h1, h2, h3, h4, h5, h6 {
+  /* Alatsi gibt es nur in 400. Ohne font-synthesis würde „font-bold" sie
+     künstlich verbreitern; so bleibt sie aufrecht, egal welche Klasse steht. */
+  h1, h2, .font-display {
     font-family: var(--font-display);
-    font-weight: 700;
-    line-height: 1.1;
+    font-weight: 400;
+    font-synthesis-weight: none;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+  }
+
+  /* Zwischenüberschriften in der Textschrift, halbfett (Stitch: title) */
+  h3, h4, h5, h6 {
+    font-family: var(--font-body);
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  code, kbd, pre, samp {
+    font-family: var(--font-mono);
   }
   
   button:not(:disabled),
@@ -253,14 +296,15 @@
     min-width: 0;
   }
   
-  /* Section label styling - Swiss style uppercase labels */
+  /* Kleine Versalzeile über Überschriften (Stitch: label-md, eyebrow) */
   .section-label {
     font-family: var(--font-label);
     font-weight: 600;
     font-size: 0.75rem;
-    letter-spacing: 0.1em;
+    line-height: 1rem;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: oklch(0.55 0.01 220);
+    color: var(--primary);
   }
 
   @media (min-width: 640px) {

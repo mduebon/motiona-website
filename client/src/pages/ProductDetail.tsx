@@ -6,6 +6,7 @@ import { useHttpStatus } from "@/lib/http-status";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, ExternalLink } from "lucide-react";
 import { useState } from "react";
+import SeitenRahmen from "@/components/SeitenRahmen";
 
 export default function ProductDetail() {
   const { slug } = useParams<{ slug: string }>();
@@ -19,8 +20,8 @@ export default function ProductDetail() {
 
   if (!product) {
     return (
-      <div className="min-h-screen flex flex-col items-center justify-center">
-        <div className="text-center">
+      <SeitenRahmen>
+        <div className="container py-24 text-center">
           <h1 className="text-4xl font-bold mb-4">Product Not Found</h1>
           <p className="text-lg text-muted-foreground mb-8">
             The product you're looking for doesn't exist.
@@ -29,7 +30,7 @@ export default function ProductDetail() {
             Back to Home <ArrowRight className="w-4 h-4" />
           </Button>
         </div>
-      </div>
+      </SeitenRahmen>
     );
   }
 
@@ -41,7 +42,7 @@ export default function ProductDetail() {
 
 
   return (
-    <div className="min-h-screen bg-background">
+    <SeitenRahmen>
       {/* Hero Section */}
       <section className="scroll-animation py-12 md:py-20">
         <div className="container">
@@ -55,7 +56,7 @@ export default function ProductDetail() {
           <div className="grid md:grid-cols-3 gap-8 mb-12">
             {/* Main Image */}
             <div className="md:col-span-2">
-              <div className="relative border-2 border-dashed border-primary rounded-lg overflow-hidden bg-secondary/50 aspect-video flex items-center justify-center">
+              <div className="relative border border-border rounded-xl overflow-hidden bg-card aspect-video flex items-center justify-center">
                 {currentImage?.url ? (
                   <img
                     src={currentImage.url}
@@ -104,7 +105,7 @@ export default function ProductDetail() {
 
             {/* Product Info & Actions */}
             <div className="space-y-6">
-              <div className="bg-card rounded-lg p-6 border border-border">
+              <div className="bg-card rounded-xl p-6 border border-border">
                 <h2 className="text-xl font-semibold mb-4">
                   {isDE ? "Produktinformationen" : "Product Information"}
                 </h2>
@@ -171,7 +172,7 @@ export default function ProductDetail() {
             {features.map((feature, index) => (
               <div
                 key={index}
-                className="bg-card rounded-lg p-6 border border-border hover:border-primary/50 transition-colors"
+                className="bg-card rounded-xl p-6 border border-border hover:border-primary/50 transition-colors"
               >
                 <h3 className="text-lg font-semibold mb-2">{feature.title}</h3>
                 <p className="text-muted-foreground">{feature.description}</p>
@@ -246,6 +247,6 @@ export default function ProductDetail() {
           </Button>
         </div>
       </section>
-    </div>
+    </SeitenRahmen>
   );
 }

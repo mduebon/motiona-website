@@ -50,18 +50,25 @@ deploy.sh               git pull, pnpm install, pnpm build, pm2 reload
 
 ## Gestaltung
 
-Die Gestaltungssprache ist im Kopf von `client/src/pages/Home.tsx` beschrieben
-und in `client/src/index.css` als Tokens hinterlegt:
+Die Gestaltung folgt dem Stitch-Entwurf, nach dem auch die Startseite von
+systems.duebon-engineering.de gebaut ist (Stitch-Projekt 6460301256328872172).
+Tokens in `client/src/index.css`, Kopf und Fuß aller öffentlichen Seiten in
+`client/src/components/SeitenRahmen.tsx`:
 
-- **Swiss Precision Modernism**, 8px-Raster, strenge Ausrichtung
-- Primärfarbe dunkles Waldgrün, Akzent helles Limettengrün
-- Schriften: **Manrope** (Display), **Inter** (Fließtext), **DM Sans** (Labels)
-- Bewegung sparsam, 250–300 ms ease-in-out
-- Radius klein (`--radius: 0.25rem`)
+- Flächen hellgrau (`bg-background`), Karten und Bänder weiß (`bg-card`) mit
+  feiner Linie (`border-border`), keine Schatten
+- Primärfarbe dunkles Waldgrün (`primary`), zartes Grün für Symbolfelder und
+  Hover (`accent`), kräftiges Signalgrün nur für Punkte und Marken (`signal`)
+- Schriften: **Alatsi** (Überschriften, nur 400), **Instrument Sans** (Text,
+  Labels, Zwischenüberschriften halbfett), **Red Hat Mono** (Daten, Code)
+- Abschnittskopf: Versalzeile (`section-label`), Überschrift links,
+  Erläuterung rechts; ein dunkles Band (`bg-primary`) als Ruhepunkt
+- Radius 8 px, Karten 12 px; Bewegung sparsam, Zustandswechsel 120–150 ms
 
 Farben immer über die Tokens ansprechen (`text-primary`, `bg-secondary`,
 `text-muted-foreground`), nie als Hex-Werte im Markup. Neue Seiten übernehmen
-diese Sprache, statt eine eigene aufzumachen.
+diese Sprache, statt eine eigene aufzumachen. Der Stitch-Export lädt Tailwind
+und Google Fonts per CDN — davon nichts übernehmen, Schriften liegen lokal.
 
 ## Auslieferung und Suchmaschinen
 
@@ -236,8 +243,5 @@ heißt: noch nicht geklärt, nicht „egal".
       `client/public/images/kinetik/`, siehe Hinweisdatei dort. Das `<img>` ist
       in `Beispiele.tsx` solange auskommentiert, damit kein Haarstrich
       erscheint — Markup steht im Kommentar daneben
-- [ ] Der Fließtext läuft auf `system-ui`, nicht auf Inter: `--font-body` in
-      `index.css` nennt Inter, geladen wurde es nie. Entweder Inter lokal
-      ergänzen oder das Token an die Wirklichkeit anpassen
 - [ ] Datenschutzseite juristisch prüfen lassen — Abschnitt 12 beschreibt
       wahrheitsgemäß, was der Code tut, ist aber keine Rechtsberatung

@@ -1,25 +1,24 @@
 import { useLanguage } from '@/contexts/LanguageContext';
+import SeitenRahmen from '@/components/SeitenRahmen';
 
 export default function Imprint() {
   const { t } = useLanguage();
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-slate-50 to-white">
-      {/* Header Spacing */}
-      <div className="h-20" />
+    <SeitenRahmen>
 
       {/* Main Content */}
-      <div className="container max-w-4xl py-16 px-4">
-        <h1 className="text-4xl font-bold text-slate-900 mb-8">
+      <div className="container max-w-4xl py-12 md:py-16">
+        <h1 className="mb-8 text-[32px] leading-[38px] md:text-5xl md:leading-[54px]">
           {t.imprint.title}
         </h1>
 
         {/* Company Details Section */}
         <section className="mb-12">
-          <h2 className="text-2xl font-semibold text-slate-800 mb-4 pb-2 border-b-2 border-teal-600">
+          <h2 className="text-2xl font-semibold text-foreground mb-4 pb-2 border-b-2 border-primary">
             {t.imprint.companyDetails}
           </h2>
-          <div className="space-y-2 text-slate-700">
+          <div className="space-y-2 text-muted-foreground">
             <p className="font-semibold text-lg">{t.imprint.companyName}</p>
             <p>{t.imprint.address}</p>
             <p>{t.imprint.city}</p>
@@ -29,10 +28,10 @@ export default function Imprint() {
 
         {/* Legal Information Section */}
         <section className="mb-12">
-          <h2 className="text-2xl font-semibold text-slate-800 mb-4 pb-2 border-b-2 border-teal-600">
+          <h2 className="text-2xl font-semibold text-foreground mb-4 pb-2 border-b-2 border-primary">
             {t.imprint.legalInformation}
           </h2>
-          <div className="space-y-3 text-slate-700">
+          <div className="space-y-3 text-muted-foreground">
             <div>
               <p className="font-semibold">{t.imprint.registerCourt}</p>
               <p>{t.imprint.registerCourtValue}</p>
@@ -50,19 +49,19 @@ export default function Imprint() {
 
         {/* Contact Section */}
         <section className="mb-12">
-          <h2 className="text-2xl font-semibold text-slate-800 mb-4 pb-2 border-b-2 border-teal-600">
+          <h2 className="text-2xl font-semibold text-foreground mb-4 pb-2 border-b-2 border-primary">
             {t.imprint.contact}
           </h2>
-          <div className="space-y-3 text-slate-700">
+          <div className="space-y-3 text-muted-foreground">
             <div>
               <p className="font-semibold">{t.imprint.phone}</p>
-              <a href="tel:+4970711384161" className="text-teal-600 hover:text-teal-700">
+              <a href="tel:+4970711384161" className="text-primary hover:text-primary/80">
                 {t.imprint.phoneValue}
               </a>
             </div>
             <div>
               <p className="font-semibold">{t.imprint.email}</p>
-              <a href="mailto:mail@duebon-engineering.de" className="text-teal-600 hover:text-teal-700">
+              <a href="mailto:mail@duebon-engineering.de" className="text-primary hover:text-primary/80">
                 {t.imprint.emailValue}
               </a>
             </div>
@@ -72,7 +71,7 @@ export default function Imprint() {
                 href="https://www.duebon-engineering.de" 
                 target="_blank" 
                 rel="noopener noreferrer"
-                className="text-teal-600 hover:text-teal-700"
+                className="text-primary hover:text-primary/80"
               >
                 {t.imprint.websiteValue}
               </a>
@@ -80,6 +79,6 @@ export default function Imprint() {
           </div>
         </section>
       </div>
-    </div>
+    </SeitenRahmen>
   );
 }
