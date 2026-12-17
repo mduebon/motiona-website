@@ -48,12 +48,32 @@ export const translations = {
     hero: {
       motionaCta: "Discover MotionA",
       systemplanerCta: "Open the System Planner",
-      label: "Embedded · Real-Time · AI · Motion Control",
-      title1: "Engineering for",
-      title2: "embedded real-time",
-      title3: "and AI systems.",
+      label: "MotionA motion control",
+      title: "Industrial control and motion without the ballast.",
       description:
-        "Dübon Engineering GmbH builds embedded, real-time and AI systems for industrial automation — with MotionA as our flagship motion control product.",
+        "MotionA is the alternative to the classic PLC: hard real time where motion needs it, and the freedom of your own software everywhere else.",
+      // Je Zeile ein Ballast der klassischen SPS und was MotionA stattdessen
+      // tut. Bewusst ohne Zahlen: Für Zeit- oder Kostenersparnis gibt es
+      // keinen Beleg, deshalb steht der Ablauf da und nicht die Ersparnis.
+      ballastLabel: "What you leave behind",
+      ballast: [
+        {
+          titel: "Closed ecosystem",
+          text: "No vendor lock-in. You choose drives and components freely.",
+        },
+        {
+          titel: "Expensive special hardware",
+          text: "Standard hardware from microcontroller to industrial PC, suited to price-sensitive series.",
+        },
+        {
+          titel: "Costly changes",
+          text: "Describe what should happen, check it in the simulator, deploy it to the machine. No reprogramming.",
+        },
+        {
+          titel: "Lack of openness",
+          text: "An open system: install whatever your application needs. MotionA provides the real time around it.",
+        },
+      ],
       exploreSolutions: "Explore Solutions",
       watchDemo: "MotionA in 4 minutes",
       realtime: "Real-time",
@@ -551,12 +571,32 @@ export const translations = {
     hero: {
       motionaCta: "MotionA entdecken",
       systemplanerCta: "Zum Systemplaner",
-      label: "Embedded · Echtzeit · KI · Motion Control",
-      title1: "Engineering für",
-      title2: "eingebettete Echtzeit-",
-      title3: "und KI-Systeme.",
+      label: "Bewegungssteuerung MotionA",
+      title: "Industrielle Steuerung und Bewegung ohne Ballast.",
       description:
-        "Die Dübon Engineering GmbH entwickelt eingebettete Echtzeit- und KI-Systeme für die industrielle Automation — mit MotionA als unserem Flaggschiff im Motion Control.",
+        "MotionA ist die Alternative zur klassischen SPS: harte Echtzeit dort, wo die Bewegung sie braucht, und sonst die Freiheit Ihrer eigenen Software.",
+      // Je Zeile ein Ballast der klassischen SPS und was MotionA stattdessen
+      // tut. Bewusst ohne Zahlen: Für Zeit- oder Kostenersparnis gibt es
+      // keinen Beleg, deshalb steht der Ablauf da und nicht die Ersparnis.
+      ballastLabel: "Was Sie hinter sich lassen",
+      ballast: [
+        {
+          titel: "Geschlossenes Ökosystem",
+          text: "Kein Hersteller-Lock-in. Antriebe und Komponenten wählen Sie frei.",
+        },
+        {
+          titel: "Teure Spezialhardware",
+          text: "Standard-Hardware vom Mikrocontroller bis zum Industrie-PC, passend für preissensible Serien.",
+        },
+        {
+          titel: "Aufwendige Änderungen",
+          text: "Beschreiben, was passieren soll, im Simulator prüfen, auf die Anlage spielen. Ohne neu zu programmieren.",
+        },
+        {
+          titel: "Fehlende Offenheit",
+          text: "Ein offenes System: Installieren Sie, was Ihre Anwendung braucht. MotionA sorgt für die Echtzeit drumherum.",
+        },
+      ],
       exploreSolutions: "Lösungen entdecken",
       watchDemo: "MotionA in 4 Minuten",
       realtime: "Echtzeit",

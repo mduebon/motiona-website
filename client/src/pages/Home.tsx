@@ -4,7 +4,8 @@
  * Aufbau und Gestaltung nach dem Stitch-Screen „Firmen-Startseite — Dübon
  * Engineering" (Projekt 6460301256328872172), im selben Design-System wie
  * systems.duebon-engineering.de:
- * - Aufmacher weiß, Text links, Bildkarte rechts
+ * - Aufmacher weiß, Text links, Bildkarte rechts; darunter der Ballast der
+ *   klassischen SPS (durchgestrichen) und was MotionA stattdessen tut
  * - schmale Förderleiste, darunter zwei große Einstiegskarten
  *   (MotionA dunkelgrün, Systemplaner weiß)
  * - Abschnitte abwechselnd hellgrau und weiß, Kopf links: Versalzeile + Überschrift
@@ -69,7 +70,7 @@ export default function Home() {
               </p>
 
               <h1 className="text-[32px] leading-[38px] md:text-5xl md:leading-[54px]">
-                {t.hero.title1} {t.hero.title2} {t.hero.title3}
+                {t.hero.title}
               </h1>
 
               <p className="max-w-xl text-lg leading-7 text-muted-foreground">
@@ -133,6 +134,22 @@ export default function Home() {
                 </div>
               </div>
             </div>
+          </div>
+
+          {/* Der Ballast der klassischen SPS, durchgestrichen, und was
+              MotionA stattdessen tut */}
+          <div className="mt-10 border-t border-border pt-8">
+            <div className="section-label mb-4">{t.hero.ballastLabel}</div>
+            <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+              {t.hero.ballast.map(punkt => (
+                <li key={punkt.titel} className="flex flex-col gap-1.5">
+                  <span className="text-sm font-semibold text-muted-foreground line-through decoration-signal-deep decoration-2">
+                    {punkt.titel}
+                  </span>
+                  <span className="text-[15px] leading-6">{punkt.text}</span>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </section>
