@@ -4,7 +4,7 @@
  * Aufbau und Gestaltung nach dem Stitch-Screen „Firmen-Startseite — Dübon
  * Engineering" (Projekt 6460301256328872172), im selben Design-System wie
  * systems.duebon-engineering.de:
- * - Aufmacher weiß, Text links, Bildkarte rechts; darunter der Ballast der
+ * - Aufmacher weiß, ohne Bild, Überschrift groß; darunter der Ballast der
  *   klassischen SPS (durchgestrichen) und was Kinetakt stattdessen tut
  * - schmale Förderleiste, darunter zwei große Einstiegskarten
  *   (Kinetakt dunkelgrün, Systemplaner weiß)
@@ -51,7 +51,7 @@ import {
 } from "@/components/Bausteine";
 
 export default function Home() {
-  const { language, t } = useLanguage();
+  const { t } = useLanguage();
   useScrollAnimation();
 
   return (
@@ -59,8 +59,10 @@ export default function Home() {
       {/* ------------------------------------------------ Aufmacher */}
       <section className="border-b border-border bg-card">
         <div className="container py-10 md:py-16">
-          <div className="grid items-center gap-8 lg:grid-cols-12">
-            <div className="flex flex-col items-start gap-6 lg:col-span-6">
+          {/* Ohne Bild: Die Überschrift trägt den Aufmacher allein, die
+              Ballast-Leiste darunter ist der Blickfang. Das Herz-Motiv steht
+              als Video auf /kinetakt und wird hier nicht wiederholt. */}
+          <div className="flex max-w-4xl flex-col items-start gap-6">
               <p className="inline-flex items-center gap-2 rounded-full bg-accent px-3 py-1.5 text-xs font-semibold text-accent-foreground">
                 <span
                   className="h-2 w-2 shrink-0 rounded-full bg-signal-deep"
@@ -69,11 +71,11 @@ export default function Home() {
                 {t.hero.label}
               </p>
 
-              <h1 className="text-[32px] leading-[38px] md:text-5xl md:leading-[54px]">
+              <h1 className="text-[36px] leading-[42px] md:text-6xl md:leading-[68px]">
                 {t.hero.title}
               </h1>
 
-              <p className="max-w-xl text-lg leading-7 text-muted-foreground">
+              <p className="max-w-2xl text-lg leading-7 text-muted-foreground md:text-xl md:leading-8">
                 {t.hero.description}
               </p>
 
@@ -101,39 +103,6 @@ export default function Home() {
                   {t.hero.watchDemo}
                 </Link>
               </div>
-            </div>
-
-            <div className="lg:col-span-6">
-              <div className="overflow-hidden rounded-2xl border border-border bg-background">
-                <div className="flex items-center justify-between gap-4 border-b border-border bg-muted px-6 py-3">
-                  <span className="flex items-center gap-2 font-mono text-[13px] leading-5">
-                    <span
-                      className="h-2.5 w-2.5 rounded-full bg-signal"
-                      aria-hidden="true"
-                    />
-                    {t.hero.realtime} · {t.hero.precise}
-                  </span>
-                  <span className="font-mono text-[13px] leading-5 text-muted-foreground">
-                    Kinetakt
-                  </span>
-                </div>
-                <div className="p-4">
-                  <img
-                    src="/images/video/RgzSc_ilglc.webp"
-                    alt={
-                      language === "de"
-                        ? "SCARA, XY-Portal und Delta-Roboter, alle mit derselben Steuerungslogik"
-                        : "SCARA, XY gantry and delta robot, all driven by the same control logic"
-                    }
-                    width={1280}
-                    height={720}
-                    className="aspect-video h-auto w-full rounded-lg object-cover"
-                    fetchPriority="high"
-                    decoding="async"
-                  />
-                </div>
-              </div>
-            </div>
           </div>
 
           {/* Der Ballast der klassischen SPS, durchgestrichen, und was
