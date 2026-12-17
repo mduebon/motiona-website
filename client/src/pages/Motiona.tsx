@@ -14,10 +14,9 @@
  * Der Ablauf in drei Schritten aus dem Entwurf fehlt bewusst: Dafür gibt es
  * noch keinen abgestimmten Text.
  *
- * Doku und API sind vorerst Platzhalter ohne Links, deutlich als solche
- * gekennzeichnet: Die Doku kommt als Release-Paket aus dem ActionGraph-Repo,
- * die API-Referenz erst mit der neuen API-Version. Jeder Platzhalter sagt,
- * was dort hinkommt und woher.
+ * Doku und API sind ausgeblendet, bis es Inhalte gibt: Die Doku kommt als
+ * Release-Paket aus dem ActionGraph-Repo, die API-Referenz erst mit der neuen
+ * API-Version. Was dort hinkommt, steht in translations.ts (s.doku, s.api).
  *
  * Die Demos sind die drei Einstiegsvideos aus /videos (`kategorie:
  * "einstieg"` in translations.ts), damit Titel und Reihenfolge nur an einer
@@ -56,10 +55,16 @@ import {
   Symbol,
 } from "@/components/Bausteine";
 
+/** Video zum Beispiel im Aufmacher: ein Prompt, drei Maschinen. */
+const BEISPIEL = "RgzSc_ilglc";
+
 export default function Motiona() {
   const { t } = useLanguage();
   const s = t.motiona;
   const demos = t.videos.eintraege.filter(e => e.kategorie === "einstieg");
+  const beispielTitel =
+    t.videos.eintraege.find(e => e.varianten.some(v => v.id === BEISPIEL))
+      ?.titel ?? s.beispielLabel;
 
   return (
     <SeitenRahmen>
@@ -100,35 +105,39 @@ export default function Motiona() {
               </div>
             </div>
 
-            {/* Dunkle Bildkarte wie im Entwurf: Bildschirmfoto der Steuerung */}
+            {/* Dunkle Karte wie im Entwurf, mit dem Beispiel zum Kernsatz:
+                Video erst nach Klick (VideoEmbed), darunter die Erklärung */}
             <div className="lg:col-span-6">
-              <div className="overflow-hidden rounded-2xl border border-foreground bg-foreground">
+              <figure className="overflow-hidden rounded-2xl border border-foreground bg-foreground">
                 <div className="flex items-center justify-between gap-4 border-b border-background/10 bg-background/5 px-6 py-3 font-mono text-[13px] leading-5">
                   <span className="flex items-center gap-2 text-background">
                     <span
                       className="h-2.5 w-2.5 rounded-full bg-signal"
                       aria-hidden="true"
                     />
-                    Kinetakt
+                    {s.beispielLabel}
                   </span>
-                  <span className="text-signal">ActionGraph</span>
+                  <span className="text-signal">{s.beispielMaschinen}</span>
                 </div>
                 <div className="p-4">
-                  <img
-                    src="/images/caroussel/Screenshot 2026-02-18 110631.webp"
-                    alt="Kinetakt Interface Screenshot"
-                    className="aspect-video w-full rounded-lg object-cover"
-                    fetchPriority="high"
-                    decoding="async"
+                  <VideoEmbed
+                    id={BEISPIEL}
+                    titel={beispielTitel}
+                    dauer={DAUER[BEISPIEL]}
+                    titelImFeld={false}
+                    bildunterschrift={false}
                   />
                 </div>
-              </div>
+                <figcaption className="px-6 pb-5 text-[13px] leading-5 text-background/80">
+                  {s.beispiel}
+                </figcaption>
+              </figure>
             </div>
           </div>
         </div>
       </section>
 
-      {/* ------------------------------------------------ Was Kinetakt macht */}
+      {/* ------------------------------------------------ So funktioniert Kinetakt */}
       <Abschnitt>
         <Kopf label="Kinetakt" title={s.wasH} />
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
@@ -340,26 +349,10 @@ export default function Motiona() {
         </div>
       </Abschnitt>
 
-      {/* ------------------------------------------------ Doku und API */}
-      <Abschnitt weiss>
-        <Kopf label={s.platzhalter} title={`${s.dokuH} · ${s.apiH}`} />
-        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-          {[...s.doku, s.api].map(d => (
-            <div
-              key={d.titel}
-              className="flex flex-col gap-2 rounded-xl border-2 border-dashed border-border bg-background p-6"
-            >
-              <div className="section-label text-muted-foreground">
-                {s.platzhalter}
-              </div>
-              <h3 className="text-base">{d.titel}</h3>
-              <p className="text-[13px] leading-5 text-muted-foreground">
-                {d.text}
-              </p>
-            </div>
-          ))}
-        </div>
-      </Abschnitt>
+      {/* Doku und API: ausgeblendet, bis es Inhalte gibt. Interne
+          Platzhalter gehören nicht auf eine öffentliche Seite. Die Texte
+          (s.dokuH, s.doku, s.apiH, s.api) bleiben in translations.ts und
+          beschreiben, was dort hinkommt. */}
 
       {/* ------------------------------------------------ Förderung */}
       <Foerderleiste />

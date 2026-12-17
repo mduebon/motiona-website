@@ -49,7 +49,7 @@ export const translations = {
       motionaCta: "Discover Kinetakt",
       systemplanerCta: "Open the System Planner",
       label: "Kinetakt motion control",
-      title: "Industrial control and motion without the ballast.",
+      title: "One controller. Many machines.",
       description:
         "Kinetakt is the alternative to the classic PLC: hard real time where motion needs it, and the freedom of your own software everywhere else.",
       // Je Zeile ein Ballast der klassischen SPS und was Kinetakt stattdessen
@@ -67,7 +67,7 @@ export const translations = {
         },
         {
           titel: "Costly changes",
-          text: "Describe what should happen, check it in the simulator, deploy it to the machine. No reprogramming.",
+          text: "Describe what should happen, check it in the simulator, deploy it to the machine. You change the description, not the controller code.",
         },
         {
           titel: "Lack of openness",
@@ -168,7 +168,7 @@ export const translations = {
     // Products Hub Section
     productsHub: {
       label: "PRODUCTS",
-      title: "Core Portfolio Highlights",
+      title: "Products from our development",
       description:
         "Explore examples of our work. Contact us to discuss our full range of standard products and custom services.",
       categories: {
@@ -419,7 +419,7 @@ export const translations = {
       was: [
         "VS Code in the browser, set up for ActionGraph, the language Kinetakt is programmed in.",
         "Ready-to-run ActionGraph examples to read, change and run.",
-        "The simulator with a 3D view. The simulator is the controller itself, connected to simulated instead of real drives — what runs here runs the same way on a real machine.",
+        "The simulator with a 3D view. The simulator is the controller itself, connected to simulated instead of real drives — simulation and real machine use the same control logic.",
         "No installation and no account. A current browser is enough.",
       ],
       dauerH: "How long a session lasts",
@@ -447,11 +447,18 @@ export const translations = {
         "Kinetakt is the motion control system of Dübon Engineering GmbH for robots, gantries and machines. Our contribution ends at the motors: control, spatial model, choreography, simulation and commissioning come from us; the mechanics are built by you or your machine builder.",
       playgroundKnopf: "Try it in the Playground",
       demosKnopf: "Watch demos",
-      wasH: "What Kinetakt does",
+      wasH: "How Kinetakt works",
+      // Das Beispiel direkt neben dem Kernsatz, damit er nicht abstrakt
+      // bleibt. Aus dem Video RgzSc_ilglc; die Szene ist simuliert und wird
+      // so genannt.
+      beispielLabel: "Example",
+      beispielMaschinen: "XY gantry · SCARA · delta",
+      beispiel:
+        "“Construct a heart and draw an arrow” — described once, drawn by three machines at the same time. The same motion commands run on all three kinematics; only the machine description differs. The axes are simulated, with the same control logic that runs on a real machine.",
       was: [
         "A spatial model: the controller knows where every object is and how the objects relate to each other.",
         "Choreography instead of paths: motion is described as a relationship, the controller computes the path from it.",
-        "Simulation is the controller itself, connected to simulated drives instead of real ones. What runs in the simulation runs the same way on the machine.",
+        "Simulation and machine use the same control logic: the simulator is the controller itself, connected to simulated drives instead of real ones.",
         "Deterministic execution, static checks before the start and verification in the digital twin.",
       ],
       demosH: "Demos",
@@ -572,7 +579,7 @@ export const translations = {
       motionaCta: "Kinetakt entdecken",
       systemplanerCta: "Zum Systemplaner",
       label: "Bewegungssteuerung Kinetakt",
-      title: "Industrielle Steuerung und Bewegung ohne Ballast.",
+      title: "Eine Steuerung. Viele Maschinen.",
       description:
         "Kinetakt ist die Alternative zur klassischen SPS: harte Echtzeit dort, wo die Bewegung sie braucht, und sonst die Freiheit Ihrer eigenen Software.",
       // Je Zeile ein Ballast der klassischen SPS und was Kinetakt stattdessen
@@ -590,7 +597,7 @@ export const translations = {
         },
         {
           titel: "Aufwendige Änderungen",
-          text: "Beschreiben, was passieren soll, im Simulator prüfen, auf die Anlage spielen. Ohne neu zu programmieren.",
+          text: "Beschreiben, was passieren soll, im Simulator prüfen, auf die Anlage spielen. Sie ändern die Beschreibung, nicht den Code der Steuerung.",
         },
         {
           titel: "Fehlende Offenheit",
@@ -691,7 +698,7 @@ export const translations = {
     // Products Hub Section
     productsHub: {
       label: "PRODUKTE",
-      title: "Kern-Portfolio Highlights",
+      title: "Produkte aus unserer Entwicklung",
       description:
         "Entdecken Sie Beispiele unserer Arbeit. Kontaktieren Sie uns, um unser vollständiges Angebot an Standardprodukten und kundenspezifischen Dienstleistungen zu besprechen.",
       categories: {
@@ -942,7 +949,7 @@ export const translations = {
       was: [
         "VS Code im Browser, eingerichtet für ActionGraph, die Sprache, in der Kinetakt programmiert wird.",
         "Lauffähige ActionGraph-Beispiele zum Lesen, Ändern und Ausführen.",
-        "Den Simulator mit 3D-Ansicht. Der Simulator ist die Steuerung selbst, nur an simulierte statt an reale Antriebe angebunden — was hier läuft, läuft auf der realen Anlage genauso.",
+        "Den Simulator mit 3D-Ansicht. Der Simulator ist die Steuerung selbst, nur an simulierte statt an reale Antriebe angebunden — Simulation und reale Anlage nutzen dieselbe Steuerungslogik.",
         "Keine Installation und kein Konto. Ein aktueller Browser genügt.",
       ],
       dauerH: "Wie lange eine Sitzung läuft",
@@ -965,11 +972,18 @@ export const translations = {
         "Kinetakt ist die Bewegungssteuerung der Dübon Engineering GmbH für Roboter, Portale und Maschinen. Unser Beitrag endet bei den Motoren: Steuerung, räumliches Modell, Choreografie, Simulation und Inbetriebnahme kommen von uns, die Mechanik bauen Sie oder Ihr Maschinenbauer.",
       playgroundKnopf: "Im Playground ausprobieren",
       demosKnopf: "Demos ansehen",
-      wasH: "Was Kinetakt macht",
+      wasH: "So funktioniert Kinetakt",
+      // Das Beispiel direkt neben dem Kernsatz, damit er nicht abstrakt
+      // bleibt. Aus dem Video RgzSc_ilglc; die Szene ist simuliert und wird
+      // so genannt.
+      beispielLabel: "Beispiel",
+      beispielMaschinen: "XY-Portal · SCARA · Delta",
+      beispiel:
+        "„Construct a heart and draw an arrow“ — einmal beschrieben, von drei Maschinen gleichzeitig gezeichnet. Auf allen drei Kinematiken laufen dieselben Bewegungsbefehle, nur die Maschinenbeschreibung unterscheidet sich. Die Achsen sind simuliert, mit derselben Steuerungslogik wie auf der realen Anlage.",
       was: [
         "Ein räumliches Modell: Die Steuerung weiß, wo jedes Objekt steht und wie die Objekte zueinander stehen.",
         "Choreografie statt Bahnen: Beschrieben wird eine Beziehung, die Bahn rechnet die Steuerung daraus.",
-        "Die Simulation ist die Steuerung selbst, nur an simulierte statt an reale Antriebe angebunden. Was in der Simulation läuft, läuft auf der Anlage genauso.",
+        "Simulation und Anlage nutzen dieselbe Steuerungslogik: Der Simulator ist die Steuerung selbst, nur an simulierte statt an reale Antriebe angebunden.",
         "Deterministische Ausführung, statische Prüfung vor dem Start und Verifikation im digitalen Zwilling.",
       ],
       demosH: "Demos",
