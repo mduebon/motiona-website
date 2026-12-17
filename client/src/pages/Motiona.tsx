@@ -8,7 +8,8 @@
  *
  * Aufbau nach dem Stitch-Screen „MotionA — Produktseite" (Projekt
  * 6460301256328872172): Aufmacher mit dunkler Bildkarte, „Was MotionA macht"
- * als vier Karten, Demos als Videokarten, Playground als dunkelgrünes Band,
+ * als vier Karten, „Wann MotionA passt" und die Kinematiken (beides früher
+ * auf der Startseite), Artikel und App Notes nach den Demos, Demos als Videokarten, Playground als dunkelgrünes Band,
  * Bezug als zwei Karten, Doku und API kompakt, Förderleiste, Kontaktkarte.
  * Der Ablauf in drei Schritten aus dem Entwurf fehlt bewusst: Dafür gibt es
  * noch keinen abgestimmten Text.
@@ -24,8 +25,12 @@
  */
 
 import {
+  ArrowLeftRight,
   ArrowRight,
   Boxes,
+  FileText,
+  Layers,
+  PlayCircle,
   ExternalLink,
   Mail,
   Network,
@@ -36,7 +41,7 @@ import {
   Cpu,
 } from "lucide-react";
 import { Link } from "wouter";
-import SeitenRahmen from "@/components/SeitenRahmen";
+import SeitenRahmen, { ARTIKEL, PLAYLIST } from "@/components/SeitenRahmen";
 import VideoEmbed from "@/components/VideoEmbed";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { DAUER } from "@/lib/video-dauer";
@@ -143,6 +148,60 @@ export default function Motiona() {
         </div>
       </Abschnitt>
 
+      {/* ------------------------------------------------ Wann MotionA passt */}
+      <Abschnitt weiss>
+        <Kopf label={s.passtLabel} title={s.passtH} />
+        <div className="grid gap-4 md:grid-cols-3">
+          {[ArrowLeftRight, Cpu, Layers].map((icon, i) => {
+            const punkt = s.passt[i];
+            if (!punkt) return null;
+            return (
+              <article
+                key={punkt.titel}
+                className={`${KARTE} flex h-full flex-col gap-2 bg-background p-6`}
+              >
+                <Symbol icon={icon} />
+                <h3 className="mt-1 text-lg">{punkt.titel}</h3>
+                <p className="text-[15px] leading-6 text-muted-foreground">
+                  {punkt.text}
+                </p>
+              </article>
+            );
+          })}
+        </div>
+      </Abschnitt>
+
+      {/* ------------------------------------------------ Kinematiken */}
+      <Abschnitt>
+        <Kopf
+          label={t.versatility.label}
+          title={t.versatility.title}
+          description={t.versatility.description}
+        />
+        <div className={`${KARTE} mb-4 bg-white p-4`}>
+          <img
+            src="/images/robot-types-illustration.webp"
+            alt="Robot Types: SCARA, Delta, Gantry, Cobot, Custom"
+            className="h-auto w-full"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+          {t.versatility.robots.map(robot => (
+            <div
+              key={robot.title}
+              className={`${KARTE} flex h-full flex-col gap-1 bg-card p-4`}
+            >
+              <h3 className="text-base">{robot.title}</h3>
+              <p className="text-[13px] leading-5 text-muted-foreground">
+                {robot.description}
+              </p>
+            </div>
+          ))}
+        </div>
+      </Abschnitt>
+
       {/* ------------------------------------------------ Demos */}
       <Abschnitt id="demos" weiss>
         <div className="mb-8 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
@@ -184,6 +243,41 @@ export default function Motiona() {
               </div>
             );
           })}
+        </div>
+      </Abschnitt>
+
+      {/* ------------------------------------------------ Artikel, App Notes */}
+      <Abschnitt>
+        <Kopf label={s.weiterlesenLabel} title={s.weiterlesenH} />
+        <div className="grid gap-6 md:grid-cols-2">
+          {[
+            { ...s.artikel, url: ARTIKEL, icon: FileText },
+            { ...s.appNotes, url: PLAYLIST, icon: PlayCircle },
+          ].map(eintrag => (
+            <a
+              key={eintrag.titel}
+              href={eintrag.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`${KARTE} flex h-full items-start justify-between gap-4 bg-card p-6 transition-colors duration-150 hover:border-primary`}
+            >
+              <span className="flex items-start gap-4">
+                <Symbol icon={eintrag.icon} />
+                <span className="flex flex-col gap-1">
+                  <span className="text-base font-semibold">
+                    {eintrag.titel}
+                  </span>
+                  <span className="font-mono text-[13px] text-muted-foreground">
+                    {eintrag.untertitel}
+                  </span>
+                  <span className="mt-1 text-[13px] leading-5 text-muted-foreground">
+                    {eintrag.text}
+                  </span>
+                </span>
+              </span>
+              <ExternalLink className="h-4 w-4 shrink-0 text-primary" />
+            </a>
+          ))}
         </div>
       </Abschnitt>
 

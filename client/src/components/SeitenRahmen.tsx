@@ -213,11 +213,6 @@ function SeitenFuss() {
                 </a>
               </li>
               <li>
-                <a href={t.rbtx.produkt} {...extern} className={link}>
-                  {t.footer.productLinks.pricing}
-                </a>
-              </li>
-              <li>
                 <a href={t.systemplaner.url} {...extern} className={link}>
                   {t.systemplaner.hinweis}
                 </a>

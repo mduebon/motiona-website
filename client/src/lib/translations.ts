@@ -61,24 +61,6 @@ export const translations = {
       shopBadge: "Online shop",
       shopSubtitle: "Plan and request axis systems (German).",
     },
-    // Trust Strip
-    trustStrip: {
-      research: {
-        title: "BSFZ-certified R&D",
-        description:
-          "Recognised under the German research allowance (Forschungszulage) for our innovative work.",
-      },
-      company: {
-        title: "GmbH since 2017",
-        description:
-          "Established engineering firm — accountable, contract-ready, long-term partner.",
-      },
-      investment: {
-        title: "Self-funded R&D",
-        description:
-          "Independent, owner-led — we reinvest into our own platform and research.",
-      },
-    },
     // Supporters / Funding Strip
     supporters: {
       label: "SUPPORTED & FUNDED BY",
@@ -86,103 +68,6 @@ export const translations = {
         { name: "Covision", logo: "/images/covision-logo.jpg" },
         { name: "MFG", logo: "/images/mfg-logo.png" },
         { name: "BSFZ", logo: "/images/bsfz-logo.png" },
-      ],
-    },
-    // Use Cases Section
-    useCases: {
-      label: "USE CASES",
-      title: "When to use MotionA",
-      description:
-        "MotionA is the perfect solution when you need powerful motion control without the complexity.",
-      cases: [
-        {
-          title: "Looking for alternatives to PLCs?",
-          description:
-            "Break free from traditional PLC limitations with a flexible, modern motion control platform.",
-        },
-        {
-          title: "Need realtime without the complexity?",
-          description:
-            "Get real-time performance without diving into complex realtime programming.",
-        },
-        {
-          title: "Motion without the hassle?",
-          description:
-            "Achieve sophisticated motion control without the burden of complex infrastructure.",
-        },
-        {
-          title: "Low cost for series production?",
-          description:
-            "Cost-effective solution perfectly suited for series production requirements.",
-        },
-        {
-          title: "Want to unlock the full power of AI?",
-          description:
-            "Leverage AI capabilities for your realtime motion tasks with seamless integration.",
-        },
-      ],
-    },
-    // Core Capabilities Section
-    coreCapabilities: {
-      label: "CORE CAPABILITIES",
-      title: "One Core, Any Environment",
-      description:
-        "MotionA is a highly adaptable and integrated control solution designed for a wide range of processing environments. Its core principle is flexibility.",
-      capabilities: [
-        {
-          title: "Any Processor",
-          description:
-            "Run on microcontrollers, embedded PCs (x86, ARM), or full Linux/Windows systems. Complete hardware freedom.",
-        },
-        {
-          title: "Flexible Integration",
-          description:
-            "Seamlessly integrate into virtually any new or existing robotic system with our adaptable architecture.",
-        },
-        {
-          title: "Real-Time Performance",
-          description:
-            "Runs on every real-time system, from bare-metal microcontrollers to Linux with real-time patches for deterministic control.",
-        },
-        {
-          title: "OS Agnostic",
-          description:
-            "Works with Linux and Windows-based systems for versatile integration with your existing infrastructure.",
-        },
-        {
-          title: "No Vendor Lock-in",
-          description:
-            "Choose the best hardware for your application without being tied to a specific vendor or ecosystem.",
-        },
-      ],
-    },
-    // Advanced Capabilities Section
-    advancedCapabilities: {
-      label: "ADVANCED CAPABILITIES",
-      title: "Motor Configuration and Supervision",
-      description:
-        "Comprehensive tools for monitoring, configuring, and optimizing your motion control system in real-time.",
-      features: [
-        {
-          title: "Real-Time Data Supervision",
-          description:
-            "Monitor critical dynamics across multiple axes simultaneously. MotionA logs high-resolution data—including position, velocity, and torque—allowing engineers to visualize performance and diagnose bottlenecks as they happen.",
-        },
-        {
-          title: "Comprehensive Motor Configuration",
-          description:
-            "Streamline setup with a centralized interface for defining operational modes (such as CSP), homing methods, and safety limits. Fine-tune interpolation times and current ratings to protect your hardware while maximizing throughput.",
-        },
-        {
-          title: "AI-Powered Automated Tuning",
-          description:
-            "Eliminate the complexity of manual PID calibration. MotionA utilizes advanced AI algorithms to analyze motor behavior and automatically calculate optimal parameters, reducing settling times and vibration for smoother, more precise motion.",
-        },
-        {
-          title: "Advanced Diagnostics",
-          description:
-            "Access deep-layer information through dedicated data channels. From tracking Status Words to monitoring digital inputs, MotionA provides the transparency needed for proactive maintenance and rapid troubleshooting.",
-        },
       ],
     },
     // Versatility Section
@@ -210,7 +95,7 @@ export const translations = {
         {
           title: "Cobots",
           description:
-            "Collaborative robots designed for safe human-robot interaction in shared workspaces.",
+            "Collaborative robots for humans and robots working in shared workspaces.",
         },
         {
           title: "Custom Systems",
@@ -236,7 +121,7 @@ export const translations = {
           tag: "DMTF STANDARD",
           title: "Redfish Management",
           description:
-            "Standardized, RESTful hardware management with the DMTF Redfish API: out-of-band/BMC integration, schema implementation on embedded Linux, and secure remote monitoring and control for your devices.",
+            "Standardized, RESTful hardware management with the DMTF Redfish API: out-of-band/BMC integration, schema implementation on embedded Linux, and remote monitoring and control for your devices.",
         },
         {
           title: "Embedded Linux & FPGA",
@@ -256,44 +141,13 @@ export const translations = {
         {
           title: "Connectivity & IoT",
           description:
-            "Secure remote monitoring and long-range connectivity via LoRaWAN, SNMP, and browser-based real-time dashboards.",
+            "Remote monitoring and long-range connectivity via LoRaWAN, SNMP, and browser-based real-time dashboards.",
         },
       ],
-    },
-    // Resources Section
-    resources: {
-      label: "RESOURCES",
-      title: "Your Next Move",
-      description:
-        "Dive deeper into MotionA and discover how it can transform your motion control.",
-      items: [
-        {
-          title: "Read the Article",
-          subtitle: "Motion Control Neu Gedacht",
-          description:
-            "Get an in-depth perspective in our feature article from Industrielle Automation magazine.",
-          cta: "Feature Article",
-        },
-        {
-          title: "Read the App Notes",
-          subtitle: "YouTube Playlist",
-          description:
-            "Short, practical notes — one task each, with the script that describes it and the machine running it.",
-          cta: "YouTube Playlist",
-        },
-        {
-          title: "Buy MotionA-Spark",
-          subtitle: "Available on RBTX",
-          description:
-            "The integrated controller for delta robots, gantries and custom kinematics — with specifications and current pricing on the igus marketplace.",
-          cta: "View on RBTX",
-        },
-      ],
-      viewPricing: "View Pricing & TCO",
     },
     // Products Hub Section
     productsHub: {
-      label: "CORE PORTFOLIO HIGHLIGHTS",
+      label: "PRODUCTS",
       title: "Core Portfolio Highlights",
       description:
         "Explore examples of our work. Contact us to discuss our full range of standard products and custom services.",
@@ -330,9 +184,9 @@ export const translations = {
     // Contact Section
     contact: {
       label: "GET IN TOUCH",
-      title: "Let's Discuss Your Motion Control Needs",
+      title: "Let's Discuss Your Requirements",
       description:
-        "Reach out to our team to explore how MotionA can power your next robotic innovation.",
+        "Whether MotionA, the System Planner or embedded development: write to us or give us a call.",
       address: {
         title: "Address",
         street: "Teichäcker 4",
@@ -358,7 +212,6 @@ export const translations = {
       productLinks: {
         software: "MotionA Software",
         spark: "MotionA-Spark",
-        pricing: "Pricing & TCO",
       },
       resources: "Resources",
       resourceLinks: {
@@ -616,6 +469,37 @@ export const translations = {
       foerderH: "Supported and funded by",
       kontakt: "Questions about a project?",
       kontaktLink: "Contact",
+      // Von der Startseite hierher gezogen und zusammengefasst: früher fünf
+      // Anwendungsfälle und fünf Kernfunktionen, die sich gegenseitig
+      // wiederholten.
+      passtLabel: "Use cases",
+      passtH: "When MotionA fits",
+      passt: [
+        {
+          titel: "An alternative to the PLC",
+          text: "Motion is described as relationships between objects, not as a fixed PLC step sequence. Hard real time without low-level programming.",
+        },
+        {
+          titel: "Free choice of hardware",
+          text: "Runs on microcontrollers, embedded PCs (x86, ARM), on Linux with RT patch and on Windows. You choose the hardware that suits the application, without being tied to one vendor.",
+        },
+        {
+          titel: "New and existing machines",
+          text: "The architecture is adaptable: MotionA fits into new and existing robot systems, from prototype to series. AI functions can be part of the motion task.",
+        },
+      ],
+      weiterlesenLabel: "Read more",
+      weiterlesenH: "Article and app notes",
+      artikel: {
+        titel: "Feature article",
+        untertitel: "Motion Control neu gedacht",
+        text: "An in-depth perspective in the magazine Industrielle Automation.",
+      },
+      appNotes: {
+        titel: "App notes",
+        untertitel: "YouTube playlist",
+        text: "Short, practical notes — one task each, with the script that describes it and the machine running it.",
+      },
     },
     cookieConsent: {
       title: "Cookie Settings",
@@ -680,24 +564,6 @@ export const translations = {
       shopBadge: "Online-Shop",
       shopSubtitle: "Achssysteme planen und anfragen.",
     },
-    // Trust Strip
-    trustStrip: {
-      research: {
-        title: "BSFZ-zertifizierte F&E",
-        description:
-          "Anerkannt im Rahmen der deutschen Forschungszulage für innovative Entwicklungstätigkeit.",
-      },
-      company: {
-        title: "GmbH seit 2017",
-        description:
-          "Etabliertes Ingenieurbüro — verlässlich, vertragsfähig, langfristiger Partner.",
-      },
-      investment: {
-        title: "Eigenfinanzierte F&E",
-        description:
-          "Inhabergeführt und unabhängig — wir reinvestieren in unsere eigene Plattform und Forschung.",
-      },
-    },
     // Supporters / Funding Strip
     supporters: {
       label: "UNTERSTÜTZT & GEFÖRDERT DURCH",
@@ -705,103 +571,6 @@ export const translations = {
         { name: "Covision", logo: "/images/covision-logo.jpg" },
         { name: "MFG", logo: "/images/mfg-logo.png" },
         { name: "BSFZ", logo: "/images/bsfz-logo.png" },
-      ],
-    },
-    // Use Cases Section
-    useCases: {
-      label: "ANWENDUNGSFÄLLE",
-      title: "Wann ist MotionA die richtige Wahl?",
-      description:
-        "MotionA ist die ideale Lösung, wenn Sie leistungsstarke Bewegungssteuerung ohne unnötige Komplexität benötigen.",
-      cases: [
-        {
-          title: "Suchen Sie Alternativen zur SPS?",
-          description:
-            "Lösen Sie sich von den Einschränkungen traditioneller SPSen mit einer flexiblen, modernen Steuerungsplattform.",
-        },
-        {
-          title: "Benötigen Sie Echtzeit ohne Komplexität?",
-          description:
-            "Profitieren Sie von harter Echtzeit-Performance, ohne sich in komplexer Low-Level-Programmierung zu verlieren.",
-        },
-        {
-          title: "Motion Control ohne Overhead?",
-          description:
-            "Realisieren Sie anspruchsvolle Bewegungsabläufe ohne die Last schwerfälliger Infrastruktur.",
-        },
-        {
-          title: "Kosteneffizienz in der Serie?",
-          description:
-            "Eine wirtschaftliche Lösung, perfekt skalierbar für die Serienproduktion.",
-        },
-        {
-          title: "Wollen Sie die Power von KI nutzen?",
-          description:
-            "Integrieren Sie KI-Funktionen nahtlos in Ihre Echtzeit-Bewegungsaufgaben.",
-        },
-      ],
-    },
-    // Core Capabilities Section
-    coreCapabilities: {
-      label: "KERNFUNKTIONEN",
-      title: "Ein Core, jede Umgebung",
-      description:
-        "MotionA ist eine hochgradig anpassbare Steuerungslösung, entwickelt für verschiedenste Prozessumgebungen. Unser Kernprinzip ist Flexibilität.",
-      capabilities: [
-        {
-          title: "Hardware-Unabhängigkeit",
-          description:
-            "Läuft auf Mikrocontrollern, Embedded-PCs (x86, ARM) oder vollständigen Linux/Windows-Systemen. Totale Hardware-Freiheit.",
-        },
-        {
-          title: "Flexible Integration",
-          description:
-            "Dank unserer anpassbaren Architektur integrieren Sie MotionA nahtlos in praktisch jedes neue oder bestehende Robotersystem.",
-        },
-        {
-          title: "Echtzeit-Performance",
-          description:
-            "Funktioniert auf jedem Echtzeit-System – vom Bare-Metal-Mikrocontroller bis zu Linux mit RT-Patch für deterministische Steuerung.",
-        },
-        {
-          title: "Betriebssystem-agnostisch",
-          description:
-            "Kompatibel mit Linux- und Windows-basierten Systemen für eine vielseitige Integration in Ihre bestehende Infrastruktur.",
-        },
-        {
-          title: "Kein Vendor Lock-in",
-          description:
-            "Wählen Sie die beste Hardware für Ihre Anwendung, ohne an einen bestimmten Hersteller oder ein geschlossenes Ökosystem gebunden zu sein.",
-        },
-      ],
-    },
-    // Advanced Capabilities Section
-    advancedCapabilities: {
-      label: "ERWEITERTE FUNKTIONEN",
-      title: "Motorkonfiguration und Überwachung",
-      description:
-        "Umfassende Tools zur Überwachung, Konfiguration und Optimierung Ihres Systems in Echtzeit.",
-      features: [
-        {
-          title: "Echtzeit-Datenüberwachung",
-          description:
-            "Überwachen Sie kritische Dynamiken über mehrere Achsen gleichzeitig. MotionA protokolliert hochauflösende Daten – inklusive Position, Geschwindigkeit und Drehmoment – zur Visualisierung und Diagnose in Echtzeit.",
-        },
-        {
-          title: "Zentrale Motorkonfiguration",
-          description:
-            "Vereinfachen Sie die Einrichtung mit einer zentralen Schnittstelle für Betriebsmodi (z. B. CSP), Homing-Methoden und Sicherheitsgrenzen. Optimieren Sie Interpolationszeiten und Stromwerte für maximalen Durchsatz und Hardware-Schutz.",
-        },
-        {
-          title: "KI-gestütztes Auto-Tuning",
-          description:
-            "Keine manuelle PID-Kalibrierung mehr: MotionA nutzt KI-Algorithmen, um das Motorverhalten zu analysieren und optimale Parameter automatisch zu berechnen. Das Resultat: Geringere Einschwingzeiten und weniger Vibrationen.",
-        },
-        {
-          title: "Erweiterte Diagnose",
-          description:
-            "Greifen Sie über dedizierte Datenkanäle auf tiefergehende Systeminformationen zu. Vom Tracking der Statuswörter bis zur Überwachung digitaler Eingänge bietet MotionA volle Transparenz für proaktive Wartung.",
-        },
       ],
     },
     // Versatility Section
@@ -829,7 +598,7 @@ export const translations = {
         {
           title: "Cobots",
           description:
-            "Kollaborative Roboter für die sichere Mensch-Roboter-Interaktion.",
+            "Kollaborative Roboter für die Zusammenarbeit von Mensch und Roboter.",
         },
         {
           title: "Sondermaschinen",
@@ -855,7 +624,7 @@ export const translations = {
           tag: "DMTF-STANDARD",
           title: "Redfish-Management",
           description:
-            "Standardisiertes, RESTful Hardware-Management mit der DMTF-Redfish-API: Out-of-Band-/BMC-Integration, Schema-Implementierung auf Embedded Linux sowie sichere Fernüberwachung und -steuerung Ihrer Geräte.",
+            "Standardisiertes, RESTful Hardware-Management mit der DMTF-Redfish-API: Out-of-Band-/BMC-Integration, Schema-Implementierung auf Embedded Linux sowie Fernüberwachung und -steuerung Ihrer Geräte.",
         },
         {
           title: "Embedded Linux & FPGA",
@@ -875,44 +644,13 @@ export const translations = {
         {
           title: "Konnektivität & IoT",
           description:
-            "Sichere Fernüberwachung und Langstrecken-Konnektivität über LoRaWAN, SNMP und browserbasierte Echtzeit-Dashboards.",
+            "Fernüberwachung und Langstrecken-Konnektivität über LoRaWAN, SNMP und browserbasierte Echtzeit-Dashboards.",
         },
       ],
-    },
-    // Resources Section
-    resources: {
-      label: "RESSOURCEN",
-      title: "Ihr nächster Schritt",
-      description:
-        "Tauchen Sie tiefer in MotionA ein und erfahren Sie, wie Sie Ihre Steuerungstechnik transformieren können.",
-      items: [
-        {
-          title: "Artikel lesen",
-          subtitle: "Motion Control neu gedacht",
-          description:
-            'Lesen Sie unseren Feature-Artikel im Magazin "Industrielle Automation".',
-          cta: "Zum Artikel",
-        },
-        {
-          title: "App Notes lesen",
-          subtitle: "YouTube-Playlist",
-          description:
-            "Kurze Praxisnotizen — je eine Aufgabe, das Skript, das sie beschreibt, und die Maschine, die sie ausführt.",
-          cta: "Zur YouTube-Playlist",
-        },
-        {
-          title: "MotionA-Spark kaufen",
-          subtitle: "Erhältlich über RBTX",
-          description:
-            "Die integrierte Steuerung für Delta-Roboter, Portale und eigene Kinematiken — mit Datenblatt und aktuellem Preis auf dem igus-Marktplatz.",
-          cta: "Auf RBTX ansehen",
-        },
-      ],
-      viewPricing: "Preise & TCO ansehen",
     },
     // Products Hub Section
     productsHub: {
-      label: "KERN-PORTFOLIO HIGHLIGHTS",
+      label: "PRODUKTE",
       title: "Kern-Portfolio Highlights",
       description:
         "Entdecken Sie Beispiele unserer Arbeit. Kontaktieren Sie uns, um unser vollständiges Angebot an Standardprodukten und kundenspezifischen Dienstleistungen zu besprechen.",
@@ -951,7 +689,7 @@ export const translations = {
       label: "KONTAKT",
       title: "Sprechen wir über Ihre Anforderungen",
       description:
-        "Kontaktieren Sie unser Team und erfahren Sie, wie MotionA Ihre nächste Roboter-Innovation antreiben kann.",
+        "Ob MotionA, Systemplaner oder Embedded-Entwicklung: Schreiben Sie uns oder rufen Sie an.",
       address: {
         title: "Anschrift",
         street: "Teichäcker 4",
@@ -977,7 +715,6 @@ export const translations = {
       productLinks: {
         software: "MotionA Software",
         spark: "MotionA-Spark",
-        pricing: "Preise & TCO",
       },
       resources: "Ressourcen",
       resourceLinks: {
@@ -1230,6 +967,37 @@ export const translations = {
       foerderH: "Unterstützt und gefördert durch",
       kontakt: "Fragen zu einem Projekt?",
       kontaktLink: "Kontakt",
+      // Von der Startseite hierher gezogen und zusammengefasst: früher fünf
+      // Anwendungsfälle und fünf Kernfunktionen, die sich gegenseitig
+      // wiederholten.
+      passtLabel: "Anwendungsfälle",
+      passtH: "Wann MotionA passt",
+      passt: [
+        {
+          titel: "Alternative zur SPS",
+          text: "Bewegung wird als Beziehung zwischen Objekten beschrieben, nicht als feste SPS-Schrittkette. Harte Echtzeit ohne Low-Level-Programmierung.",
+        },
+        {
+          titel: "Freie Wahl der Hardware",
+          text: "Läuft auf Mikrocontrollern, Embedded-PCs (x86, ARM), unter Linux mit RT-Patch und unter Windows. Sie wählen die Hardware, die zur Anwendung passt, ohne an einen Hersteller gebunden zu sein.",
+        },
+        {
+          titel: "Neue und bestehende Anlagen",
+          text: "Die Architektur ist anpassbar: MotionA lässt sich in neue und bestehende Robotersysteme einbinden, vom Prototyp bis zur Serie. KI-Funktionen können Teil der Bewegungsaufgabe sein.",
+        },
+      ],
+      weiterlesenLabel: "Weiterlesen",
+      weiterlesenH: "Artikel und App Notes",
+      artikel: {
+        titel: "Feature-Artikel",
+        untertitel: "Motion Control neu gedacht",
+        text: "Ausführlich im Magazin Industrielle Automation.",
+      },
+      appNotes: {
+        titel: "App Notes",
+        untertitel: "YouTube-Playlist",
+        text: "Kurze Praxisnotizen — je eine Aufgabe, das Skript, das sie beschreibt, und die Maschine, die sie ausführt.",
+      },
     },
     cookieConsent: {
       title: "Cookie-Einstellungen",

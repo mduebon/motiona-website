@@ -4,27 +4,21 @@
  * Aufbau und Gestaltung nach dem Stitch-Screen „Firmen-Startseite — Dübon
  * Engineering" (Projekt 6460301256328872172), im selben Design-System wie
  * systems.duebon-engineering.de:
- * - Aufmacher weiß, Text links mit Vertrauensmerkmalen, Bildkarte rechts
+ * - Aufmacher weiß, Text links, Bildkarte rechts
  * - schmale Förderleiste, darunter zwei große Einstiegskarten
  *   (MotionA dunkelgrün, Systemplaner weiß)
  * - Abschnitte abwechselnd hellgrau und weiß, Kopf links: Versalzeile + Überschrift
  * - Kontakt als dunkelgrüner Block am Ende
  * - Flächen über Tokens (bg-background, bg-card, bg-primary), keine Schatten
  *
- * Die Texte kommen unverändert aus lib/translations.ts. Kernfunktionen und
- * erweiterte Funktionen (mit den Bildschirmfotos) stehen im Stitch-Screen
- * nicht mehr auf der Startseite; sie bleiben hier, im selben Raster.
+ * Die Startseite ist die Firmenseite: Einstieg zu MotionA und Systemplaner,
+ * Leistungen, Produkte, Kontakt. Was MotionA im Einzelnen kann (Anwendungs-
+ * fälle, Kinematiken, Artikel und App Notes), steht auf /motiona und wird
+ * hier bewusst nicht wiederholt. Die BSFZ steht in der Förderleiste, nicht
+ * noch einmal als Vertrauensmerkmal im Aufmacher.
  */
 
 import {
-  ArrowLeftRight,
-  Zap,
-  Layers,
-  TrendingDown,
-  BrainCircuit,
-  Cpu,
-  Monitor,
-  Settings,
   Gauge,
   ArrowRight,
   ArrowUpRight,
@@ -33,22 +27,17 @@ import {
   Mail,
   MapPin,
   PlayCircle,
-  BadgeCheck,
-  Building2,
-  Shield,
   CircuitBoard,
   ShieldCheck,
   Server,
   Network,
   Radio,
-  FileText,
-  ShoppingBag,
 } from "lucide-react";
 import { Link } from "wouter";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 import { getProductBySlug } from "@/lib/products";
-import SeitenRahmen, { ARTIKEL, PLAYLIST } from "@/components/SeitenRahmen";
+import SeitenRahmen from "@/components/SeitenRahmen";
 import {
   Abschnitt,
   Foerderleiste,
@@ -110,25 +99,6 @@ export default function Home() {
                   <PlayCircle className="h-5 w-5" />
                   {t.hero.watchDemo}
                 </Link>
-              </div>
-
-              {/* Vertrauensmerkmale — Forschungszulage, GmbH, Entwicklung */}
-              <div className="grid w-full gap-4 border-t border-border pt-6 sm:grid-cols-3">
-                {[
-                  { icon: BadgeCheck, ...t.trustStrip.research },
-                  { icon: Building2, ...t.trustStrip.company },
-                  { icon: Shield, ...t.trustStrip.investment },
-                ].map(({ icon: Icon, title, description }) => (
-                  <div key={title} className="flex flex-col gap-1">
-                    <span className="flex items-center gap-1.5 text-sm font-semibold">
-                      <Icon className="h-5 w-5 shrink-0 text-signal-deep" />
-                      {title}
-                    </span>
-                    <span className="text-[13px] leading-5 text-muted-foreground">
-                      {description}
-                    </span>
-                  </div>
-                ))}
               </div>
             </div>
 
@@ -225,112 +195,8 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ------------------------------------------------ Einsatzkriterien */}
-      <Abschnitt id="features" weiss>
-        <div className="scroll-animation">
-          <Kopf
-            label={t.useCases.label}
-            title={t.useCases.title}
-            description={t.useCases.description}
-          />
-          <div className="grid gap-4 md:grid-cols-3 lg:grid-cols-5">
-            {[ArrowLeftRight, Zap, Layers, TrendingDown, BrainCircuit].map(
-              (icon, index) => {
-                const useCase = t.useCases.cases[index];
-                if (!useCase) return null;
-                return (
-                  <article
-                    key={index}
-                    className={`${KARTE} flex h-full flex-col gap-2 bg-background p-6`}
-                  >
-                    <Symbol icon={icon} />
-                    <h3 className="mt-1 text-base">{useCase.title}</h3>
-                    <p className="text-[13px] leading-5 text-muted-foreground">
-                      {useCase.description}
-                    </p>
-                  </article>
-                );
-              }
-            )}
-          </div>
-        </div>
-      </Abschnitt>
-
-      {/* ------------------------------------------------ Kernfunktionen */}
-      <Abschnitt>
-        <div className="scroll-animation">
-          <Kopf
-            label={t.coreCapabilities.label}
-            title={t.coreCapabilities.title}
-            description={t.coreCapabilities.description}
-          />
-          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-5">
-            {[Cpu, Layers, Zap, Monitor, Settings].map((icon, index) => {
-              const capability = t.coreCapabilities.capabilities[index];
-              const letzte = index === 4;
-              return (
-                <div
-                  key={index}
-                  className={`flex flex-col gap-3 rounded-xl p-6 ${letzte ? "bg-primary text-primary-foreground" : `${KARTE} bg-card`}`}
-                >
-                  <div className="flex items-center justify-between">
-                    <Symbol icon={icon} />
-                    <span
-                      className={`font-mono text-[13px] ${letzte ? "text-signal" : "text-primary"}`}
-                    >
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
-                  </div>
-                  <h3
-                    className={`text-lg ${letzte ? "text-primary-foreground" : ""}`}
-                  >
-                    {capability.title}
-                  </h3>
-                  <p
-                    className={`text-sm leading-relaxed ${letzte ? "text-primary-foreground/80" : "text-muted-foreground"}`}
-                  >
-                    {capability.description}
-                  </p>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </Abschnitt>
-
-      {/* ------------------------------------------------ Kinematiken */}
-      <Abschnitt weiss>
-        <Kopf
-          label={t.versatility.label}
-          title={t.versatility.title}
-          description={t.versatility.description}
-        />
-        <div className={`${KARTE} mb-4 bg-white p-4`}>
-          <img
-            src="/images/robot-types-illustration.webp"
-            alt="Robot Types: SCARA, Delta, Gantry, Cobot, Custom"
-            className="h-auto w-full"
-            loading="lazy"
-            decoding="async"
-          />
-        </div>
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-          {t.versatility.robots.map((robot, index) => (
-            <div
-              key={index}
-              className={`${KARTE} flex h-full flex-col gap-1 bg-background p-4`}
-            >
-              <h3 className="text-base">{robot.title}</h3>
-              <p className="text-[13px] leading-5 text-muted-foreground">
-                {robot.description}
-              </p>
-            </div>
-          ))}
-        </div>
-      </Abschnitt>
-
       {/* ------------------------------------------------ Leistungen */}
-      <Abschnitt id="leistungen">
+      <Abschnitt id="leistungen" weiss>
         <div className="scroll-animation">
           <Kopf
             label={t.expertise.label}
@@ -344,7 +210,7 @@ export default function Home() {
                 return (
                   <article
                     key={index}
-                    className={`${KARTE} flex h-full flex-col gap-2 bg-card p-6`}
+                    className={`${KARTE} flex h-full flex-col gap-2 bg-background p-6`}
                   >
                     <div className="flex items-center justify-between gap-2">
                       <Symbol icon={icon} />
@@ -367,7 +233,7 @@ export default function Home() {
       </Abschnitt>
 
       {/* ------------------------------------------------ Produkte */}
-      <Abschnitt id="products" weiss>
+      <Abschnitt id="products">
         <div className="scroll-animation">
           <Kopf
             label={t.productsHub.label}
@@ -387,7 +253,7 @@ export default function Home() {
                 <Link
                   key={product.id}
                   href={`/product/${product.id}`}
-                  className={`${KARTE} group flex h-full flex-col overflow-hidden bg-background transition-colors duration-150 hover:border-primary`}
+                  className={`${KARTE} group flex h-full flex-col overflow-hidden bg-card transition-colors duration-150 hover:border-primary`}
                 >
                   {bild && (
                     <div className="border-b border-border bg-muted p-4">
@@ -417,62 +283,6 @@ export default function Home() {
               );
             })}
           </div>
-        </div>
-      </Abschnitt>
-
-      {/* ------------------------------------------------ Ressourcen */}
-      <Abschnitt>
-        <div className="scroll-animation">
-          <Kopf
-            label={t.resources.label}
-            title={t.resources.title}
-            description={t.resources.description}
-          />
-          <div className="grid gap-6 md:grid-cols-3">
-            {[
-              { ...t.resources.items[0], url: ARTIKEL, icon: FileText },
-              { ...t.resources.items[1], url: PLAYLIST, icon: PlayCircle },
-              { ...t.resources.items[2], url: t.rbtx.produkt, icon: ShoppingBag },
-            ].map(resource => (
-              <a
-                key={resource.title}
-                href={resource.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`${KARTE} flex h-full flex-col gap-3 bg-card p-6 transition-colors duration-150 hover:border-primary`}
-              >
-                <div className="flex items-start justify-between gap-4">
-                  <div className="flex items-center gap-4">
-                    <Symbol icon={resource.icon} />
-                    <div>
-                      <h3 className="text-base">{resource.title}</h3>
-                      <span className="font-mono text-[13px] text-muted-foreground">
-                        {resource.subtitle}
-                      </span>
-                    </div>
-                  </div>
-                  <ExternalLink className="h-4 w-4 shrink-0 text-primary" />
-                </div>
-                <p className="flex-1 text-[13px] leading-5 text-muted-foreground">
-                  {resource.description}
-                </p>
-                <span className="text-sm font-semibold text-primary">
-                  {resource.cta}
-                </span>
-              </a>
-            ))}
-          </div>
-          {/* Führte auf eine Confluence-Seite hinter einer Zugriffssperre.
-              Auf RBTX steht ein gepflegter Preis. */}
-          <a
-            href={t.rbtx.produkt}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={`${KNOPF_PRIMAER} mt-8`}
-          >
-            {t.resources.viewPricing}
-            <ArrowRight className="h-4 w-4" />
-          </a>
         </div>
       </Abschnitt>
 
