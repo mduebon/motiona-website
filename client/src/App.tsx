@@ -15,6 +15,7 @@ import About from "./pages/About";
 import Videos from "./pages/Videos";
 import Playground from "./pages/Playground";
 import Motiona from "./pages/Motiona";
+import Cra from "./pages/Cra";
 import { KINETIK_BASIS } from "./pages/kinetik/seiten";
 import Uebersicht from "./pages/kinetik/Uebersicht";
 import Beispiele from "./pages/kinetik/Beispiele";
@@ -33,6 +34,7 @@ function Router() {
       <Route path={"/videos"} component={Videos} />
       <Route path={"/playground"} component={Playground} />
       <Route path={"/kinetakt"} component={Motiona} />
+      <Route path={"/cyber-resilience-act"} component={Cra} />
 
       {/*
         Der unverlinkte Kinetik-Bereich. Basispfad und Reihenfolge stehen in

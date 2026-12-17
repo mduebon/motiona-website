@@ -58,6 +58,7 @@ function SeitenKopf() {
     { href: "/kinetakt", label: t.motiona.title },
     { href: t.systemplaner.url, label: t.systemplaner.label, extern: true },
     { href: startAnker("leistungen"), label: t.header.services, anker: true },
+    { href: "/cyber-resilience-act", label: t.cra.nav },
     { href: startAnker("products"), label: t.header.products, anker: true },
     { href: "/videos", label: t.videos.title },
     { href: "/playground", label: t.playground.title },
@@ -247,6 +248,11 @@ function SeitenFuss() {
               <li>
                 <Link href="/about" className={link}>
                   {t.about.title}
+                </Link>
+              </li>
+              <li>
+                <Link href="/cyber-resilience-act" className={link}>
+                  {t.cra.title}
                 </Link>
               </li>
               <li>
