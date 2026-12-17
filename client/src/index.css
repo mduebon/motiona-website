@@ -123,60 +123,64 @@
 }
 
 /*
- * Farben nach dem Stitch-Entwurf: Flächen hellgrau, Karten weiß, dunkles
- * Waldgrün als Primärfarbe. Die shadcn-Namen bleiben, damit die Komponenten
- * unter components/ui ohne Änderung passen. „accent" ist bei shadcn die
- * Hover-Fläche, deshalb das zarte Grün; das kräftige Signalgrün heißt „signal".
+ * Farben im Ton des Dübon-Logos (Türkis #12A89A, Farbton 174°), aufgebaut
+ * wie im Stitch-Entwurf: Flächen hellgrau, Karten weiß, dunkles Petrol als
+ * Primärfarbe. Bis Dezember 2026 war die Palette waldgrün (Farbton ~150°)
+ * und biss sich mit dem Logo. Die shadcn-Namen bleiben, damit die
+ * Komponenten unter components/ui ohne Änderung passen. „accent" ist bei
+ * shadcn die Hover-Fläche, deshalb das zarte Türkis; das kräftige
+ * Logo-Türkis heißt „signal". Petrol #0A3835 ist so dunkel gewählt, dass
+ * Signal-Text darauf noch 4,35:1 Kontrast hat.
  */
 :root {
-  --primary: #1f4a3a;
+  --primary: #0a3835;
   --primary-foreground: #ffffff;
 
-  --accent: #d4e7dc;
-  --accent-foreground: #093729;
+  --accent: #d3ece9;
+  --accent-foreground: #06302c;
 
-  --signal: #52b788;
-  --signal-deep: #2d7a58;
+  --signal: #12a89a;
+  --signal-deep: #0b7a70;
 
-  --sidebar-primary: #1f4a3a;
+  --sidebar-primary: #0a3835;
   --sidebar-primary-foreground: #ffffff;
 
-  --chart-1: #52b788;
-  --chart-2: #1f4a3a;
-  --chart-3: #2d7a58;
-  --chart-4: #51625a;
-  --chart-5: #a3d0bb;
+  --chart-1: #12a89a;
+  --chart-2: #0a3835;
+  --chart-3: #0b7a70;
+  --chart-4: #4f5f5d;
+  --chart-5: #9fd6cf;
 
   --radius: 0.5rem;
 
-  --background: #f3f4f1;
-  --foreground: #1a1c1b;
+  --background: #f2f4f4;
+  --foreground: #1a1c1c;
 
   --card: #ffffff;
-  --card-foreground: #1a1c1b;
+  --card-foreground: #1a1c1c;
 
   --popover: #ffffff;
-  --popover-foreground: #1a1c1b;
+  --popover-foreground: #1a1c1c;
 
-  --secondary: #edeeeb;
-  --secondary-foreground: #1a1c1b;
+  --secondary: #eceeee;
+  --secondary-foreground: #1a1c1c;
 
-  --muted: #f8f9f7;
-  --muted-foreground: #414944;
+  --muted: #f7f9f9;
+  --muted-foreground: #414948;
 
   --destructive: #ba1a1a;
   --destructive-foreground: #ffffff;
 
-  --border: #c8cfcb;
-  --input: #717974;
-  --ring: #1f4a3a;
+  --border: #c6cfcd;
+  --input: #707978;
+  --ring: #0a3835;
 
   --sidebar: #ffffff;
-  --sidebar-foreground: #1a1c1b;
-  --sidebar-accent: #edeeeb;
-  --sidebar-accent-foreground: #1a1c1b;
-  --sidebar-border: #c8cfcb;
-  --sidebar-ring: #1f4a3a;
+  --sidebar-foreground: #1a1c1c;
+  --sidebar-accent: #eceeee;
+  --sidebar-accent-foreground: #1a1c1c;
+  --sidebar-border: #c6cfcd;
+  --sidebar-ring: #0a3835;
 }
 
 .dark {

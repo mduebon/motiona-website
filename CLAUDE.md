@@ -65,8 +65,10 @@ Förderleiste in `client/src/components/Bausteine.tsx`:
 
 - Flächen hellgrau (`bg-background`), Karten und Bänder weiß (`bg-card`) mit
   feiner Linie (`border-border`), keine Schatten
-- Primärfarbe dunkles Waldgrün (`primary`), zartes Grün für Symbolfelder und
-  Hover (`accent`), kräftiges Signalgrün nur für Punkte und Marken (`signal`)
+- Farben im Ton des Dübon-Logos: Primärfarbe dunkles Petrol (`primary`,
+  #0A3835), zartes Türkis für Symbolfelder und Hover (`accent`), Logo-Türkis
+  #12A89A nur für Punkte und Marken (`signal`). Kein Waldgrün mehr: Es biss
+  sich mit dem Logo (Farbton 150° gegen 174°)
 - Schriften: **Alatsi** (Überschriften, nur 400), **Instrument Sans** (Text,
   Labels, Zwischenüberschriften halbfett), **Red Hat Mono** (Daten, Code)
 - Abschnittskopf: Versalzeile (`section-label`), Überschrift links,
