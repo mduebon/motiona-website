@@ -91,34 +91,32 @@ export const translations = {
     // Versatility Section
     versatility: {
       label: "VERSATILITY",
-      title: "From Cobots to Gantries",
+      title: "From Gantries to Six-Axis Robots",
       description:
         "Whether you choose the software core or the integrated hardware, Kinetakt provides a robust foundation for a wide spectrum of robotic applications.",
       robots: [
         {
-          title: "SCARA Robots",
+          title: "Gantry Systems",
           description:
-            "Selective Compliance Assembly Robot Arm for precise assembly and pick-and-place operations.",
+            "Multi-axis linear systems for large workspaces, dispensing and milling.",
+        },
+        {
+          title: "SCARA Robots",
+          description: "Swing-arm robots for assembly and pick-and-place.",
         },
         {
           title: "Delta Robots",
-          description:
-            "High-speed parallel robots perfect for pick-and-place tasks in packaging and assembly.",
+          description: "Fast parallel kinematics for packaging and assembly.",
         },
         {
-          title: "Gantry Systems",
+          title: "Six-Axis Robots and Cobots",
           description:
-            "Multi-axis linear motion systems for large workspace applications and CNC machines.",
+            "Articulated robots for machine tending and for working alongside people.",
         },
         {
-          title: "Cobots",
+          title: "Custom Machines",
           description:
-            "Collaborative robots for humans and robots working in shared workspaces.",
-        },
-        {
-          title: "Custom Systems",
-          description:
-            "Tailored mechanical solutions ranging from complex specialized machinery to simplified automation, engineered into an intuitive robotic platform.",
+            "Tailored solutions, from special-purpose machines to simple automation.",
         },
       ],
     },
@@ -521,12 +519,32 @@ export const translations = {
      */
     motiona: {
       title: "Kinetakt",
+      tagline: "Python · Real time · Simulator",
+      heroSatz:
+        "Describe motion in Python, run it in real time, on the machine and in the simulator.",
       kernsatz:
         "What is described is not a fixed, programmed path but a relationship between objects — and the motion follows from it.",
       intro:
         "Kinetakt is the motion control system of Dübon Engineering GmbH for robots, gantries and machines. Our contribution ends at the motors: control, spatial model, choreography, simulation and commissioning come from us; the mechanics are built by you or your machine builder.",
       playgroundKnopf: "Try it in the Playground",
       demosKnopf: "Watch demos",
+      dokuKnopf: "Documentation",
+      folgt: "coming soon",
+      programmLabel: "Python",
+      programmH: "What a program looks like",
+      programmIntro:
+        "You write your sequences in Python. A pick-and-place looks like this:",
+      programmCode: `cycle = Seq(
+    Wait(station.part_present),                       # until a part is there
+    Move(tool, to=part.point(0, 0, 0.12)),            # above the part
+    Move(tool, to=part.point(0, 0, 0), narrow=near),  # slowly down
+    Emit(gripper.close), Wait(gripper.closed),        # grip
+    Move(tool, to=tray.point(0, 0, 0.12)),            # to the tray
+    Emit(gripper.close, high=False),                  # release
+)
+await cell.run(cycle)`,
+      programmNachsatz:
+        "The plan names places and signals, not terminals or joint angles. The same program runs on a gantry, a SCARA or a delta, on the machine and in the simulator.",
       wasH: "How Kinetakt works",
       // Das Beispiel direkt neben dem Kernsatz, damit er nicht abstrakt
       // bleibt. Aus dem Video RgzSc_ilglc; die Szene ist simuliert und wird
@@ -536,10 +554,26 @@ export const translations = {
       beispiel:
         "“Construct a heart and draw an arrow” — described once, drawn by three machines at the same time. The same motion commands run on all three kinematics; only the machine description differs. The axes are simulated, with the same control logic that runs on a real machine.",
       was: [
-        "A spatial model: the controller knows where every object is and how the objects relate to each other.",
-        "Choreography instead of paths: motion is described as a relationship, the controller computes the path from it.",
-        "Simulation and machine use the same control logic: the simulator is the controller itself, connected to simulated drives instead of real ones.",
-        "Deterministic execution, static checks before the start and verification in the digital twin.",
+        {
+          titel: "Python plans, the real-time core executes.",
+          text: "Axes, valves and sensors run in the same cycle. Your program assembles plans; they are executed entirely in real time, even if the connection to the program drops.",
+        },
+        {
+          titel: "A spatial model.",
+          text: "The controller knows where every object is and how the objects relate to each other.",
+        },
+        {
+          titel: "Targets relative to things.",
+          text: "Above the part, on the moving belt, where the camera found it: you describe what belongs together, the controller computes the path.",
+        },
+        {
+          titel: "Checked before anything moves.",
+          text: "Every plan is fully checked before the start. An error names the step, not a line number.",
+        },
+        {
+          titel: "Simulation and machine use the same controller.",
+          text: "The simulator is the controller itself, connected to simulated drives instead of real ones.",
+        },
       ],
       demosH: "Demos",
       demosIntro:
@@ -547,7 +581,7 @@ export const translations = {
       alleVideos: "All videos",
       playgroundH: "Playground",
       playgroundText:
-        "VS Code in the browser with ActionGraph examples and the simulator with a 3D view. No installation; the access link comes by email.",
+        "VS Code in the browser with Kinetakt examples in Python and the simulator with a 3D view. No installation; the access link comes by email.",
       platzhalter: "Placeholder",
       dokuH: "Documentation",
       doku: [
@@ -584,11 +618,11 @@ export const translations = {
       passt: [
         {
           titel: "An alternative to the PLC",
-          text: "Motion is described as relationships between objects, not as a fixed PLC step sequence. Hard real time without low-level programming.",
+          text: "Sequences in Python instead of a PLC step sequence, in hard real time: motion and I/O in the same cycle, without low-level programming.",
         },
         {
           titel: "Free choice of hardware",
-          text: "Runs on microcontrollers, embedded PCs (x86, ARM), on Linux with RT patch and on Windows. You choose the hardware that suits the application, without being tied to one vendor.",
+          text: "Runs on microcontrollers, embedded PCs (x86, ARM), on Linux with RT patch and on Windows. The real-time properties have to come from the operating system. You choose the hardware that suits the application, without being tied to one vendor.",
         },
         {
           titel: "New and existing machines",
@@ -596,11 +630,21 @@ export const translations = {
         },
       ],
       weiterlesenLabel: "Read more",
-      weiterlesenH: "Article and app notes",
+      weiterlesenH: "Article, app notes, documentation",
       artikel: {
         titel: "Feature article",
         untertitel: "Motion Control neu gedacht",
         text: "An in-depth perspective in the magazine Industrielle Automation.",
+      },
+      appNote: {
+        titel: "App note",
+        untertitel: "Coordinated motion with Nanotec drives",
+        text: "From the first pick-and-place to picking from a moving belt, step by step in Python.",
+      },
+      dokumentation: {
+        titel: "Documentation",
+        untertitel: "Concepts, examples, Python API",
+        text: "Concepts, examples for gantry, SCARA, delta and six-axis arm, and the complete Python API.",
       },
       appNotes: {
         titel: "App notes",
@@ -701,34 +745,33 @@ export const translations = {
     // Versatility Section
     versatility: {
       label: "VIELSEITIGKEIT",
-      title: "Von Cobots bis zu Portalsystemen",
+      title: "Von Portalen bis zu Sechsachs-Robotern",
       description:
         "Egal ob Sie sich für den Software-Kern oder die integrierte Hardware entscheiden – Kinetakt bietet das Fundament für ein breites Spektrum an Anwendungen.",
       robots: [
         {
-          title: "SCARA-Roboter",
+          title: "Portalsysteme",
           description:
-            "Selektive Compliance-Arme für präzise Montage- und Pick-and-Place-Aufgaben.",
+            "Mehrachsige Linearsysteme für große Arbeitsbereiche, Dosieren und Fräsen.",
+        },
+        {
+          title: "SCARA-Roboter",
+          description: "Schwenkarm-Roboter für Montage und Pick-and-Place.",
         },
         {
           title: "Delta-Roboter",
           description:
-            "Hochgeschwindigkeits-Parallelkinematiken, ideal für Verpackung und Montage.",
+            "Schnelle Parallelkinematiken für Verpackung und Montage.",
         },
         {
-          title: "Portalsysteme",
+          title: "Sechsachs-Roboter und Cobots",
           description:
-            "Mehrachsige Linear-Systeme für große Arbeitsbereiche und CNC-Anwendungen.",
-        },
-        {
-          title: "Cobots",
-          description:
-            "Kollaborative Roboter für die Zusammenarbeit von Mensch und Roboter.",
+            "Knickarm-Roboter für Maschinenbeschickung und die Zusammenarbeit mit dem Menschen.",
         },
         {
           title: "Sondermaschinen",
           description:
-            "Maßgeschneiderte mechanische Lösungen – von komplexen Spezialmaschinen bis zur einfachen Automatisierung.",
+            "Maßgeschneiderte Lösungen, von der Spezialmaschine bis zur einfachen Automatisierung.",
         },
       ],
     },
@@ -1126,12 +1169,36 @@ export const translations = {
     },
     motiona: {
       title: "Kinetakt",
+      tagline: "Python · Echtzeit · Simulator",
+      heroSatz:
+        "Bewegung in Python beschreiben, in Echtzeit ausführen, an der Maschine und im Simulator.",
       kernsatz:
         "Beschrieben wird nicht ein fest programmierter Weg, sondern eine Beziehung zwischen Objekten — und daraus ergibt sich die Bewegung.",
       intro:
         "Kinetakt ist die Bewegungssteuerung der Dübon Engineering GmbH für Roboter, Portale und Maschinen. Unser Beitrag endet bei den Motoren: Steuerung, räumliches Modell, Choreografie, Simulation und Inbetriebnahme kommen von uns, die Mechanik bauen Sie oder Ihr Maschinenbauer.",
       playgroundKnopf: "Im Playground ausprobieren",
       demosKnopf: "Demos ansehen",
+      dokuKnopf: "Dokumentation",
+      // Platzhalter für Links, deren Ziel noch nicht online ist (Doku,
+      // Nanotec App Note): Karte ohne Link, mit diesem Vermerk.
+      folgt: "folgt",
+      programmLabel: "Python",
+      programmH: "So sieht ein Programm aus",
+      programmIntro:
+        "Sie schreiben Ihre Abläufe in Python. Ein Pick-and-Place sieht so aus:",
+      // Pick-and-Place-Ablauf des Showrooms, gekürzt. Nur die Kommentare
+      // werden übersetzt.
+      programmCode: `cycle = Seq(
+    Wait(station.part_present),                       # bis ein Teil da ist
+    Move(tool, to=part.point(0, 0, 0.12)),            # über das Teil
+    Move(tool, to=part.point(0, 0, 0), narrow=near),  # langsam hinunter
+    Emit(gripper.close), Wait(gripper.closed),        # greifen
+    Move(tool, to=tray.point(0, 0, 0.12)),            # zur Ablage
+    Emit(gripper.close, high=False),                  # loslassen
+)
+await cell.run(cycle)`,
+      programmNachsatz:
+        "Der Plan nennt Orte und Signale, keine Klemmen und keine Achswinkel. Dasselbe Programm läuft auf einem Portal, einem SCARA oder einem Delta, an der Maschine und im Simulator.",
       wasH: "So funktioniert Kinetakt",
       // Das Beispiel direkt neben dem Kernsatz, damit er nicht abstrakt
       // bleibt. Aus dem Video RgzSc_ilglc; die Szene ist simuliert und wird
@@ -1141,10 +1208,26 @@ export const translations = {
       beispiel:
         "„Construct a heart and draw an arrow“ — einmal beschrieben, von drei Maschinen gleichzeitig gezeichnet. Auf allen drei Kinematiken laufen dieselben Bewegungsbefehle, nur die Maschinenbeschreibung unterscheidet sich. Die Achsen sind simuliert, mit derselben Steuerungslogik wie auf der realen Anlage.",
       was: [
-        "Ein räumliches Modell: Die Steuerung weiß, wo jedes Objekt steht und wie die Objekte zueinander stehen.",
-        "Choreografie statt Bahnen: Beschrieben wird eine Beziehung, die Bahn rechnet die Steuerung daraus.",
-        "Simulation und Anlage nutzen dieselbe Steuerungslogik: Der Simulator ist die Steuerung selbst, nur an simulierte statt an reale Antriebe angebunden.",
-        "Deterministische Ausführung, statische Prüfung vor dem Start und Verifikation im digitalen Zwilling.",
+        {
+          titel: "Python plant, der Echtzeitkern führt aus.",
+          text: "Achsen, Ventile und Sensoren laufen im selben Takt. Ihr Programm stellt Pläne zusammen; ausgeführt werden sie vollständig in Echtzeit, auch wenn die Verbindung zum Programm abreißt.",
+        },
+        {
+          titel: "Ein räumliches Modell.",
+          text: "Die Steuerung weiß, wo jedes Objekt steht und wie die Objekte zueinander stehen.",
+        },
+        {
+          titel: "Ziele relativ zu Dingen.",
+          text: "Über dem Teil, auf dem laufenden Band, dort, wo die Kamera es gefunden hat: Sie beschreiben, was zusammengehört, die Bahn rechnet die Steuerung.",
+        },
+        {
+          titel: "Geprüft, bevor sich etwas bewegt.",
+          text: "Jeder Plan wird vor dem Start vollständig geprüft. Ein Fehler nennt den Schritt, nicht eine Zeilennummer.",
+        },
+        {
+          titel: "Simulation und Anlage nutzen dieselbe Steuerung.",
+          text: "Der Simulator ist die Steuerung selbst, nur an simulierte statt an reale Antriebe angebunden.",
+        },
       ],
       demosH: "Demos",
       demosIntro:
@@ -1152,7 +1235,7 @@ export const translations = {
       alleVideos: "Alle Videos",
       playgroundH: "Playground",
       playgroundText:
-        "VS Code im Browser mit ActionGraph-Beispielen und dem Simulator mit 3D-Ansicht. Ohne Installation, den Zugangslink gibt es per E-Mail.",
+        "VS Code im Browser mit Kinetakt-Beispielen in Python und dem Simulator mit 3D-Ansicht. Ohne Installation, den Zugangslink gibt es per E-Mail.",
       platzhalter: "Platzhalter",
       dokuH: "Dokumentation",
       doku: [
@@ -1189,11 +1272,11 @@ export const translations = {
       passt: [
         {
           titel: "Alternative zur SPS",
-          text: "Bewegung wird als Beziehung zwischen Objekten beschrieben, nicht als feste SPS-Schrittkette. Harte Echtzeit ohne Low-Level-Programmierung.",
+          text: "Abläufe in Python statt als SPS-Schrittkette, in harter Echtzeit: Bewegung und I/O im selben Takt, ohne Low-Level-Programmierung.",
         },
         {
           titel: "Freie Wahl der Hardware",
-          text: "Läuft auf Mikrocontrollern, Embedded-PCs (x86, ARM), unter Linux mit RT-Patch und unter Windows. Sie wählen die Hardware, die zur Anwendung passt, ohne an einen Hersteller gebunden zu sein.",
+          text: "Läuft auf Mikrocontrollern, Embedded-PCs (x86, ARM), unter Linux mit RT-Patch und unter Windows. Die Echtzeiteigenschaften muss das Betriebssystem mitbringen. Sie wählen die Hardware, die zur Anwendung passt, ohne an einen Hersteller gebunden zu sein.",
         },
         {
           titel: "Neue und bestehende Anlagen",
@@ -1201,11 +1284,21 @@ export const translations = {
         },
       ],
       weiterlesenLabel: "Weiterlesen",
-      weiterlesenH: "Artikel und App Notes",
+      weiterlesenH: "Artikel, App Notes, Dokumentation",
       artikel: {
         titel: "Feature-Artikel",
         untertitel: "Motion Control neu gedacht",
         text: "Ausführlich im Magazin Industrielle Automation.",
+      },
+      appNote: {
+        titel: "App Note",
+        untertitel: "Koordinierte Bewegung mit Nanotec-Antrieben",
+        text: "Vom ersten Pick-and-Place bis zum Greifen vom laufenden Band, Schritt für Schritt in Python.",
+      },
+      dokumentation: {
+        titel: "Dokumentation",
+        untertitel: "Konzepte, Beispiele, Python-API",
+        text: "Konzepte, Beispiele für Portal, SCARA, Delta und Sechsachser, und die vollständige Python-API.",
       },
       appNotes: {
         titel: "App Notes",
