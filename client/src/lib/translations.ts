@@ -530,10 +530,9 @@ export const translations = {
       kernsatz:
         "What is described is not a fixed, programmed path but a relationship between objects — and the motion follows from it.",
       intro:
-        "Kinetakt is the motion control system of Dübon Engineering GmbH for robots, gantries and machines. Our contribution ends at the motors: control, spatial model, choreography, simulation and commissioning come from us; the mechanics are built by you or your machine builder.",
+        "Kinetakt is the motion control system of Dübon Engineering GmbH for robots, gantries and machines. You build the mechanics, we set them in motion: control, spatial model, simulation and commissioning come from us, and we coordinate with your machine builder if you like.",
       playgroundKnopf: "Try it in the Playground",
       demosKnopf: "Watch demos",
-      dokuKnopf: "Documentation",
       folgt: "coming soon",
       programmLabel: "Python",
       programmH: "What a program looks like",
@@ -1207,10 +1206,9 @@ await cell.run(cycle)`,
       kernsatz:
         "Beschrieben wird nicht ein fest programmierter Weg, sondern eine Beziehung zwischen Objekten — und daraus ergibt sich die Bewegung.",
       intro:
-        "Kinetakt ist die Bewegungssteuerung der Dübon Engineering GmbH für Roboter, Portale und Maschinen. Unser Beitrag endet bei den Motoren: Steuerung, räumliches Modell, Choreografie, Simulation und Inbetriebnahme kommen von uns, die Mechanik bauen Sie oder Ihr Maschinenbauer.",
+        "Kinetakt ist die Bewegungssteuerung der Dübon Engineering GmbH für Roboter, Portale und Maschinen. Sie bauen die Mechanik, wir bringen sie in Bewegung: Steuerung, räumliches Modell, Simulation und Inbetriebnahme kommen von uns, und wir stimmen uns auf Wunsch mit Ihrem Maschinenbauer ab.",
       playgroundKnopf: "Im Playground ausprobieren",
       demosKnopf: "Demos ansehen",
-      dokuKnopf: "Dokumentation",
       // Platzhalter für Links, deren Ziel noch nicht online ist (Doku,
       // Nanotec App Note): Karte ohne Link, mit diesem Vermerk.
       folgt: "folgt",
