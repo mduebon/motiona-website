@@ -2,6 +2,7 @@ export interface ProductImage {
   url: string;
   alt: string;
   caption?: string;
+  captionDE?: string;
 }
 
 export interface ProductFeature {
@@ -13,7 +14,9 @@ export interface Product {
   id: string;
   slug: string;
   name: string;
+  nameDE?: string;
   category: string;
+  categoryDE?: string;
   description: string;
   descriptionDE: string;
   shortDescription: string;
@@ -51,6 +54,7 @@ export const products: Record<string, Product> = {
         url: "https://images.squarespace-cdn.com/content/v1/619512257bd2ba0708fcc8bc/545a3a1a-f386-4bda-a4b8-05ed58487eec/MC_BaseBoard_V1.0_RevB+4X130+PCbs.482.png",
         alt: "MotionC++ Flex Board",
         caption: "MotionC++ Flex Main Board",
+        captionDE: "MotionC++ Flex, Hauptplatine",
       },
     ],
     features: [
@@ -129,7 +133,9 @@ export const products: Record<string, Product> = {
     id: "komi-monitor",
     slug: "komi-monitor",
     name: "Komi Temperature & Humidity Monitor",
+    nameDE: "Komi Temperatur- & Feuchtigkeitsmonitor",
     category: "IoT & Connectivity",
+    categoryDE: "IoT & Konnektivität",
     description:
       "A temperature and humidity monitoring and alarm system with a browser-based real-time viewer, SNMP, and email alerts for comprehensive environmental monitoring.",
     descriptionDE:
@@ -143,16 +149,19 @@ export const products: Record<string, Product> = {
         alt: "Komi Temperature Sensor Dashboard",
         caption:
           "Four Temperature Sensors with Real-time Monitoring and Alerts",
+        captionDE: "Vier Temperatursensoren mit Echtzeit-Überwachung und Alarmen",
       },
       {
         url: "/images/komi-sensor-overview.webp",
         alt: "Komi Sensor Configuration",
         caption: "Sensor Configuration and Monitoring Interface",
+        captionDE: "Oberfläche für Sensorkonfiguration und Überwachung",
       },
       {
         url: "/images/komi-hardware-device.webp",
         alt: "Komi Monitor Hardware Device",
         caption: "Komi Monitor with LAN Port and 4 Sensor Connections",
+        captionDE: "Komi-Monitor mit LAN-Anschluss und vier Sensoranschlüssen",
       },
     ],
     features: [
@@ -212,29 +221,34 @@ export const products: Record<string, Product> = {
   "lorawan-gateway": {
     id: "lorawan-gateway",
     slug: "lorawan-gateway",
-    name: "LoraWAN Gateway",
+    name: "LoRaWAN Gateway",
+    nameDE: "LoRaWAN-Gateway",
     category: "IoT & Connectivity",
+    categoryDE: "IoT & Konnektivität",
     description:
-      "A LoraWAN Gateway designed for testing and prototyping purposes. Enables Lora-based devices to communicate over wireless connections with long-range capabilities.",
+      "A LoRaWAN Gateway designed for testing and prototyping purposes. Enables LoRa-based devices to communicate over wireless connections with long-range capabilities.",
     descriptionDE:
-      "Ein LoraWAN-Gateway für Test- und Prototyping-Zwecke. Ermöglicht Lora-basierten Geräten die Kommunikation über drahtlose Verbindungen mit großer Reichweite.",
+      "Ein LoRaWAN-Gateway für Test- und Prototyping-Zwecke. Ermöglicht LoRa-basierten Geräten die Kommunikation über drahtlose Verbindungen mit großer Reichweite.",
     shortDescription: "Long-range wireless connectivity for IoT applications.",
     shortDescriptionDE: "Langstrecken-Funkverbindung für IoT-Anwendungen.",
     images: [
       {
         url: "https://images.squarespace-cdn.com/content/v1/619512257bd2ba0708fcc8bc/1637328028183-OBNDG5MEB9EJ0M7GBPWM/Lora",
-        alt: "LoraWAN Gateway",
-        caption: "LoraWAN Gateway Device",
+        alt: "LoRaWAN Gateway",
+        caption: "LoRaWAN Gateway Device",
+        captionDE: "LoRaWAN-Gateway",
       },
       {
         url: "https://images.squarespace-cdn.com/content/v1/619512257bd2ba0708fcc8bc/22aec713-328e-41ed-8591-3002ff093bb5/image-asset__9___1___1_-removebg-preview.png",
-        alt: "LoraWAN Gateway Product",
-        caption: "LoraWAN Gateway",
+        alt: "LoRaWAN Gateway Product",
+        caption: "LoRaWAN Gateway",
+        captionDE: "LoRaWAN-Gateway",
       },
       {
         url: "/images/lorawan-gateway-hardware.webp",
-        alt: "LoraWAN Gateway Hardware",
-        caption: "LoraWAN Gateway Hardware with Antenna Connection",
+        alt: "LoRaWAN Gateway Hardware",
+        caption: "LoRaWAN Gateway Hardware with Antenna Connection",
+        captionDE: "LoRaWAN-Gateway mit Antennenanschluss",
       },
     ],
     features: [
@@ -247,7 +261,7 @@ export const products: Record<string, Product> = {
         description: "Ideal for development and proof-of-concept projects",
       },
       {
-        title: "LoraWAN Protocol",
+        title: "LoRaWAN Protocol",
         description: "Standards-based wireless communication",
       },
       {
@@ -265,7 +279,7 @@ export const products: Record<string, Product> = {
         description: "Ideal für Entwicklungs- und Machbarkeitsprojekte",
       },
       {
-        title: "LoraWAN-Protokoll",
+        title: "LoRaWAN-Protokoll",
         description: "Standardisierte drahtlose Kommunikation",
       },
       {
@@ -275,13 +289,13 @@ export const products: Record<string, Product> = {
       },
     ],
     specifications: {
-      Protocol: "LoraWAN",
+      Protocol: "LoRaWAN",
       "Use Case": "Testing & Prototyping",
       Range: "Long-range wireless",
       "Network Type": "IoT",
     },
     specificationsDE: {
-      Protokoll: "LoraWAN",
+      Protokoll: "LoRaWAN",
       Anwendungsfall: "Test & Prototyping",
       Reichweite: "Langstrecken-Funk",
       Netzwerktyp: "IoT",
@@ -294,11 +308,13 @@ export const products: Record<string, Product> = {
     id: "zynq-pcie",
     slug: "zynq-pcie",
     name: "ZYNQ PCIe Board",
+    nameDE: "ZYNQ-PCIe-Board",
     category: "FPGA Solutions",
+    categoryDE: "FPGA-Lösungen",
     description:
-      "A ZYNQ PCIe Board with FMC connector for custom expansion cards and Linux OS. Features ZYNQ XC72015, PCIe IP Core, and comprehensive Linux support for advanced FPGA applications.",
+      "A ZYNQ PCIe Board with FMC connector for custom expansion cards and Linux OS. Features ZYNQ XC7Z015, PCIe IP Core, and comprehensive Linux support for advanced FPGA applications.",
     descriptionDE:
-      "Ein ZYNQ-PCIe-Board mit FMC-Stecker für kundenspezifische Erweiterungskarten und Linux OS. Mit ZYNQ XC72015, PCIe IP Core und umfassender Linux-Unterstützung für fortgeschrittene FPGA-Anwendungen.",
+      "Ein ZYNQ-PCIe-Board mit FMC-Stecker für kundenspezifische Erweiterungskarten und Linux OS. Mit ZYNQ XC7Z015, PCIe IP Core und umfassender Linux-Unterstützung für fortgeschrittene FPGA-Anwendungen.",
     shortDescription:
       "High-performance FPGA board for advanced computing applications.",
     shortDescriptionDE:
@@ -308,16 +324,18 @@ export const products: Record<string, Product> = {
         url: "/images/zynq-pcie-board.webp",
         alt: "ZYNQ PCIe Board",
         caption: "ZYNQ PCIe Board with FMC Connector",
+        captionDE: "ZYNQ-PCIe-Board mit FMC-Stecker",
       },
       {
         url: "/images/zynq-fmc-diagram.webp",
         alt: "FMC and Carrier Board Architecture",
         caption: "FMC Expansion Cards and Carrier Board Architecture",
+        captionDE: "FMC-Erweiterungskarten und Aufbau des Trägerboards",
       },
     ],
     features: [
       {
-        title: "ZYNQ XC72015",
+        title: "ZYNQ XC7Z015",
         description:
           "Powerful Xilinx ZYNQ SoC with ARM processor and FPGA fabric",
       },
@@ -336,7 +354,7 @@ export const products: Record<string, Product> = {
     ],
     featuresDE: [
       {
-        title: "ZYNQ XC72015",
+        title: "ZYNQ XC7Z015",
         description:
           "Leistungsstarker Xilinx ZYNQ SoC mit ARM-Prozessor und FPGA-Fabric",
       },
@@ -357,14 +375,14 @@ export const products: Record<string, Product> = {
       },
     ],
     specifications: {
-      FPGA: "ZYNQ XC72015",
+      FPGA: "ZYNQ XC7Z015",
       Connector: "FMC (FPGA Mezzanine Card)",
       Interface: "PCIe IP Core",
       "Operating System": "Linux",
       Repository: "https://bitbucket.org/ingdb/tec0097.git",
     },
     specificationsDE: {
-      FPGA: "ZYNQ XC72015",
+      FPGA: "ZYNQ XC7Z015",
       Stecker: "FMC (FPGA Mezzanine Card)",
       Schnittstelle: "PCIe IP Core",
       Betriebssystem: "Linux",

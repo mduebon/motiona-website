@@ -64,7 +64,7 @@ const OEFFENTLICH: Record<string, Meta | null> = {
 
 for (const p of Object.values(products)) {
   OEFFENTLICH[`/product/${p.slug}`] = {
-    title: `${p.name} — ${FIRMA}`,
+    title: `${p.nameDE ?? p.name} — ${FIRMA}`,
     description: p.descriptionDE,
   };
 }

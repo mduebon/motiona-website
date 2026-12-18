@@ -110,7 +110,7 @@ export default function Home() {
               Kinetakt stattdessen tut */}
           <div className="mt-10 border-t border-border pt-8">
             <div className="section-label mb-4">{t.hero.ballastLabel}</div>
-            <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-5">
               {t.hero.ballast.map(punkt => (
                 <li key={punkt.titel} className="flex flex-col gap-1.5">
                   <span className="text-sm font-semibold text-muted-foreground line-through decoration-signal-deep decoration-2">
@@ -170,6 +170,9 @@ export default function Home() {
               <h2 className="text-[26px] leading-8 text-primary-foreground md:text-[34px] md:leading-[42px]">
                 {t.einstieg.motionaTitel}
               </h2>
+              <p className="text-[17px] font-medium leading-7 text-primary-foreground">
+                {t.motiona.heroSatz}
+              </p>
               <p className="text-[15px] leading-6 text-accent">
                 {t.motiona.kernsatz}
               </p>
