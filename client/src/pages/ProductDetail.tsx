@@ -47,8 +47,12 @@ export default function ProductDetail() {
       <section className="scroll-animation py-12 md:py-20">
         <div className="container">
           <div className="mb-8">
-            <span className="section-label text-primary">{product.category}</span>
-            <h1 className="text-4xl md:text-5xl font-bold mb-6">{product.name}</h1>
+            <span className="section-label text-primary">
+              {isDE ? (product.categoryDE ?? product.category) : product.category}
+            </span>
+            <h1 className="text-4xl md:text-5xl font-bold mb-6">
+              {isDE ? (product.nameDE ?? product.name) : product.name}
+            </h1>
             <p className="text-lg text-muted-foreground max-w-2xl">{description}</p>
           </div>
 
@@ -73,7 +77,9 @@ export default function ProductDetail() {
               </div>
               {currentImage?.caption && (
                 <p className="text-sm text-muted-foreground mt-2 text-center">
-                  {currentImage.caption}
+                  {isDE
+                    ? (currentImage.captionDE ?? currentImage.caption)
+                    : currentImage.caption}
                 </p>
               )}
 

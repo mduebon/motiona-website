@@ -67,11 +67,15 @@ export const translations = {
         },
         {
           titel: "Costly changes",
-          text: "Describe what should happen, check it in the simulator, deploy it to the machine. You change the description, not the controller code.",
+          text: "Describe what should happen, check it in the simulator, deploy it to the machine. You change the sequence in Python; the controller stays the same.",
         },
         {
           titel: "Lack of openness",
           text: "An open system: install whatever your application needs. Kinetakt provides the real time around it.",
+        },
+        {
+          titel: "Puzzling stoppages",
+          text: "Every run is recorded and can be played back cycle by cycle.",
         },
       ],
       exploreSolutions: "Explore Solutions",
@@ -190,7 +194,7 @@ export const translations = {
         },
         {
           id: "lorawan-gateway",
-          name: "LoraWAN Gateway",
+          name: "LoRaWAN Gateway",
           category: "IoT & Connectivity",
           description: "Long-range wireless connectivity for IoT applications.",
         },
@@ -246,7 +250,7 @@ export const translations = {
       contact: "Contact",
       companyName: "Dübon Engineering GmbH",
       address: "Teichäcker 4",
-      city: "72127 Kusterdingen-Tübingen",
+      city: "72127 Kusterdingen",
       country: "Germany",
       registerCourt: "Register Court",
       registerCourtValue: "Amtsgericht Stuttgart, HRB 760981",
@@ -306,8 +310,8 @@ export const translations = {
           kategorie: "anwendung",
           titel: "Picking parts off a moving belt — delta, SCARA or cobot",
           text: [
-            "On the left the Python script, on the right the simulation: a robot picks parts off a running conveyor and drops them into a bin — driven by around thirty lines of code. A camera reports each new part once; the script attaches that position to the moving belt, and from then on the part’s current position follows from the belt’s motion. For Kinetakt it is simply a moving target in the world model.",
-            "Only the sequence is described for each part: catch up, travel with the belt, grip while moving, then drop it in the bin. Switch the machine above — delta, SCARA or cobot: only the machine file and the drop position change, the sequence in the script stays the same.",
+            "On the left the Python script, on the right the simulation: a robot picks parts off a running conveyor and drops them into a bin. The camera reports where it sees a part. From then on the controller knows in every cycle where the part currently is on the belt: for Kinetakt it is a moving target. The robot catches up, travels with it, grips while moving and drops it — all in real time, without the script stepping in.",
+            "Only the sequence is described for each part: catch up, travel with it, grip, drop. Switch the machine above — delta, SCARA or cobot: only the machine file and the drop position change, the sequence stays the same.",
           ],
           varianten: [
             { id: "jy2JHnxqBMk", label: "Delta" },
@@ -321,7 +325,7 @@ export const translations = {
             "Kinetakt App Note — coupling stamping axes to an externally driven carousel",
           text: [
             "On the left the machine file and the Python script, on the right a simulated stamping station: four linear axes stamp parts on a carousel. The carousel is not part of the station — a foreign drive moves it unevenly and at times backwards. Kinetakt does not control that drive, it only reads its position and velocity; in the machine file the carousel is a reference frame, and so are the six parts riding on it.",
-            "In the script a single step couples each stamp to the parts passing by, much like an electronic cam: lower, touch at the working point, lift — even when the carousel changes speed or reverses. Every touch is reported back to the script as an event; the script counts along and stops the station after twelve stampings, lifting the stamps while the carousel keeps running.",
+            "In the script a single step couples each stamp to the parts passing by, much like an electronic cam: lower, touch at the working point, lift — even when the carousel changes speed or reverses. With every touch the plan reports to the script through a signal; the script counts along and stops the station after twelve stampings, lifting the stamps while the carousel keeps running.",
           ],
           varianten: [{ id: "dkIKtRiM0uQ", label: "" }],
         },
@@ -330,7 +334,7 @@ export const translations = {
           titel:
             "Kinetakt App Note — setting smoothness via maximum acceleration",
           text: [
-            "On the left the Python script, on the right a simulated pipettor filling a plate column by column. How smoothly the pipette moves depends on the maximum permitted acceleration, and the script changes that limit while the program runs — first 3 m/s², then 0.3 m/s², then 3 m/s² again.",
+            "On the left the Python script, on the right a simulated pipettor filling a plate column by column. How smoothly the pipette moves depends on the maximum permitted acceleration, and in the plan each column gets its own acceleration limit — first 3 m/s², then 0.3 m/s², then 3 m/s² again.",
             "Kinetakt re-plans the path under the new constraints each time; maximum velocity and maximum jerk stay as they were. At 0.3 m/s² the pipette starts visibly more gently and brakes more softly, but needs roughly twice as long for the column. That is how the trade-off between smooth running and cycle time gets set — without reprogramming the motion sequence itself.",
           ],
           varianten: [{ id: "e_F5ZE4q62g", label: "" }],
@@ -383,7 +387,7 @@ export const translations = {
       werH: "What we do",
       wer: [
         "We build control technology for industrial customers — devices that go into series production and have to run in the field for years without anyone standing next to them.",
-        "Kinetakt is our own product: a control system that carries a model of space with it. Motion is described as a relationship between objects rather than as a programmed path.",
+        "Kinetakt is our own product: a control system that carries a model of space with it. Sequences are described in Python, with targets relative to the things in the space, and executed in real time.",
       ],
       foerderH: "Supported and funded by",
       foerderText:
@@ -475,6 +479,7 @@ export const translations = {
         "Kinetakt runs on an open system. That is exactly why every component belongs in the inventory:",
       kinetakt: [
         "Kinetakt images come with a software bill of materials (SBOM)",
+        "Complete recording of all inputs and outputs as a basis for analysis and evidence",
         "We support you in integrating Kinetakt into your cybersecurity concept",
         "And with your CRA requirements at system level",
       ],
@@ -495,8 +500,8 @@ export const translations = {
         "Each visitor gets a session of their own. We send the access link by email.",
       wasH: "What you get",
       was: [
-        "VS Code in the browser, set up for ActionGraph, the language Kinetakt is programmed in.",
-        "Ready-to-run ActionGraph examples to read, change and run.",
+        "VS Code in the browser, set up for Kinetakt: sequences in Python, executed in real time.",
+        "Ready-to-run Kinetakt examples in Python to read, change and run.",
         "The simulator with a 3D view. The simulator is the controller itself, connected to simulated instead of real drives — simulation and real machine use the same control logic.",
         "No installation and no account. A current browser is enough.",
       ],
@@ -573,6 +578,28 @@ await cell.run(cycle)`,
         {
           titel: "Simulation and machine use the same controller.",
           text: "The simulator is the controller itself, connected to simulated drives instead of real ones.",
+        },
+      ],
+      replayLabel: "Replay",
+      replayH: "Every run can be played back",
+      replayText:
+        "Kinetakt computes each cycle only from the previous state and the inputs. The same inputs give the same motion, cycle by cycle. And Kinetakt records everything that flows between controller and machine: every setpoint, every sensor, every valve.",
+      replay: [
+        {
+          titel: "Trace faults",
+          text: "Play back in the simulator what happened before a stoppage, cycle by cycle, with the real control logic.",
+        },
+        {
+          titel: "Run it again",
+          text: "The recorded run passes through the same control logic once more and shows every internal state, including the ones nobody watched on the machine.",
+        },
+        {
+          titel: "Live twin",
+          text: "The 3D view shows the running machine from the same data.",
+        },
+        {
+          titel: "A log at no extra effort",
+          text: "The recording is the log, for quality assurance and evidence.",
         },
       ],
       demosH: "Demos",
@@ -721,11 +748,15 @@ await cell.run(cycle)`,
         },
         {
           titel: "Aufwendige Änderungen",
-          text: "Beschreiben, was passieren soll, im Simulator prüfen, auf die Anlage spielen. Sie ändern die Beschreibung, nicht den Code der Steuerung.",
+          text: "Beschreiben, was passieren soll, im Simulator prüfen, auf die Anlage spielen. Sie ändern den Ablauf in Python, die Steuerung bleibt dieselbe.",
         },
         {
           titel: "Fehlende Offenheit",
           text: "Ein offenes System: Installieren Sie, was Ihre Anwendung braucht. Kinetakt sorgt für die Echtzeit drumherum.",
+        },
+        {
+          titel: "Rätselhafte Stillstände",
+          text: "Jeder Lauf ist aufgezeichnet und lässt sich Takt für Takt wieder abspielen.",
         },
       ],
       exploreSolutions: "Lösungen entdecken",
@@ -901,7 +932,7 @@ await cell.run(cycle)`,
       contact: "Kontakt",
       companyName: "Dübon Engineering GmbH",
       address: "Teichäcker 4",
-      city: "72127 Kusterdingen-Tübingen",
+      city: "72127 Kusterdingen",
       country: "Deutschland",
       registerCourt: "Registerbereich",
       registerCourtValue: "Amtsgericht Stuttgart, HRB 760981",
@@ -961,8 +992,8 @@ await cell.run(cycle)`,
           kategorie: "anwendung",
           titel: "Teile vom laufenden Band greifen — Delta, SCARA oder Cobot",
           text: [
-            "Links das Python-Skript, rechts die Simulation: Ein Roboter greift Teile von einem laufenden Förderband und legt sie im Behälter ab — gesteuert von rund dreißig Zeilen Code. Eine Kamera meldet jedes neue Teil einmalig; das Skript ordnet dessen Position dem laufenden Band zu. Von da an ergibt sich die aktuelle Position aus der Bewegung des Bandes — für Kinetakt ist es ein bewegtes Ziel im Weltmodell.",
-            "Beschrieben wird je Teil nur der Ablauf: einholen, mit dem Band mitfahren, während der Bewegung greifen, im Behälter ablegen. Wechseln Sie oben die Maschine — Delta, SCARA oder Cobot: Es ändern sich nur die Maschinendatei und die Ablageposition, der Ablauf im Skript bleibt derselbe.",
+            "Links das Python-Skript, rechts die Simulation: Ein Roboter greift Teile von einem laufenden Förderband und legt sie im Behälter ab. Die Kamera meldet, wo sie ein Teil sieht. Ab da weiß die Steuerung in jedem Takt, wo das Teil auf dem Band gerade ist: Für Kinetakt ist es ein bewegtes Ziel. Der Roboter holt es ein, fährt mit, greift in der Bewegung und legt es ab, alles in Echtzeit, ohne dass das Skript eingreift.",
+            "Beschrieben wird je Teil nur der Ablauf: einholen, mitfahren, greifen, ablegen. Wechseln Sie oben die Maschine — Delta, SCARA oder Cobot: Es ändern sich nur die Maschinendatei und die Ablageposition, der Ablauf bleibt derselbe.",
           ],
           varianten: [
             { id: "jy2JHnxqBMk", label: "Delta" },
@@ -976,7 +1007,7 @@ await cell.run(cycle)`,
             "Kinetakt App Note — Stempelachsen an ein fremd angetriebenes Karussell koppeln",
           text: [
             "Links die Maschinendatei und das Python-Skript, rechts die Simulation einer Stanzstation: Vier Linearachsen stempeln Teile auf einem Karussell. Das Karussell gehört nicht zur Station — ein fremder Antrieb bewegt es ungleichmäßig und zeitweise rückwärts. Kinetakt steuert diesen Antrieb nicht, sondern liest nur Position und Geschwindigkeit mit; in der Maschinendatei ist das Karussell ein Bezugssystem, die sechs Teile darauf ebenso.",
-            "Im Skript koppelt ein einziger Schritt jeden Stempel an die vorbeilaufenden Teile, ähnlich einer elektronischen Kurvenscheibe: absenken, am Arbeitspunkt berühren, abheben — auch wenn das Karussell seine Geschwindigkeit ändert oder die Richtung wechselt. Jede Berührung meldet Kinetakt als Ereignis an das Skript zurück; das zählt mit und hält die Station nach zwölf Stempelvorgängen an — die Stempel fahren hoch, während das Karussell weiterläuft.",
+            "Im Skript koppelt ein einziger Schritt jeden Stempel an die vorbeilaufenden Teile, ähnlich einer elektronischen Kurvenscheibe: absenken, am Arbeitspunkt berühren, abheben — auch wenn das Karussell seine Geschwindigkeit ändert oder die Richtung wechselt. Jede Berührung meldet der Plan über ein Signal an das Skript; das zählt mit und hält die Station nach zwölf Stempelvorgängen an — die Stempel fahren hoch, während das Karussell weiterläuft.",
           ],
           varianten: [{ id: "dkIKtRiM0uQ", label: "" }],
         },
@@ -985,7 +1016,7 @@ await cell.run(cycle)`,
           titel:
             "Kinetakt App Note — Laufruhe über die maximale Beschleunigung einstellen",
           text: [
-            "Links das Python-Skript, rechts die Simulation eines Pipettierers, der eine Platte Spalte für Spalte füllt. Wie ruhig sich die Pipette bewegt, hängt an der maximal erlaubten Beschleunigung — und das Skript ändert diesen Grenzwert im laufenden Programm: erst 3 m/s², dann 0,3 m/s², dann wieder 3 m/s².",
+            "Links das Python-Skript, rechts die Simulation eines Pipettierers, der eine Platte Spalte für Spalte füllt. Wie ruhig sich die Pipette bewegt, hängt an der maximal erlaubten Beschleunigung — und jede Spalte bekommt im Plan ihre eigene Beschleunigungsgrenze: erst 3 m/s², dann 0,3 m/s², dann wieder 3 m/s².",
             "Kinetakt plant die Bahn jeweils unter den neuen Randbedingungen neu; maximale Geschwindigkeit und maximaler Ruck bleiben unverändert. Bei 0,3 m/s² fährt die Pipette sichtbar sanfter an und bremst weicher ab, braucht für die Spalte aber ungefähr doppelt so lange. So lässt sich der Kompromiss zwischen Laufruhe und Taktzeit einstellen, ohne den Bewegungsablauf neu zu programmieren.",
           ],
           varianten: [{ id: "e_F5ZE4q62g", label: "" }],
@@ -1038,7 +1069,7 @@ await cell.run(cycle)`,
       werH: "Was wir machen",
       wer: [
         "Wir bauen Steuerungstechnik für Industriekunden — Geräte, die in Serie gehen und über Jahre im Feld laufen müssen, ohne dass jemand danebensteht.",
-        "Kinetakt ist unser eigenes Produkt: eine Steuerung, die ein Modell des Raums mitführt. Bewegung wird als Beziehung zwischen Objekten beschrieben statt als programmierte Bahn.",
+        "Kinetakt ist unser eigenes Produkt: eine Steuerung, die ein Modell des Raums mitführt. Abläufe werden in Python beschrieben, mit Zielen relativ zu den Dingen im Raum, und in Echtzeit ausgeführt.",
       ],
       foerderH: "Unterstützt und gefördert durch",
       foerderText:
@@ -1130,6 +1161,7 @@ await cell.run(cycle)`,
         "Kinetakt läuft auf einem offenen System. Gerade deshalb gehört jede Komponente in die Stückliste:",
       kinetakt: [
         "Kinetakt-Images kommen mit Software-Stückliste (SBOM)",
+        "Lückenlose Aufzeichnung aller Ein- und Ausgänge als Grundlage für Analyse und Nachweise",
         "Wir unterstützen Sie bei der Integration von Kinetakt in Ihr Cybersecurity-Konzept",
         "und bei Ihren CRA-Anforderungen auf Systemebene",
       ],
@@ -1150,8 +1182,8 @@ await cell.run(cycle)`,
         "Jeder Besucher bekommt eine eigene Sitzung. Den Zugangslink schicken wir per E-Mail.",
       wasH: "Was Sie bekommen",
       was: [
-        "VS Code im Browser, eingerichtet für ActionGraph, die Sprache, in der Kinetakt programmiert wird.",
-        "Lauffähige ActionGraph-Beispiele zum Lesen, Ändern und Ausführen.",
+        "VS Code im Browser, eingerichtet für Kinetakt: Abläufe in Python, ausgeführt in Echtzeit.",
+        "Lauffähige Kinetakt-Beispiele in Python zum Lesen, Ändern und Ausführen.",
         "Den Simulator mit 3D-Ansicht. Der Simulator ist die Steuerung selbst, nur an simulierte statt an reale Antriebe angebunden — Simulation und reale Anlage nutzen dieselbe Steuerungslogik.",
         "Keine Installation und kein Konto. Ein aktueller Browser genügt.",
       ],
@@ -1227,6 +1259,28 @@ await cell.run(cycle)`,
         {
           titel: "Simulation und Anlage nutzen dieselbe Steuerung.",
           text: "Der Simulator ist die Steuerung selbst, nur an simulierte statt an reale Antriebe angebunden.",
+        },
+      ],
+      replayLabel: "Replay",
+      replayH: "Jeder Lauf lässt sich wieder abspielen",
+      replayText:
+        "Kinetakt rechnet jeden Takt nur aus dem vorigen Zustand und den Eingängen. Gleiche Eingänge ergeben dieselbe Bewegung, Takt für Takt. Und Kinetakt zeichnet alles auf, was zwischen Steuerung und Anlage fließt: jeden Sollwert, jeden Sensor, jedes Ventil.",
+      replay: [
+        {
+          titel: "Fehler nachvollziehen",
+          text: "Was vor einem Stillstand passiert ist, spielen Sie im Simulator ab, Takt für Takt, mit der echten Steuerungslogik.",
+        },
+        {
+          titel: "Erneut ausführen",
+          text: "Der aufgezeichnete Lauf läuft noch einmal durch dieselbe Steuerungslogik und zeigt jeden inneren Zustand, auch den, den an der Anlage niemand beobachtet hat.",
+        },
+        {
+          titel: "Live-Zwilling",
+          text: "Die 3D-Ansicht zeigt die laufende Anlage aus denselben Daten.",
+        },
+        {
+          titel: "Protokoll ohne Zusatzaufwand",
+          text: "Die Aufzeichnung ist das Protokoll, für Qualitätssicherung und Nachweise.",
         },
       ],
       demosH: "Demos",

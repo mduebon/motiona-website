@@ -27,6 +27,9 @@ import {
   ArrowLeftRight,
   ArrowRight,
   BookOpen,
+  ClipboardList,
+  History,
+  RotateCcw,
   Boxes,
   FileText,
   Layers,
@@ -184,12 +187,16 @@ export default function Motiona() {
         </div>
       </Abschnitt>
 
-      {/* ------------------------------------------------ Wann Kinetakt passt */}
+      {/* ------------------------------------------------ Replay */}
       <Abschnitt weiss>
-        <Kopf label={s.passtLabel} title={s.passtH} />
-        <div className="grid gap-4 md:grid-cols-3">
-          {[ArrowLeftRight, Cpu, Layers].map((icon, i) => {
-            const punkt = s.passt[i];
+        <Kopf
+          label={s.replayLabel}
+          title={s.replayH}
+          description={s.replayText}
+        />
+        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+          {[History, RotateCcw, View, ClipboardList].map((icon, i) => {
+            const punkt = s.replay[i];
             if (!punkt) return null;
             return (
               <article
@@ -207,8 +214,31 @@ export default function Motiona() {
         </div>
       </Abschnitt>
 
-      {/* ------------------------------------------------ Kinematiken */}
+      {/* ------------------------------------------------ Wann Kinetakt passt */}
       <Abschnitt>
+        <Kopf label={s.passtLabel} title={s.passtH} />
+        <div className="grid gap-4 md:grid-cols-3">
+          {[ArrowLeftRight, Cpu, Layers].map((icon, i) => {
+            const punkt = s.passt[i];
+            if (!punkt) return null;
+            return (
+              <article
+                key={punkt.titel}
+                className={`${KARTE} flex h-full flex-col gap-2 bg-card p-6`}
+              >
+                <Symbol icon={icon} />
+                <h3 className="mt-1 text-lg">{punkt.titel}</h3>
+                <p className="text-[15px] leading-6 text-muted-foreground">
+                  {punkt.text}
+                </p>
+              </article>
+            );
+          })}
+        </div>
+      </Abschnitt>
+
+      {/* ------------------------------------------------ Kinematiken */}
+      <Abschnitt weiss>
         <Kopf
           label={t.versatility.label}
           title={t.versatility.title}
@@ -227,7 +257,7 @@ export default function Motiona() {
           {t.versatility.robots.map(robot => (
             <div
               key={robot.title}
-              className={`${KARTE} flex h-full flex-col gap-1 bg-card p-4`}
+              className={`${KARTE} flex h-full flex-col gap-1 bg-background p-4`}
             >
               <h3 className="text-base">{robot.title}</h3>
               <p className="text-[13px] leading-5 text-muted-foreground">
@@ -239,7 +269,7 @@ export default function Motiona() {
       </Abschnitt>
 
       {/* ------------------------------------------------ Demos */}
-      <Abschnitt id="demos" weiss>
+      <Abschnitt id="demos">
         <div className="mb-8 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div className="flex max-w-2xl flex-col gap-2">
             <div className="section-label">{t.videos.title}</div>
@@ -264,7 +294,7 @@ export default function Motiona() {
             return (
               <div
                 key={id}
-                className={`${KARTE} flex flex-col overflow-hidden bg-background`}
+                className={`${KARTE} flex flex-col overflow-hidden bg-card`}
               >
                 <div className="border-b border-border p-2">
                   <VideoEmbed
@@ -283,7 +313,7 @@ export default function Motiona() {
       </Abschnitt>
 
       {/* ------------------------------------------------ Artikel, App Notes */}
-      <Abschnitt id="weiterlesen">
+      <Abschnitt id="weiterlesen" weiss>
         <Kopf label={s.weiterlesenLabel} title={s.weiterlesenH} />
         <div className="grid gap-6 md:grid-cols-2">
           {/* App Note und Doku sind Platzhalter (url null): Karte ohne
@@ -316,7 +346,7 @@ export default function Motiona() {
                 href={eintrag.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`${KARTE} flex h-full items-start justify-between gap-4 bg-card p-6 transition-colors duration-150 hover:border-primary`}
+                className={`${KARTE} flex h-full items-start justify-between gap-4 bg-background p-6 transition-colors duration-150 hover:border-primary`}
               >
                 {inhalt}
                 <ExternalLink className="h-4 w-4 shrink-0 text-primary" />
@@ -324,7 +354,7 @@ export default function Motiona() {
             ) : (
               <div
                 key={eintrag.titel}
-                className={`${KARTE} flex h-full items-start justify-between gap-4 border-dashed bg-card p-6`}
+                className={`${KARTE} flex h-full items-start justify-between gap-4 border-dashed bg-background p-6`}
               >
                 {inhalt}
                 <span className="shrink-0 rounded-full bg-accent px-2.5 py-1 text-xs font-semibold text-accent-foreground">
