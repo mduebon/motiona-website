@@ -110,10 +110,6 @@ export default function Motiona() {
                   <Play className="h-4 w-4" />
                   {s.demosKnopf}
                 </a>
-                <a href="#weiterlesen" className={KNOPF_SEKUNDAER}>
-                  <BookOpen className="h-4 w-4" />
-                  {s.dokuKnopf}
-                </a>
               </div>
             </div>
 

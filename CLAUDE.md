@@ -172,7 +172,8 @@ im Server entfernen, Link in die Navigation aufnehmen.
 - Der Kernsatz, der nie verschwinden darf: *„Beschrieben wird nicht ein fest
   programmierter Weg, sondern eine Beziehung zwischen Objekten — und daraus
   ergibt sich die Bewegung."*
-- **„Unser Beitrag endet bei den Motoren."** Steuerung, räumliches Modell,
+- **„Sie bauen die Mechanik, wir bringen sie in Bewegung."** (früher: „Unser
+  Beitrag endet bei den Motoren.") Steuerung, räumliches Modell,
   Choreografie, Simulation und Inbetriebnahme kommen von uns. Mechanik
   (Gestell, Gelenke, Anlenkung, Statik) bauen wir nicht, wir beraten dabei nur.
   Diese Rollenklärung muss früh und unmissverständlich stehen.
