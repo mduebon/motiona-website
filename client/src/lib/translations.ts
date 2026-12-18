@@ -549,7 +549,7 @@ export const translations = {
 )
 await cell.run(cycle)`,
       programmNachsatz:
-        "The plan names places and signals, not terminals or joint angles. The same program runs on a gantry, a SCARA or a delta, on the machine and in the simulator.",
+        "The plan names places and signals, not terminals or joint angles. It goes to the controller as a whole and runs there in real time, not line by line. The same program runs on a gantry, a SCARA or a delta, on the machine and in the simulator.",
       wasH: "How Kinetakt works",
       // Das Beispiel direkt neben dem Kernsatz, damit er nicht abstrakt
       // bleibt. Aus dem Video RgzSc_ilglc; die Szene ist simuliert und wird
@@ -1230,7 +1230,7 @@ await cell.run(cycle)`,
 )
 await cell.run(cycle)`,
       programmNachsatz:
-        "Der Plan nennt Orte und Signale, keine Klemmen und keine Achswinkel. Dasselbe Programm läuft auf einem Portal, einem SCARA oder einem Delta, an der Maschine und im Simulator.",
+        "Der Plan nennt Orte und Signale, keine Klemmen und keine Achswinkel. Er geht als Ganzes an die Steuerung und läuft dort in Echtzeit, nicht Zeile für Zeile. Dasselbe Programm läuft auf einem Portal, einem SCARA oder einem Delta, an der Maschine und im Simulator.",
       wasH: "So funktioniert Kinetakt",
       // Das Beispiel direkt neben dem Kernsatz, damit er nicht abstrakt
       // bleibt. Aus dem Video RgzSc_ilglc; die Szene ist simuliert und wird
