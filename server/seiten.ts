@@ -45,7 +45,7 @@ const OEFFENTLICH: Record<string, Meta | null> = {
   "/playground": {
     title: `Kinetakt Playground — ${FIRMA}`,
     description:
-      "Kinetakt im Browser ausprobieren: VS Code mit ActionGraph-Beispielen und dem Simulator mit 3D-Ansicht, ohne Installation. Zugangslink per E-Mail.",
+      "Kinetakt im Browser ausprobieren: VS Code mit Kinetakt-Beispielen in Python und dem Simulator mit 3D-Ansicht, ohne Installation. Zugangslink per E-Mail.",
   },
   "/cyber-resilience-act": {
     title: `Cyber Resilience Act (CRA) — ${FIRMA}`,

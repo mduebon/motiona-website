@@ -26,6 +26,7 @@
 import {
   ArrowLeftRight,
   ArrowRight,
+  BookOpen,
   Boxes,
   FileText,
   Layers,
@@ -38,6 +39,7 @@ import {
   SlidersHorizontal,
   View,
   Cpu,
+  Timer,
 } from "lucide-react";
 import { Link } from "wouter";
 import SeitenRahmen, { ARTIKEL, PLAYLIST } from "@/components/SeitenRahmen";
@@ -78,11 +80,14 @@ export default function Motiona() {
                   className="h-2 w-2 shrink-0 rounded-full bg-signal-deep"
                   aria-hidden="true"
                 />
-                Kinetakt · ActionGraph · Simulator
+                {s.tagline}
               </p>
               <h1 className="text-[32px] leading-[38px] md:text-5xl md:leading-[54px]">
                 {s.title}
               </h1>
+              <p className="text-lg font-medium leading-7 md:text-xl">
+                {s.heroSatz}
+              </p>
               {/*
                 Der Kernsatz steht auf eigener Fläche, nicht nur in größerer
                 Schrift: Er ist die Hauptaussage und darf nie verschwinden.
@@ -101,6 +106,10 @@ export default function Motiona() {
                 <a href="#demos" className={KNOPF_SEKUNDAER}>
                   <Play className="h-4 w-4" />
                   {s.demosKnopf}
+                </a>
+                <a href="#weiterlesen" className={KNOPF_SEKUNDAER}>
+                  <BookOpen className="h-4 w-4" />
+                  {s.dokuKnopf}
                 </a>
               </div>
             </div>
@@ -137,20 +146,38 @@ export default function Motiona() {
         </div>
       </section>
 
+      {/* ------------------------------------------------ So sieht ein Programm aus */}
+      <Abschnitt weiss>
+        <Kopf
+          label={s.programmLabel}
+          title={s.programmH}
+          description={s.programmIntro}
+        />
+        <pre className="overflow-x-auto rounded-2xl border border-foreground bg-foreground p-6 font-mono text-[13px] leading-6 text-background">
+          <code>{s.programmCode}</code>
+        </pre>
+        <p className="mt-4 max-w-2xl text-[15px] leading-6 text-muted-foreground">
+          {s.programmNachsatz}
+        </p>
+      </Abschnitt>
+
       {/* ------------------------------------------------ So funktioniert Kinetakt */}
       <Abschnitt>
         <Kopf label="Kinetakt" title={s.wasH} />
-        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-          {[Boxes, Network, View, ShieldCheck].map((icon, i) => {
+        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          {[Timer, Boxes, Network, ShieldCheck, View].map((icon, i) => {
             const punkt = s.was[i];
             if (!punkt) return null;
             return (
               <article
-                key={i}
-                className={`${KARTE} flex h-full flex-col gap-3 bg-card p-6`}
+                key={punkt.titel}
+                className={`${KARTE} flex h-full flex-col gap-2 bg-card p-6`}
               >
                 <Symbol icon={icon} />
-                <p className="text-[15px] leading-6">{punkt}</p>
+                <h3 className="mt-1 text-lg">{punkt.titel}</h3>
+                <p className="text-[15px] leading-6 text-muted-foreground">
+                  {punkt.text}
+                </p>
               </article>
             );
           })}
@@ -256,20 +283,18 @@ export default function Motiona() {
       </Abschnitt>
 
       {/* ------------------------------------------------ Artikel, App Notes */}
-      <Abschnitt>
+      <Abschnitt id="weiterlesen">
         <Kopf label={s.weiterlesenLabel} title={s.weiterlesenH} />
         <div className="grid gap-6 md:grid-cols-2">
+          {/* App Note und Doku sind Platzhalter (url null): Karte ohne
+              Link mit dem Vermerk „folgt", bis beide online sind. */}
           {[
             { ...s.artikel, url: ARTIKEL, icon: FileText },
+            { ...s.appNote, url: null, icon: FileText },
+            { ...s.dokumentation, url: null, icon: BookOpen },
             { ...s.appNotes, url: PLAYLIST, icon: PlayCircle },
-          ].map(eintrag => (
-            <a
-              key={eintrag.titel}
-              href={eintrag.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={`${KARTE} flex h-full items-start justify-between gap-4 bg-card p-6 transition-colors duration-150 hover:border-primary`}
-            >
+          ].map(eintrag => {
+            const inhalt = (
               <span className="flex items-start gap-4">
                 <Symbol icon={eintrag.icon} />
                 <span className="flex flex-col gap-1">
@@ -284,9 +309,30 @@ export default function Motiona() {
                   </span>
                 </span>
               </span>
-              <ExternalLink className="h-4 w-4 shrink-0 text-primary" />
-            </a>
-          ))}
+            );
+            return eintrag.url ? (
+              <a
+                key={eintrag.titel}
+                href={eintrag.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`${KARTE} flex h-full items-start justify-between gap-4 bg-card p-6 transition-colors duration-150 hover:border-primary`}
+              >
+                {inhalt}
+                <ExternalLink className="h-4 w-4 shrink-0 text-primary" />
+              </a>
+            ) : (
+              <div
+                key={eintrag.titel}
+                className={`${KARTE} flex h-full items-start justify-between gap-4 border-dashed bg-card p-6`}
+              >
+                {inhalt}
+                <span className="shrink-0 rounded-full bg-accent px-2.5 py-1 text-xs font-semibold text-accent-foreground">
+                  {s.folgt}
+                </span>
+              </div>
+            );
+          })}
         </div>
       </Abschnitt>
 
