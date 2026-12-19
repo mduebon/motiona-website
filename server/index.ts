@@ -31,14 +31,17 @@ const NOINDEX_PREFIXE = ["/kinetik-7f3c9a2e41"];
 const UMLEITEN_HOSTS = ["duebon-engineering.de"];
 
 /**
- * Hosts, die vorläufig auf die Startseite zeigen. Der Link auf
- * motionashow.duebon-engineering.de ist schon verteilt, eine eigene Seite
- * dafür gibt es noch nicht. Bewusst 302 und nicht 301: Ein 301 merken sich
+ * Hosts, die vorläufig auf die Startseite zeigen. Die Links auf
+ * motionashow.duebon-engineering.de und kinetaktshow.duebon-engineering.de
+ * sind schon verteilt, eine eigene Seite dafür gibt es noch nicht. Bewusst 302 und nicht 301: Ein 301 merken sich
  * Browser dauerhaft, wer den Link einmal geöffnet hat, käme sonst auch nach
  * einer Änderung weiter hier an. Der Pfad wird nicht mitgenommen, weil es
  * unter dieser Adresse noch keine Unterseiten gibt.
  */
-const VORLAEUFIG_HOSTS = ["motionashow.duebon-engineering.de"];
+const VORLAEUFIG_HOSTS = [
+  "motionashow.duebon-engineering.de",
+  "kinetaktshow.duebon-engineering.de",
+];
 
 function escapeHtml(text: string) {
   return text
