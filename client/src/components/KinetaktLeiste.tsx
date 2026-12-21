@@ -15,16 +15,20 @@ import { useLanguage } from "@/contexts/LanguageContext";
 import { DOKU } from "@/lib/playground";
 
 /**
- * Kinetakt-Zeichen, einfarbig in der Primärfarbe. Quelle:
- * MotionA/marketing_material/brand/kinetakt/kinetakt_mono_24.svg. Als Maske
- * statt <img>, damit die Farbe aus dem Token kommt (bg-primary) und nicht
- * aus der Datei: Das farbige Original ist blau und passt nicht zum Petrol.
+ * Kinetakt-Zeichen in den Farben der Marke: weißes Zeichen auf blauer Kachel
+ * (#185FA5). Quelle:
+ * MotionA/marketing_material/brand/kinetakt/kinetakt_icon_small.svg, die
+ * Fassung mit kräftigen Strichen für kleine Größen. Das Blau gehört zur
+ * Produktmarke und steht deshalb in der Datei, nicht als Token: Die
+ * einfarbige Fassung in Petrol war zu schwach zu sehen.
  */
 export function KinetaktZeichen({ className = "h-5 w-5" }: { className?: string }) {
   return (
-    <span
+    <img
+      src="/images/kinetakt-icon.svg"
+      alt=""
       aria-hidden="true"
-      className={`inline-block shrink-0 bg-primary [mask:url(/images/kinetakt-icon.svg)_center/contain_no-repeat] ${className}`}
+      className={`inline-block shrink-0 ${className}`}
     />
   );
 }
