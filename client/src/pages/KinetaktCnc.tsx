@@ -4,7 +4,8 @@
  * Aufbau in der Sprache der Kinetakt-Seite: Aufmacher mit Bildkarte (bis der
  * Screenshot da ist, eine gestrichelte Platzhalterkarte), „G-Code und
  * Kinetakt" mit vier Karten (Programm, Nullpunkte und
- * Antasten, Werkstückmodell, Diagnose), Simulator, Förderleiste, Kontakt.
+ * Antasten, Werkstückmodell, Diagnose), Simulator mit dem Formular für den
+ * Zugangslink (product=cnc, siehe ZugangFormular), Förderleiste, Kontakt.
  *
  * Die Aussagen in translations.ts (t.cnc) stützen sich auf den Plan der
  * Bedienseite im MotionA-Repo (siehe Kommentar dort).
@@ -21,6 +22,7 @@ import {
 import { Link } from "wouter";
 import SeitenRahmen from "@/components/SeitenRahmen";
 import KinetaktLeiste from "@/components/KinetaktLeiste";
+import ZugangFormular from "@/components/ZugangFormular";
 import { useLanguage } from "@/contexts/LanguageContext";
 import {
   Abschnitt,
@@ -61,13 +63,13 @@ export default function KinetaktCnc() {
                 {s.intro}
               </p>
               <div className="flex flex-wrap gap-4">
-                <Link href="/about" className={KNOPF_PRIMAER}>
+                <a href="#ausprobieren" className={KNOPF_PRIMAER}>
+                  {s.ausprobierenKnopf}
+                  <ArrowRight className="h-4 w-4" />
+                </a>
+                <Link href="/about" className={KNOPF_SEKUNDAER}>
                   <Mail className="h-4 w-4" />
                   {s.kontaktKnopf}
-                </Link>
-                <Link href="/kinetakt" className={KNOPF_SEKUNDAER}>
-                  {s.kinetaktKnopf}
-                  <ArrowRight className="h-4 w-4" />
                 </Link>
               </div>
             </div>
@@ -119,17 +121,27 @@ export default function KinetaktCnc() {
         </div>
       </Abschnitt>
 
-      {/* ------------------------------------------------ Grundlage Playground */}
-      <Abschnitt>
-        <Kopf
-          label={s.grundlageLabel}
-          title={s.grundlageH}
-          description={s.grundlageText}
-        />
-        <Link href="/kinetakt/playground" className={KNOPF_SEKUNDAER}>
-          {s.playgroundLink}
-          <ArrowRight className="h-4 w-4" />
-        </Link>
+      {/* ------------------------------------------------ Simulator, Zugang */}
+      <Abschnitt id="ausprobieren">
+        <div className="grid items-start gap-8 lg:grid-cols-12">
+          <div className="flex flex-col items-start lg:col-span-6">
+            <Kopf
+              label={s.grundlageLabel}
+              title={s.grundlageH}
+              description={s.grundlageText}
+            />
+            <Link href="/kinetakt/playground" className={KNOPF_SEKUNDAER}>
+              {s.playgroundLink}
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+          <ZugangFormular
+            produkt="cnc"
+            titel={s.zugangH}
+            text={s.zugang}
+            className="lg:col-span-6"
+          />
+        </div>
       </Abschnitt>
 
       {/* ------------------------------------------------ Förderung */}

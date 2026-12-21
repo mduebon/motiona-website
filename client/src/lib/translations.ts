@@ -690,7 +690,10 @@ await cell.run(cycle)`,
       intro:
         "Kinetakt CNC is the base package for simple CNC machines: G-code on three axes or on a gantry with four motors, 24 V inputs and outputs, and an operator page. The page runs in the browser of the touch panel on the machine, in the office and in the Kinetakt development environment, in the look of the machine builder. You build the mechanics, we set them in motion.",
       kontaktKnopf: "Get in touch",
-      kinetaktKnopf: "About Kinetakt",
+      ausprobierenKnopf: "Try it in the browser",
+      zugangH: "Try Kinetakt CNC",
+      zugang:
+        "Enter your email address. You will receive a one-time link that opens the operator page on a simulated machine.",
       gui: "Operator page",
       guiFolgt: "Screenshot of the operator page to follow",
       gcodeLabel: "G-code",
@@ -1424,7 +1427,10 @@ await cell.run(cycle)`,
       intro:
         "Kinetakt CNC ist das Grundpaket für einfache CNC-Maschinen: G-Code auf drei Achsen oder auf einem Portal mit vier Motoren, 24-V-Ein- und -Ausgänge und eine Bedienseite. Die Seite läuft im Browser des Touchpanels an der Maschine, im Büro und in der Kinetakt-Entwicklungsumgebung, im Erscheinungsbild des Maschinenherstellers. Sie bauen die Mechanik, wir bringen sie in Bewegung.",
       kontaktKnopf: "Anfragen",
-      kinetaktKnopf: "Zu Kinetakt",
+      ausprobierenKnopf: "Im Browser ausprobieren",
+      zugangH: "Kinetakt CNC ausprobieren",
+      zugang:
+        "Geben Sie Ihre E-Mail-Adresse an. Sie erhalten einen einmalig gültigen Link, der die Bedienseite an einer simulierten Maschine öffnet.",
       gui: "Bedienseite",
       guiFolgt: "Screenshot der Bedienseite folgt",
       gcodeLabel: "G-Code",

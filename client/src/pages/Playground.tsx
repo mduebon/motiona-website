@@ -4,27 +4,16 @@
  *
  * Aufbau in der Sprache der Kinetakt-Seite: Aufmacher mit dem Formular für den
  * Zugangslink als Karte daneben, „Was Sie bekommen" als vier Karten, Dauer
- * einer Sitzung.
- *
- * Das Formular ist ein schlichtes HTML-POST an den Playground-Server
- * (PLAYGROUND_ORIGIN/link), kein fetch: Es funktioniert so auch ohne
- * JavaScript, und vor dem Absenden geht kein Request an den Playground-Host.
- * Das leere Feld h ist die Übergabe-Kennung aus dem Konfigurator; von dieser
- * Seite aus gibt es keine.
+ * einer Sitzung. Das Formular steht in ZugangFormular.
  */
 
 import { Code, FileCode, MonitorSmartphone, Timer, View } from "lucide-react";
 import KinetaktLeiste from "@/components/KinetaktLeiste";
 import SeitenRahmen from "@/components/SeitenRahmen";
+import ZugangFormular from "@/components/ZugangFormular";
 import { useLanguage } from "@/contexts/LanguageContext";
-import { DOKU, PLAYGROUND_ORIGIN } from "@/lib/playground";
-import {
-  Abschnitt,
-  KARTE,
-  Kopf,
-  KNOPF_PRIMAER,
-  Symbol,
-} from "@/components/Bausteine";
+import { DOKU } from "@/lib/playground";
+import { Abschnitt, KARTE, Kopf, Symbol } from "@/components/Bausteine";
 
 export default function Playground() {
   const { t } = useLanguage();
@@ -50,54 +39,12 @@ export default function Playground() {
               </p>
             </div>
 
-            <div className={`${KARTE} bg-background p-6 lg:col-span-6 md:p-8`}>
-              <h2 className="font-body text-2xl font-semibold">{s.zugangH}</h2>
-              <p className="mt-2 text-[15px] leading-6 text-muted-foreground">
-                {s.zugang}
-              </p>
-              <form
-                method="post"
-                action={`${PLAYGROUND_ORIGIN}/link`}
-                className="mt-6 flex flex-col gap-5"
-              >
-                <input type="hidden" name="h" value="" />
-                <label className="flex flex-col gap-2">
-                  <span className="text-sm font-semibold">{s.emailLabel}</span>
-                  <input
-                    type="email"
-                    name="email"
-                    required
-                    autoComplete="email"
-                    className="min-h-12 rounded-lg border border-input bg-card px-3 text-base outline-none focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary/30"
-                  />
-                </label>
-                <label className="flex items-start gap-3 text-[13px] leading-5 text-muted-foreground">
-                  <input
-                    type="checkbox"
-                    name="consent"
-                    value="1"
-                    required
-                    className="mt-0.5 h-4 w-4 shrink-0 accent-primary"
-                  />
-                  <span>
-                    {s.consent}{" "}
-                    <a
-                      href={`${PLAYGROUND_ORIGIN}/datenschutz`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-primary hover:underline"
-                    >
-                      {s.datenschutzLink}
-                    </a>
-                  </span>
-                </label>
-                <div>
-                  <button type="submit" className={KNOPF_PRIMAER}>
-                    {s.senden}
-                  </button>
-                </div>
-              </form>
-            </div>
+            <ZugangFormular
+              produkt="playground"
+              titel={s.zugangH}
+              text={s.zugang}
+              className="lg:col-span-6"
+            />
           </div>
         </div>
       </section>
