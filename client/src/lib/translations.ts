@@ -699,7 +699,7 @@ await cell.run(cycle)`,
       gcodeLabel: "G-code",
       gcodeH: "G-code and Kinetakt",
       gcodeText:
-        "In CNC, the path is given: the CAM system produces it as G-code, and the machine follows it as programmed. Kinetakt CNC does not change that. It brings the platform Kinetakt runs on: a G-code path generator in the real-time core runs the program, in the same cycle as the drives, inputs and outputs, and the same controller also runs in the simulator. Work offsets and probing fix where the program lies on the workpiece.",
+        "In CNC, the path is given: the CAM system produces it as G-code, and the machine follows it as programmed. Kinetakt CNC does not change that. It brings the platform Kinetakt runs on: a G-code path generator in the real-time core runs the program, in the same cycle as the drives, inputs and outputs. Work offsets and probing fix where the program lies on the workpiece.",
       was: [
         {
           titel: "Program",
@@ -721,7 +721,7 @@ await cell.run(cycle)`,
       grundlageLabel: "Simulator",
       grundlageH: "First in the simulator, then on the machine",
       grundlageText:
-        "The operator page works with the simulated machine just as with the real one. A job runs through the same G-code path generator that runs on the controller. So a program can be walked through before anything moves on the machine. The Playground shows how Kinetakt works in the simulator.",
+        "The operator page works with a simulated machine just as with the real one. So a program can be walked through before anything moves on the machine. The Playground shows how Kinetakt works in the simulator.",
       playgroundLink: "Go to the Playground",
       kontakt: "Questions about Kinetakt CNC?",
       kontaktLink: "Contact",
@@ -1439,7 +1439,7 @@ await cell.run(cycle)`,
       // programmiert. Der Text sagt das offen und nennt, was Kinetakt
       // stattdessen beiträgt.
       gcodeText:
-        "Bei CNC ist der Weg vorgegeben: Das CAM-System erzeugt ihn als G-Code, die Maschine fährt ihn so ab, wie er programmiert ist. Kinetakt CNC ändert daran nichts. Es bringt die Plattform mit, auf der auch Kinetakt läuft: Ein G-Code-Bahngenerator im Echtzeitkern führt das Programm aus, im selben Takt wie Antriebe, Ein- und Ausgänge, und dieselbe Steuerung läuft auch im Simulator. Wo das Programm auf dem Werkstück liegt, legen Nullpunkte und Antasten fest.",
+        "Bei CNC ist der Weg vorgegeben: Das CAM-System erzeugt ihn als G-Code, die Maschine fährt ihn so ab, wie er programmiert ist. Kinetakt CNC ändert daran nichts. Es bringt die Plattform mit, auf der auch Kinetakt läuft: Ein G-Code-Bahngenerator im Echtzeitkern führt das Programm aus, im selben Takt wie Antriebe, Ein- und Ausgänge. Wo das Programm auf dem Werkstück liegt, legen Nullpunkte und Antasten fest.",
       was: [
         {
           titel: "Programm",
@@ -1461,7 +1461,7 @@ await cell.run(cycle)`,
       grundlageLabel: "Simulator",
       grundlageH: "Erst im Simulator, dann an der Maschine",
       grundlageText:
-        "Die Bedienseite arbeitet mit der simulierten Maschine genauso wie mit der realen. Ein Auftrag läuft dabei durch denselben G-Code-Bahngenerator, der auch auf der Steuerung arbeitet. So lässt sich ein Programm durchgehen, bevor sich an der Maschine etwas bewegt. Wie Kinetakt im Simulator arbeitet, zeigt der Playground.",
+        "Die Bedienseite arbeitet mit einer simulierten Maschine genauso wie mit der realen. So lässt sich ein Programm durchgehen, bevor sich an der Maschine etwas bewegt. Wie Kinetakt im Simulator arbeitet, zeigt der Playground.",
       playgroundLink: "Zum Playground",
       kontakt: "Fragen zu Kinetakt CNC?",
       kontaktLink: "Kontakt",
