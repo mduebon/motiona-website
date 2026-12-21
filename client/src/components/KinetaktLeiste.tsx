@@ -2,15 +2,17 @@
  * Unterleiste des Kinetakt-Bereichs: steht direkt unter dem Kopf auf jeder
  * Seite unter /kinetakt und verbindet Übersicht, Playground und CNC.
  *
- * Die Dokumentation kommt als Eintrag dazu, sobald es sie gibt (intern unter
- * /kinetakt/dokumentation oder als externer Link, noch offen).
+ * Die Dokumentation liegt auf dem Playground-Host (DOKU) und steht als
+ * externer Link am Ende, mit Pfeil wie der Systemplaner im Hauptmenü.
  *
  * Nicht klebend: Die Kinetakt-Seite springt auf Anker (#demos), eine zweite
  * klebende Leiste würde die Überschriften dort verdecken.
  */
 
+import { ExternalLink } from "lucide-react";
 import { Link, useLocation } from "wouter";
 import { useLanguage } from "@/contexts/LanguageContext";
+import { DOKU } from "@/lib/playground";
 
 export const KINETAKT_SEITEN = [
   "/kinetakt",
@@ -43,6 +45,15 @@ export default function KinetaktLeiste() {
             </Link>
           );
         })}
+        <a
+          href={DOKU}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex min-h-11 shrink-0 items-center gap-1 border-b-2 border-transparent text-sm font-semibold text-muted-foreground transition-colors duration-150 hover:text-primary"
+        >
+          {t.motiona.dokumentation.titel}
+          <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+        </a>
       </div>
     </nav>
   );
