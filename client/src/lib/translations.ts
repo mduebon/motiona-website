@@ -228,9 +228,7 @@ export const translations = {
     footer: {
       company: "Company",
       tagline: "Advanced motion control solutions for modern robotics.",
-      products: "Products",
       productLinks: {
-        software: "Kinetakt Software",
         spark: "MotionA-Spark",
       },
       resources: "Resources",
@@ -527,6 +525,9 @@ export const translations = {
     motiona: {
       title: "Kinetakt",
       tagline: "Python · Real time · Simulator",
+      // Unterleiste des Kinetakt-Bereichs (KinetaktLeiste.tsx)
+      bereich: "Kinetakt section",
+      uebersicht: "Overview",
       heroSatz:
         "Describe motion in Python, run it in real time, on the machine and in the simulator.",
       kernsatz:
@@ -679,6 +680,48 @@ await cell.run(cycle)`,
         untertitel: "YouTube playlist",
         text: "Short, practical notes — one task each, with the script that describes it and the machine running it.",
       },
+    },
+    cnc: {
+      title: "Kinetakt CNC",
+      kurz: "CNC",
+      tagline: "G-code · Dedicated interface · Simulator",
+      heroSatz:
+        "Placeholder: run G-code programs with Kinetakt, through a dedicated interface.",
+      intro:
+        "Placeholder: who Kinetakt CNC is for and which problem it solves.",
+      kontaktKnopf: "Get in touch",
+      kinetaktKnopf: "About Kinetakt",
+      gui: "Interface",
+      guiFolgt: "Screenshot of the interface to follow",
+      gcodeLabel: "G-code",
+      gcodeH: "G-code and Kinetakt",
+      gcodeText:
+        "Placeholder: how a G-code program reaches Kinetakt and what Kinetakt does with it. To be settled: how the fixed path in G-code and the relationship between objects fit together.",
+      was: [
+        {
+          titel: "Placeholder: existing programs",
+          text: "Placeholder: what happens to existing G-code from CAM.",
+        },
+        {
+          titel: "Placeholder: checked before it starts",
+          text: "Placeholder: what is checked before a run.",
+        },
+        {
+          titel: "Placeholder: simulation with the same controller",
+          text: "Placeholder: what the simulator shows for G-code applications.",
+        },
+      ],
+      grundlageLabel: "Foundation",
+      grundlageH: "Built on the Kinetakt Playground",
+      grundlageText:
+        "Placeholder: what Kinetakt CNC takes from the Playground and what the dedicated interface adds.",
+      playgroundLink: "Go to the Playground",
+      kontakt: "Questions about Kinetakt CNC?",
+      kontaktLink: "Contact",
+      teaserH: "For G-code applications",
+      teaserText:
+        "Placeholder: one sentence on what Kinetakt CNC is and who it is for.",
+      teaserLink: "Go to Kinetakt CNC",
     },
     cookieConsent: {
       title: "Cookie Settings",
@@ -911,9 +954,7 @@ await cell.run(cycle)`,
     footer: {
       company: "Unternehmen",
       tagline: "Fortschrittliche Motion-Control-Lösungen für moderne Robotik.",
-      products: "Produkte",
       productLinks: {
-        software: "Kinetakt Software",
         spark: "MotionA-Spark",
       },
       resources: "Ressourcen",
@@ -1205,6 +1246,9 @@ await cell.run(cycle)`,
     motiona: {
       title: "Kinetakt",
       tagline: "Python · Echtzeit · Simulator",
+      // Unterleiste des Kinetakt-Bereichs (KinetaktLeiste.tsx)
+      bereich: "Kinetakt-Bereich",
+      uebersicht: "Übersicht",
       heroSatz:
         "Bewegung in Python beschreiben, in Echtzeit ausführen, an der Maschine und im Simulator.",
       kernsatz:
@@ -1361,6 +1405,54 @@ await cell.run(cycle)`,
         untertitel: "YouTube-Playlist",
         text: "Kurze Praxisnotizen — je eine Aufgabe, das Skript, das sie beschreibt, und die Maschine, die sie ausführt.",
       },
+    },
+    // Kinetakt CNC: Speziallösung für G-Code mit eigener Oberfläche, auf
+    // Basis des Playground. Alles mit „Platzhalter:“ ist noch nicht
+    // abgestimmt und darf so nicht online gehen.
+    cnc: {
+      title: "Kinetakt CNC",
+      kurz: "CNC",
+      tagline: "G-Code · Eigene Oberfläche · Simulator",
+      heroSatz:
+        "Platzhalter: G-Code-Programme mit Kinetakt ausführen, mit eigener Oberfläche.",
+      intro:
+        "Platzhalter: Für wen Kinetakt CNC gedacht ist und welches Problem es löst.",
+      kontaktKnopf: "Anfragen",
+      kinetaktKnopf: "Zu Kinetakt",
+      gui: "Oberfläche",
+      guiFolgt: "Screenshot der Oberfläche folgt",
+      gcodeLabel: "G-Code",
+      gcodeH: "G-Code und Kinetakt",
+      // Offene Frage: G-Code ist ein fest programmierter Weg, der Kernsatz
+      // (darunter eingeblendet) grenzt sich genau davon ab. Der Text muss
+      // erklären, wie beides zusammengeht.
+      gcodeText:
+        "Platzhalter: Wie ein G-Code-Programm in Kinetakt ankommt und was Kinetakt daraus macht. Zu klären: wie der fest programmierte Weg aus dem G-Code und die Beziehung zwischen Objekten zusammengehen.",
+      was: [
+        {
+          titel: "Platzhalter: Bestehende Programme",
+          text: "Platzhalter: Was mit vorhandenem G-Code aus dem CAM geschieht.",
+        },
+        {
+          titel: "Platzhalter: Geprüft vor dem Start",
+          text: "Platzhalter: Was vor dem Lauf geprüft wird.",
+        },
+        {
+          titel: "Platzhalter: Simulation mit derselben Steuerung",
+          text: "Platzhalter: Was der Simulator für G-Code-Anwendungen zeigt.",
+        },
+      ],
+      grundlageLabel: "Grundlage",
+      grundlageH: "Gebaut auf dem Kinetakt Playground",
+      grundlageText:
+        "Platzhalter: Was Kinetakt CNC vom Playground übernimmt und was die eigene Oberfläche dazu bringt.",
+      playgroundLink: "Zum Playground",
+      kontakt: "Fragen zu Kinetakt CNC?",
+      kontaktLink: "Kontakt",
+      // Abschnitt auf der Kinetakt-Seite, der hierher führt
+      teaserH: "Für Anwendungen mit G-Code",
+      teaserText: "Platzhalter: ein Satz, was Kinetakt CNC ist und für wen.",
+      teaserLink: "Zu Kinetakt CNC",
     },
     cookieConsent: {
       title: "Cookie-Einstellungen",

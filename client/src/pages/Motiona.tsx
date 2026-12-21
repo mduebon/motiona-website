@@ -47,6 +47,7 @@ import {
 import { Link } from "wouter";
 import SeitenRahmen, { ARTIKEL, PLAYLIST } from "@/components/SeitenRahmen";
 import { DOKU } from "@/lib/playground";
+import KinetaktLeiste from "@/components/KinetaktLeiste";
 import VideoEmbed from "@/components/VideoEmbed";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { DAUER } from "@/lib/video-dauer";
@@ -74,6 +75,7 @@ export default function Motiona() {
 
   return (
     <SeitenRahmen>
+      <KinetaktLeiste />
       {/* ------------------------------------------------ Aufmacher */}
       <section className="border-b border-border bg-card">
         <div className="container py-10 md:py-16">
@@ -103,7 +105,7 @@ export default function Motiona() {
                 {s.intro}
               </p>
               <div className="flex flex-wrap gap-4">
-                <Link href="/playground" className={KNOPF_PRIMAER}>
+                <Link href="/kinetakt/playground" className={KNOPF_PRIMAER}>
                   {s.playgroundKnopf}
                   <ArrowRight className="h-4 w-4" />
                 </Link>
@@ -379,7 +381,7 @@ export default function Motiona() {
           </div>
           <div className="lg:col-span-5">
             <Link
-              href="/playground"
+              href="/kinetakt/playground"
               className={`${KNOPF} w-full bg-signal text-accent-foreground hover:bg-accent`}
             >
               {s.playgroundKnopf}
@@ -388,6 +390,25 @@ export default function Motiona() {
           </div>
         </div>
       </section>
+
+      {/* ------------------------------------------------ Kinetakt CNC */}
+      <Abschnitt id="cnc" weiss>
+        <div className="flex flex-col items-start gap-6 md:flex-row md:items-end md:justify-between">
+          <div className="flex max-w-2xl flex-col gap-2">
+            <div className="section-label">{t.cnc.title}</div>
+            <h2 className="text-[26px] leading-8 md:text-[34px] md:leading-[42px]">
+              {t.cnc.teaserH}
+            </h2>
+            <p className="mt-1 text-[15px] leading-6 text-muted-foreground">
+              {t.cnc.teaserText}
+            </p>
+          </div>
+          <Link href="/kinetakt/cnc" className={`${KNOPF_SEKUNDAER} shrink-0`}>
+            {t.cnc.teaserLink}
+            <ArrowRight className="h-4 w-4" />
+          </Link>
+        </div>
+      </Abschnitt>
 
       {/* ------------------------------------------------ Bezug */}
       <Abschnitt>

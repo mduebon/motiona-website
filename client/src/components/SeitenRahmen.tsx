@@ -60,7 +60,6 @@ function SeitenKopf() {
     { href: startAnker("leistungen"), label: t.header.services, anker: true },
     { href: "/cyber-resilience-act", label: t.cra.nav },
     { href: startAnker("products"), label: t.header.products, anker: true },
-    { href: "/playground", label: t.playground.title },
     { href: "/about", label: t.about.title },
     { href: startAnker("contact"), label: t.header.contact, anker: true },
   ];
@@ -68,7 +67,9 @@ function SeitenKopf() {
   const linkKlasse =
     "flex min-h-11 items-center border-b-2 text-sm font-semibold transition-colors duration-150";
   const eintrag = (e: (typeof eintraege)[number], imMenue = false) => {
-    const aktiv = !e.anker && !e.extern && ort === e.href;
+    // Auch auf Unterseiten aktiv: /kinetakt/cnc markiert „Kinetakt"
+    const aktiv =
+      !e.anker && !e.extern && (ort === e.href || ort.startsWith(`${e.href}/`));
     const klasse = imMenue
       ? `flex min-h-11 items-center rounded-lg px-3 text-sm font-semibold ${aktiv ? "bg-accent text-accent-foreground" : "text-muted-foreground hover:bg-secondary hover:text-primary"}`
       : `${linkKlasse} ${aktiv ? "border-primary text-primary" : "border-transparent text-muted-foreground hover:text-primary"}`;
@@ -162,7 +163,7 @@ function SeitenKopf() {
 
 /**
  * Fußzeile nach dem Stitch-Screen: Firma mit Anschrift über zwei Spalten,
- * dann Produkte, Ressourcen, Unternehmen; darunter Copyright und Rechtliches.
+ * dann Kinetakt, Ressourcen, Unternehmen; darunter Copyright und Rechtliches.
  * Inhalte wie in der früheren Fußzeile der Startseite.
  */
 function SeitenFuss() {
@@ -195,16 +196,26 @@ function SeitenFuss() {
           </div>
 
           <div>
-            <h2 className={kopf}>{t.footer.products}</h2>
+            <h2 className={kopf}>{t.motiona.title}</h2>
             <ul className="space-y-2">
               <li>
                 <Link href="/kinetakt" className={link}>
-                  {t.motiona.title}
+                  {t.motiona.uebersicht}
+                </Link>
+              </li>
+              <li>
+                <Link href="/kinetakt/playground" className={link}>
+                  {t.playground.title}
+                </Link>
+              </li>
+              <li>
+                <Link href="/kinetakt/cnc" className={link}>
+                  {t.cnc.title}
                 </Link>
               </li>
               <li>
                 <Link href="/videos" className={link}>
-                  {t.footer.productLinks.software}
+                  {t.videos.title}
                 </Link>
               </li>
               <li>
@@ -223,11 +234,6 @@ function SeitenFuss() {
           <div>
             <h2 className={kopf}>{t.footer.resources}</h2>
             <ul className="space-y-2">
-              <li>
-                <Link href="/playground" className={link}>
-                  {t.playground.title}
-                </Link>
-              </li>
               <li>
                 <a href={PLAYLIST} {...extern} className={link}>
                   {t.footer.resourceLinks.youtube}
