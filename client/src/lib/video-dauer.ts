@@ -20,9 +20,12 @@
 
 export const DAUER: Record<string, string> = {
   // Öffentliche Videosammlung (/videos)
-  GAQODMv6Zp8: "1:44",
-  cZ3SQsWtjsc: "0:49",
-  lusOW0v6dQo: "1:18",
+  Hk_K_enJzls: "1:48",
+  k7Y2iDkFLis: "1:51",
+  E4fx9pZHRq4: "1:21",
+  PurwlwlTsOU: "1:22",
+  QphS0DzJuM4: "1:18",
+  iQQRIiFinoU: "1:21",
   "4b69MoPO7Z0": "2:08",
   Qjs5bP1fkxQ: "2:05",
   e_F5ZE4q62g: "1:02",
