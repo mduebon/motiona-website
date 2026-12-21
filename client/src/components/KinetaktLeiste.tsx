@@ -14,6 +14,21 @@ import { Link, useLocation } from "wouter";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { DOKU } from "@/lib/playground";
 
+/**
+ * Kinetakt-Zeichen, einfarbig in der Primärfarbe. Quelle:
+ * MotionA/marketing_material/brand/kinetakt/kinetakt_mono_24.svg. Als Maske
+ * statt <img>, damit die Farbe aus dem Token kommt (bg-primary) und nicht
+ * aus der Datei: Das farbige Original ist blau und passt nicht zum Petrol.
+ */
+export function KinetaktZeichen({ className = "h-5 w-5" }: { className?: string }) {
+  return (
+    <span
+      aria-hidden="true"
+      className={`inline-block shrink-0 bg-primary [mask:url(/images/kinetakt-icon.svg)_center/contain_no-repeat] ${className}`}
+    />
+  );
+}
+
 export const KINETAKT_SEITEN = [
   "/kinetakt",
   "/kinetakt/playground",
@@ -31,7 +46,10 @@ export default function KinetaktLeiste() {
       className="border-b border-border bg-card"
     >
       <div className="container flex items-center gap-6 overflow-x-auto">
-        <span className="section-label shrink-0">{t.motiona.title}</span>
+        <span className="section-label flex shrink-0 items-center gap-2">
+          <KinetaktZeichen />
+          {t.motiona.title}
+        </span>
         {KINETAKT_SEITEN.map((href, i) => {
           const aktiv = ort === href;
           return (

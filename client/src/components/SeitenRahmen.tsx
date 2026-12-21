@@ -17,6 +17,7 @@ import { Link, useLocation } from "wouter";
 import { ExternalLink, Menu } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { DOKU } from "@/lib/playground";
+import { KinetaktZeichen } from "@/components/KinetaktLeiste";
 
 /**
  * Anker der Startseite. Auf der Startseite selbst ein reiner Sprung; von
@@ -197,7 +198,10 @@ function SeitenFuss() {
           </div>
 
           <div>
-            <h2 className={kopf}>{t.motiona.title}</h2>
+            <h2 className={`${kopf} flex items-center gap-2`}>
+              <KinetaktZeichen className="h-4 w-4" />
+              {t.motiona.title}
+            </h2>
             <ul className="space-y-2">
               <li>
                 <Link href="/kinetakt" className={link}>
