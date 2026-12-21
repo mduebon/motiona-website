@@ -9,3 +9,6 @@
  * /handover und der Absatz in der Datenschutzerklärung hängen daran.
  */
 export const PLAYGROUND_ORIGIN = "https://play.duebon-engineering.de";
+
+/** Kinetakt-Dokumentation, liegt auf dem Playground-Host. */
+export const DOKU = `${PLAYGROUND_ORIGIN}/docs/`;

@@ -46,6 +46,7 @@ import {
 } from "lucide-react";
 import { Link } from "wouter";
 import SeitenRahmen, { ARTIKEL, PLAYLIST } from "@/components/SeitenRahmen";
+import { DOKU } from "@/lib/playground";
 import VideoEmbed from "@/components/VideoEmbed";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { DAUER } from "@/lib/video-dauer";
@@ -312,12 +313,12 @@ export default function Motiona() {
       <Abschnitt id="weiterlesen" weiss>
         <Kopf label={s.weiterlesenLabel} title={s.weiterlesenH} />
         <div className="grid gap-6 md:grid-cols-2">
-          {/* App Note und Doku sind Platzhalter (url null): Karte ohne
-              Link mit dem Vermerk „folgt", bis beide online sind. */}
+          {/* Die App Note ist Platzhalter (url null): Karte ohne Link mit
+              dem Vermerk „folgt", bis sie online ist. */}
           {[
             { ...s.artikel, url: ARTIKEL, icon: FileText },
             { ...s.appNote, url: null, icon: FileText },
-            { ...s.dokumentation, url: null, icon: BookOpen },
+            { ...s.dokumentation, url: DOKU, icon: BookOpen },
             { ...s.appNotes, url: PLAYLIST, icon: PlayCircle },
           ].map(eintrag => {
             const inhalt = (
