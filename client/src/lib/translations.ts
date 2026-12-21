@@ -514,6 +514,8 @@ export const translations = {
       emailLabel: "Email address",
       consent:
         "I agree that my email address is processed for the access link and for the duration of my session, and is reported to the operator when the session starts and ends.",
+      doku: "Examples, concepts and the Python API are described in the",
+      dokuLink: "documentation",
       datenschutzLink: "Playground privacy notice",
       senden: "Send access link",
     },
@@ -1195,6 +1197,8 @@ await cell.run(cycle)`,
       emailLabel: "E-Mail-Adresse",
       consent:
         "Ich bin einverstanden, dass meine E-Mail-Adresse für den Zugangslink und die Dauer meiner Sitzung verarbeitet und mit Beginn und Ende der Sitzung an den Betreiber gemeldet wird.",
+      doku: "Beispiele, Konzepte und die Python-API beschreibt die",
+      dokuLink: "Dokumentation",
       datenschutzLink: "Datenschutzhinweise des Playgrounds",
       senden: "Zugangslink anfordern",
     },

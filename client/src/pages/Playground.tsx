@@ -12,7 +12,7 @@
 import SeitenLayout, { SPALTE } from "@/components/SeitenLayout";
 import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/contexts/LanguageContext";
-import { PLAYGROUND_ORIGIN } from "@/lib/playground";
+import { DOKU, PLAYGROUND_ORIGIN } from "@/lib/playground";
 
 export default function Playground() {
   const { t } = useLanguage();
@@ -32,6 +32,18 @@ export default function Playground() {
             </li>
           ))}
         </ul>
+        <p className="mt-6 leading-relaxed text-foreground/90">
+          {s.doku}{" "}
+          <a
+            href={DOKU}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-primary hover:underline"
+          >
+            {s.dokuLink}
+          </a>
+          .
+        </p>
       </section>
 
       {/* ------------------------------------------------ Dauer */}
