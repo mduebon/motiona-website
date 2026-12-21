@@ -16,6 +16,7 @@ import { useRef, type ReactNode } from "react";
 import { Link, useLocation } from "wouter";
 import { ExternalLink, Menu } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
+import { DOKU } from "@/lib/playground";
 
 /**
  * Anker der Startseite. Auf der Startseite selbst ein reiner Sprung; von
@@ -212,6 +213,11 @@ function SeitenFuss() {
                 <Link href="/kinetakt/cnc" className={link}>
                   {t.cnc.title}
                 </Link>
+              </li>
+              <li>
+                <a href={DOKU} {...extern} className={link}>
+                  {t.motiona.dokumentation.titel}
+                </a>
               </li>
               <li>
                 <Link href="/videos" className={link}>
