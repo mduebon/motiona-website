@@ -3,7 +3,7 @@
  *
  * Aufbau in der Sprache der Kinetakt-Seite: Aufmacher mit Bildkarte (bis der
  * Screenshot da ist, eine gestrichelte Platzhalterkarte), „G-Code und
- * Kinetakt" mit dem Kernsatz und vier Karten (Programm, Nullpunkte und
+ * Kinetakt" mit vier Karten (Programm, Nullpunkte und
  * Antasten, Werkstückmodell, Diagnose), Simulator, Förderleiste, Kontakt.
  *
  * Die Aussagen in translations.ts (t.cnc) stützen sich auf den Plan der
@@ -97,11 +97,8 @@ export default function KinetaktCnc() {
       {/* ------------------------------------------------ G-Code und Kinetakt */}
       <Abschnitt weiss>
         <Kopf label={s.gcodeLabel} title={s.gcodeH} description={s.gcodeText} />
-        {/* Der Kernsatz steht auch hier: Die Seite muss zeigen, wie G-Code
-            zu ihm passt, nicht ihn umgehen. */}
-        <p className="mb-8 max-w-3xl rounded-r-xl border-l-4 border-primary bg-accent/60 px-5 py-4 text-xl font-medium leading-snug">
-          {t.motiona.kernsatz}
-        </p>
+        {/* Kein Kernsatz hier: Bei G-Code ist der Weg fest programmiert, der
+            Satz träfe nicht zu. Er steht auf /kinetakt. */}
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
           {[FileCode, Crosshair, Box, Activity].map((icon, i) => {
             const punkt = s.was[i];

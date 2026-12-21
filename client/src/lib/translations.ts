@@ -696,7 +696,7 @@ await cell.run(cycle)`,
       gcodeLabel: "G-code",
       gcodeH: "G-code and Kinetakt",
       gcodeText:
-        "Elsewhere, Kinetakt describes motion as a relationship between objects. For path tasks, though, the path often already exists, as G-code from the CAM system. Kinetakt CNC takes it as it is: a G-code path generator in the real-time core runs the program, in the same cycle as the drives, inputs and outputs. The relationship stays with the workpiece: work offsets and probing fix where the program lies on the machine.",
+        "In CNC, the path is given: the CAM system produces it as G-code, and the machine follows it as programmed. Kinetakt CNC does not change that. It brings the platform Kinetakt runs on: a G-code path generator in the real-time core runs the program, in the same cycle as the drives, inputs and outputs, and the same controller also runs in the simulator. Work offsets and probing fix where the program lies on the workpiece.",
       was: [
         {
           titel: "Program",
@@ -1429,11 +1429,11 @@ await cell.run(cycle)`,
       guiFolgt: "Screenshot der Bedienseite folgt",
       gcodeLabel: "G-Code",
       gcodeH: "G-Code und Kinetakt",
-      // Bezug zum Kernsatz (darunter eingeblendet): G-Code ist der fertige
-      // Weg aus dem CAM; der Bezug zum Werkstück kommt über Nullpunkte und
-      // Antasten.
+      // Der Kernsatz gilt hier nicht: Bei G-Code ist der Weg fest
+      // programmiert. Der Text sagt das offen und nennt, was Kinetakt
+      // stattdessen beiträgt.
       gcodeText:
-        "Kinetakt beschreibt Bewegung sonst als Beziehung zwischen Objekten. Bei Bahnaufgaben liegt die Bahn aber oft schon fertig vor, als G-Code aus dem CAM-System. Kinetakt CNC übernimmt sie, wie sie ist: Ein G-Code-Bahngenerator im Echtzeitkern führt das Programm aus, im selben Takt wie Antriebe, Ein- und Ausgänge. Die Beziehung bleibt beim Werkstück: Nullpunkte und Antasten legen fest, wo das Programm auf der Maschine liegt.",
+        "Bei CNC ist der Weg vorgegeben: Das CAM-System erzeugt ihn als G-Code, die Maschine fährt ihn so ab, wie er programmiert ist. Kinetakt CNC ändert daran nichts. Es bringt die Plattform mit, auf der auch Kinetakt läuft: Ein G-Code-Bahngenerator im Echtzeitkern führt das Programm aus, im selben Takt wie Antriebe, Ein- und Ausgänge, und dieselbe Steuerung läuft auch im Simulator. Wo das Programm auf dem Werkstück liegt, legen Nullpunkte und Antasten fest.",
       was: [
         {
           titel: "Programm",
