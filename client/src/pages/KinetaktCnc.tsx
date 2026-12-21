@@ -1,18 +1,23 @@
 /**
- * Kinetakt CNC — Speziallösung für G-Code mit eigener Oberfläche, auf Basis
- * des Kinetakt Playground.
+ * Kinetakt CNC — Grundpaket für einfache CNC-Maschinen mit Bedienseite.
  *
  * Aufbau in der Sprache der Kinetakt-Seite: Aufmacher mit Bildkarte (bis der
  * Screenshot da ist, eine gestrichelte Platzhalterkarte), „G-Code und
- * Kinetakt" mit dem Kernsatz und drei Karten, Grundlage Playground,
- * Förderleiste, Kontakt.
+ * Kinetakt" mit dem Kernsatz und vier Karten (Programm, Nullpunkte und
+ * Antasten, Werkstückmodell, Diagnose), Simulator, Förderleiste, Kontakt.
  *
- * Die Texte in translations.ts (t.cnc) sind großteils Platzhalter. Vor dem
- * Deploy ersetzen, vor allem gcodeText: Er muss klären, wie G-Code als fest
- * programmierter Weg zum Kernsatz passt.
+ * Die Aussagen in translations.ts (t.cnc) stützen sich auf den Plan der
+ * Bedienseite im MotionA-Repo (siehe Kommentar dort).
  */
 
-import { ArrowRight, FileCode, Mail, ShieldCheck, View } from "lucide-react";
+import {
+  Activity,
+  ArrowRight,
+  Box,
+  Crosshair,
+  FileCode,
+  Mail,
+} from "lucide-react";
 import { Link } from "wouter";
 import SeitenRahmen from "@/components/SeitenRahmen";
 import KinetaktLeiste from "@/components/KinetaktLeiste";
@@ -97,8 +102,8 @@ export default function KinetaktCnc() {
         <p className="mb-8 max-w-3xl rounded-r-xl border-l-4 border-primary bg-accent/60 px-5 py-4 text-xl font-medium leading-snug">
           {t.motiona.kernsatz}
         </p>
-        <div className="grid gap-4 md:grid-cols-3">
-          {[FileCode, ShieldCheck, View].map((icon, i) => {
+        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+          {[FileCode, Crosshair, Box, Activity].map((icon, i) => {
             const punkt = s.was[i];
             if (!punkt) return null;
             return (

@@ -45,7 +45,7 @@ const OEFFENTLICH: Record<string, Meta | null> = {
   "/kinetakt/cnc": {
     title: `Kinetakt CNC — G-Code mit Kinetakt — ${FIRMA}`,
     description:
-      "Kinetakt CNC führt G-Code-Programme mit der Bewegungssteuerung Kinetakt aus, mit eigener Oberfläche auf Basis des Kinetakt Playground.",
+      "Kinetakt CNC: Grundpaket für einfache CNC-Maschinen mit G-Code auf drei Achsen oder einem Portal. Bedienseite mit Programm, Nullpunkten, Antasten, Diagnose und Simulator.",
   },
   "/kinetakt/playground": {
     title: `Kinetakt Playground — ${FIRMA}`,
