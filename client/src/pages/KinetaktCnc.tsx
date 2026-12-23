@@ -4,7 +4,8 @@
  * Aufbau in der Sprache der Kinetakt-Seite: Aufmacher mit Bildkarte (Aufnahme
  * der Bedienseite gegen die simulierte Maschine), „G-Code und
  * Kinetakt" mit vier Karten (Programm, Nullpunkte und
- * Antasten, Werkstückmodell, Diagnose), Simulator mit dem Formular für den
+ * Antasten, Werkstückmodell, Diagnose), dunkles Band mit den drei Stärken
+ * (bewusst ohne Vergleich mit anderen Systemen), Simulator mit dem Formular für den
  * Zugangslink (product=cnc, siehe ZugangFormular), Förderleiste, Kontakt.
  *
  * Die Aussagen in translations.ts (t.cnc) stützen sich auf den Plan der
@@ -122,6 +123,39 @@ export default function KinetaktCnc() {
           })}
         </div>
       </Abschnitt>
+
+      {/* ------------------------------------------------ Stärken */}
+      <section className="bg-primary py-16 text-primary-foreground">
+        <div className="container">
+          <div className="mb-10 flex max-w-2xl flex-col gap-2">
+            <div className="section-label text-primary-foreground/70">
+              {s.staerkenLabel}
+            </div>
+            <h2 className="text-[26px] leading-8 md:text-[34px] md:leading-[42px]">
+              {s.staerkenH}
+            </h2>
+            <p className="mt-1 text-[15px] leading-6 text-primary-foreground/80">
+              {s.staerkenText}
+            </p>
+          </div>
+          <div className="grid gap-8 md:grid-cols-3">
+            {s.staerken.map(punkt => (
+              <div
+                key={punkt.titel}
+                className="flex flex-col gap-2 border-t border-primary-foreground/30 pt-4"
+              >
+                <h3 className="text-lg">{punkt.titel}</h3>
+                <p className="text-[15px] leading-6 text-primary-foreground/80">
+                  {punkt.text}
+                </p>
+              </div>
+            ))}
+          </div>
+          <p className="mt-10 text-sm leading-6 text-primary-foreground/70">
+            {s.staerkenStand}
+          </p>
+        </div>
+      </section>
 
       {/* ------------------------------------------------ Simulator, Zugang */}
       <Abschnitt id="ausprobieren">

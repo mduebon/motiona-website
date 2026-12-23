@@ -719,6 +719,26 @@ await cell.run(cycle)`,
           text: "Drives, controller real time and the EtherCAT bus on one page. Stops and refusals are reported in plain words, not as error numbers.",
         },
       ],
+      staerkenLabel: "Strengths",
+      staerkenH: "G-code as part of the whole machine",
+      staerkenText:
+        "In Kinetakt CNC, G-code does not drive the axes directly. It describes the path of the tool, and the controller decides which mechanism follows it. This makes three things possible.",
+      staerken: [
+        {
+          titel: "Several programs at once",
+          text: "Several G-code programs run independently of each other in one controller. Two spindles can work on the front and the back of a plate at the same time, each with its own program.",
+        },
+        {
+          titel: "Machining in motion",
+          text: "The program runs in the coordinate system of the part. If the part travels on a conveyor, the program travels with it. The G-code is written as if the part lay still.",
+        },
+        {
+          titel: "One controller for the whole cell",
+          text: "Gantry, conveyor, camera, robot, inputs and outputs are described in one sequence and run in the same cycle. The G-code program is one step in it.",
+        },
+      ],
+      staerkenStand:
+        "The twin gantry and the gantry over a conveyor run in the simulator today, with the controller's G-code module.",
       grundlageLabel: "Simulator",
       grundlageH: "First in the simulator, then on the machine",
       grundlageText:
@@ -1460,6 +1480,26 @@ await cell.run(cycle)`,
           text: "Antriebe, Echtzeit der Steuerung und EtherCAT-Bus auf einer Seite. Stillstände und Ablehnungen werden in Klartext gemeldet, nicht als Fehlernummer.",
         },
       ],
+      staerkenLabel: "Stärken",
+      staerkenH: "G-Code als Teil der ganzen Anlage",
+      staerkenText:
+        "Bei Kinetakt CNC fährt der G-Code die Achsen nicht direkt. Er beschreibt den Weg des Werkzeugs, und die Steuerung entscheidet, welche Mechanik ihm folgt. Das macht drei Dinge möglich.",
+      staerken: [
+        {
+          titel: "Mehrere Programme gleichzeitig",
+          text: "In einer Steuerung laufen mehrere G-Code-Programme unabhängig voneinander. So bearbeiten zwei Spindeln Vorder- und Rückseite einer Platte zur selben Zeit, jede mit ihrem eigenen Programm.",
+        },
+        {
+          titel: "Bearbeiten in Bewegung",
+          text: "Das Programm läuft im Koordinatensystem des Teils. Fährt das Teil auf einem Förderband, fährt das Programm mit. Der G-Code wird so geschrieben, als läge das Teil still.",
+        },
+        {
+          titel: "Eine Steuerung für die ganze Zelle",
+          text: "Portal, Förderband, Kamera, Roboter, Ein- und Ausgänge stehen in einem Ablauf und laufen im selben Takt. Das G-Code-Programm ist ein Schritt darin.",
+        },
+      ],
+      staerkenStand:
+        "Zwillingsportal und Portal mit Förderband laufen heute im Simulator, mit dem G-Code-Modul der Steuerung.",
       grundlageLabel: "Simulator",
       grundlageH: "Erst im Simulator, dann an der Maschine",
       grundlageText:
