@@ -1,8 +1,8 @@
 /**
  * Kinetakt CNC — Grundpaket für einfache CNC-Maschinen mit Bedienseite.
  *
- * Aufbau in der Sprache der Kinetakt-Seite: Aufmacher mit Bildkarte (bis der
- * Screenshot da ist, eine gestrichelte Platzhalterkarte), „G-Code und
+ * Aufbau in der Sprache der Kinetakt-Seite: Aufmacher mit Bildkarte (Aufnahme
+ * der Bedienseite gegen die simulierte Maschine), „G-Code und
  * Kinetakt" mit vier Karten (Programm, Nullpunkte und
  * Antasten, Werkstückmodell, Diagnose), Simulator mit dem Formular für den
  * Zugangslink (product=cnc, siehe ZugangFormular), Förderleiste, Kontakt.
@@ -74,8 +74,8 @@ export default function KinetaktCnc() {
               </div>
             </div>
 
-            {/* Bildkarte für die Oberfläche. Wenn der Screenshot da ist:
-                <img> nach /images/kinetakt-cnc/ statt des Platzhalters. */}
+            {/* Aufnahme der Bedienseite in Touchpanel-Größe (1280×800, 1,5-fach),
+                mit dem Auftritt „Kinetakt CNC" des Playgrounds. */}
             <div className="lg:col-span-6">
               <figure className="overflow-hidden rounded-2xl border border-foreground bg-foreground">
                 <div className="flex items-center gap-2 border-b border-background/10 bg-background/5 px-6 py-3 font-mono text-[13px] leading-5 text-background">
@@ -85,11 +85,13 @@ export default function KinetaktCnc() {
                   />
                   {s.gui}
                 </div>
-                <div className="p-4">
-                  <div className="flex aspect-video items-center justify-center rounded-lg border border-dashed border-background/30 text-[13px] text-background/70">
-                    {s.guiFolgt}
-                  </div>
-                </div>
+                <img
+                  src="/images/kinetakt-cnc/bedienseite.webp"
+                  alt={s.guiAlt}
+                  width={1920}
+                  height={1200}
+                  className="block h-auto w-full"
+                />
               </figure>
             </div>
           </div>

@@ -694,8 +694,9 @@ await cell.run(cycle)`,
       zugangH: "Try Kinetakt CNC",
       zugang:
         "Enter your email address. You will receive a one-time link that opens the operator page on a simulated machine.",
-      gui: "Operator page",
-      guiFolgt: "Screenshot of the operator page to follow",
+      gui: "Operator page · simulated machine",
+      guiAlt:
+        "Operator page of Kinetakt CNC in the Program area: G-code with the running line highlighted, tool path with the tool position, axis positions, jog keys, and Start, Hold and Stop.",
       gcodeLabel: "G-code",
       gcodeH: "G-code and Kinetakt",
       gcodeText:
@@ -1431,8 +1432,9 @@ await cell.run(cycle)`,
       zugangH: "Kinetakt CNC ausprobieren",
       zugang:
         "Geben Sie Ihre E-Mail-Adresse an. Sie erhalten einen einmalig gültigen Link, der die Bedienseite an einer simulierten Maschine öffnet.",
-      gui: "Bedienseite",
-      guiFolgt: "Screenshot der Bedienseite folgt",
+      gui: "Bedienseite · simulierte Maschine",
+      guiAlt:
+        "Bedienseite von Kinetakt CNC im Bereich Programm: G-Code mit markierter laufender Zeile, Werkzeugbahn mit Werkzeugposition, Achspositionen, Handbetrieb sowie Start, Halt und Stopp.",
       gcodeLabel: "G-Code",
       gcodeH: "G-Code und Kinetakt",
       // Der Kernsatz gilt hier nicht: Bei G-Code ist der Weg fest
