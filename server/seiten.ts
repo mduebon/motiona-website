@@ -42,7 +42,12 @@ const OEFFENTLICH: Record<string, Meta | null> = {
     description:
       "Kinetakt beschreibt Bewegung als Beziehung zwischen Objekten. Demos, Playground im Browser, Dokumentation und Bezug der Steuerung.",
   },
-  "/playground": {
+  "/kinetakt/cnc": {
+    title: `Kinetakt CNC — G-Code mit Kinetakt — ${FIRMA}`,
+    description:
+      "Kinetakt CNC: Grundpaket für einfache CNC-Maschinen mit G-Code auf drei Achsen oder einem Portal. Bedienseite mit Programm, Nullpunkten, Antasten, Diagnose und Simulator.",
+  },
+  "/kinetakt/playground": {
     title: `Kinetakt Playground — ${FIRMA}`,
     description:
       "Kinetakt im Browser ausprobieren: VS Code mit Kinetakt-Beispielen in Python und dem Simulator mit 3D-Ansicht, ohne Installation. Zugangslink per E-Mail.",
@@ -100,6 +105,8 @@ const ALT: Record<string, string> = {
   "/hardware-2": "/",
   // Das Produkt hieß bis Dezember 2026 MotionA.
   "/motiona": "/kinetakt",
+  // Der Playground ist seit Dezember 2026 Teil des Kinetakt-Bereichs.
+  "/playground": "/kinetakt/playground",
 };
 
 /** Sprachpräfixe der früheren Website: /nl/home, /fr/software, /en/home … */

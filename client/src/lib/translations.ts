@@ -228,9 +228,7 @@ export const translations = {
     footer: {
       company: "Company",
       tagline: "Advanced motion control solutions for modern robotics.",
-      products: "Products",
       productLinks: {
-        software: "Kinetakt Software",
         spark: "MotionA-Spark",
       },
       resources: "Resources",
@@ -527,6 +525,9 @@ export const translations = {
     motiona: {
       title: "Kinetakt",
       tagline: "Python · Real time · Simulator",
+      // Unterleiste des Kinetakt-Bereichs (KinetaktLeiste.tsx)
+      bereich: "Kinetakt section",
+      uebersicht: "Overview",
       heroSatz:
         "Describe motion in Python, run it in real time, on the machine and in the simulator.",
       kernsatz:
@@ -679,6 +680,55 @@ await cell.run(cycle)`,
         untertitel: "YouTube playlist",
         text: "Short, practical notes — one task each, with the script that describes it and the machine running it.",
       },
+    },
+    cnc: {
+      title: "Kinetakt CNC",
+      kurz: "CNC",
+      tagline: "G-code · Operator page · Simulator",
+      heroSatz:
+        "The operator page for machines that run G-code: load a job, start it, hold it, and read in plain words what the machine is doing.",
+      intro:
+        "Kinetakt CNC is the base package for simple CNC machines: G-code on three axes or on a gantry with four motors, 24 V inputs and outputs, and an operator page. The page runs in the browser of the touch panel on the machine, in the office and in the Kinetakt development environment, in the look of the machine builder. You build the mechanics, we set them in motion.",
+      kontaktKnopf: "Get in touch",
+      ausprobierenKnopf: "Try it in the browser",
+      zugangH: "Try Kinetakt CNC",
+      zugang:
+        "Enter your email address. You will receive a one-time link that opens the operator page on a simulated machine.",
+      gui: "Operator page",
+      guiFolgt: "Screenshot of the operator page to follow",
+      gcodeLabel: "G-code",
+      gcodeH: "G-code and Kinetakt",
+      gcodeText:
+        "In CNC, the path is given: the CAM system produces it as G-code, and the machine follows it as programmed. Kinetakt CNC does not change that. It brings the platform Kinetakt runs on: a G-code path generator in the real-time core runs the program, in the same cycle as the drives, inputs and outputs. Work offsets and probing fix where the program lies on the workpiece.",
+      was: [
+        {
+          titel: "Program",
+          text: "Load G-code, follow the running line and the path preview, read the positions. Jog in steps of 0.1, 1 and 10 mm, enter single blocks (MDI), feed override, start, hold and stop.",
+        },
+        {
+          titel: "Work offsets and probing",
+          text: "Six work offsets, G54 to G59. The surface in Z and the edges in X and Y are found with a probe plate or against a hard stop, each with a limited travel.",
+        },
+        {
+          titel: "Workpiece model",
+          text: "A job can carry the workpiece model as a STEP file. The page shows it in place of the path preview, turned by mouse or finger. It is converted in the browser; the controller needs no software for it.",
+        },
+        {
+          titel: "Diagnostics",
+          text: "Drives, controller real time and the EtherCAT bus on one page. Stops and refusals are reported in plain words, not as error numbers.",
+        },
+      ],
+      grundlageLabel: "Simulator",
+      grundlageH: "First in the simulator, then on the machine",
+      grundlageText:
+        "The operator page works with a simulated machine just as with the real one. So a program can be walked through before anything moves on the machine. The Playground shows how Kinetakt works in the simulator.",
+      playgroundLink: "Go to the Playground",
+      kontakt: "Questions about Kinetakt CNC?",
+      kontaktLink: "Contact",
+      teaserH: "For machines that run G-code",
+      teaserText:
+        "Kinetakt CNC is the base package for simple CNC machines: G-code on three axes or a gantry, with an operator page for touch panel and browser.",
+      teaserLink: "Go to Kinetakt CNC",
     },
     cookieConsent: {
       title: "Cookie Settings",
@@ -911,9 +961,7 @@ await cell.run(cycle)`,
     footer: {
       company: "Unternehmen",
       tagline: "Fortschrittliche Motion-Control-Lösungen für moderne Robotik.",
-      products: "Produkte",
       productLinks: {
-        software: "Kinetakt Software",
         spark: "MotionA-Spark",
       },
       resources: "Ressourcen",
@@ -1205,6 +1253,9 @@ await cell.run(cycle)`,
     motiona: {
       title: "Kinetakt",
       tagline: "Python · Echtzeit · Simulator",
+      // Unterleiste des Kinetakt-Bereichs (KinetaktLeiste.tsx)
+      bereich: "Kinetakt-Bereich",
+      uebersicht: "Übersicht",
       heroSatz:
         "Bewegung in Python beschreiben, in Echtzeit ausführen, an der Maschine und im Simulator.",
       kernsatz:
@@ -1361,6 +1412,64 @@ await cell.run(cycle)`,
         untertitel: "YouTube-Playlist",
         text: "Kurze Praxisnotizen — je eine Aufgabe, das Skript, das sie beschreibt, und die Maschine, die sie ausführt.",
       },
+    },
+    // Kinetakt CNC: Grundpaket für einfache CNC-Maschinen mit Bedienseite.
+    // Quelle der Aussagen: MotionA, Branch claude/dold-hmi-224081,
+    // ideas_and_thoughts/2026.12.21_machine_operator_hmi.md. Die Bedienseite
+    // ist dort gegen die simulierte Maschine gebaut; was auf der realen
+    // Steuerung noch fehlt, steht unter „Open work“. Vor dem Deploy abgleichen.
+    cnc: {
+      title: "Kinetakt CNC",
+      kurz: "CNC",
+      tagline: "G-Code · Bedienseite · Simulator",
+      heroSatz:
+        "Die Bedienseite für Maschinen, die G-Code abarbeiten: Auftrag laden, starten, anhalten und in Klartext sehen, was die Maschine tut.",
+      intro:
+        "Kinetakt CNC ist das Grundpaket für einfache CNC-Maschinen: G-Code auf drei Achsen oder auf einem Portal mit vier Motoren, 24-V-Ein- und -Ausgänge und eine Bedienseite. Die Seite läuft im Browser des Touchpanels an der Maschine, im Büro und in der Kinetakt-Entwicklungsumgebung, im Erscheinungsbild des Maschinenherstellers. Sie bauen die Mechanik, wir bringen sie in Bewegung.",
+      kontaktKnopf: "Anfragen",
+      ausprobierenKnopf: "Im Browser ausprobieren",
+      zugangH: "Kinetakt CNC ausprobieren",
+      zugang:
+        "Geben Sie Ihre E-Mail-Adresse an. Sie erhalten einen einmalig gültigen Link, der die Bedienseite an einer simulierten Maschine öffnet.",
+      gui: "Bedienseite",
+      guiFolgt: "Screenshot der Bedienseite folgt",
+      gcodeLabel: "G-Code",
+      gcodeH: "G-Code und Kinetakt",
+      // Der Kernsatz gilt hier nicht: Bei G-Code ist der Weg fest
+      // programmiert. Der Text sagt das offen und nennt, was Kinetakt
+      // stattdessen beiträgt.
+      gcodeText:
+        "Bei CNC ist der Weg vorgegeben: Das CAM-System erzeugt ihn als G-Code, die Maschine fährt ihn so ab, wie er programmiert ist. Kinetakt CNC ändert daran nichts. Es bringt die Plattform mit, auf der auch Kinetakt läuft: Ein G-Code-Bahngenerator im Echtzeitkern führt das Programm aus, im selben Takt wie Antriebe, Ein- und Ausgänge. Wo das Programm auf dem Werkstück liegt, legen Nullpunkte und Antasten fest.",
+      was: [
+        {
+          titel: "Programm",
+          text: "G-Code laden, die laufende Zeile und die Bahnvorschau sehen, Positionen ablesen. Tippbetrieb in Schritten von 0,1, 1 und 10 mm, Eingabe einzelner Sätze (MDI), Vorschub-Override, Start, Halt und Stopp.",
+        },
+        {
+          titel: "Nullpunkte und Antasten",
+          text: "Sechs Werkstücknullpunkte G54 bis G59. Die Oberfläche in Z und die Kanten in X und Y werden über eine Tastplatte oder auf Festanschlag ermittelt, jeweils mit begrenztem Verfahrweg.",
+        },
+        {
+          titel: "Werkstückmodell",
+          text: "Zum Auftrag gehört auf Wunsch das Modell des Werkstücks als STEP-Datei. Die Seite zeigt es statt der Bahnvorschau, drehbar mit Maus oder Finger. Umgerechnet wird im Browser, auf der Steuerung ist dafür keine Software nötig.",
+        },
+        {
+          titel: "Diagnose",
+          text: "Antriebe, Echtzeit der Steuerung und EtherCAT-Bus auf einer Seite. Stillstände und Ablehnungen werden in Klartext gemeldet, nicht als Fehlernummer.",
+        },
+      ],
+      grundlageLabel: "Simulator",
+      grundlageH: "Erst im Simulator, dann an der Maschine",
+      grundlageText:
+        "Die Bedienseite arbeitet mit einer simulierten Maschine genauso wie mit der realen. So lässt sich ein Programm durchgehen, bevor sich an der Maschine etwas bewegt. Wie Kinetakt im Simulator arbeitet, zeigt der Playground.",
+      playgroundLink: "Zum Playground",
+      kontakt: "Fragen zu Kinetakt CNC?",
+      kontaktLink: "Kontakt",
+      // Abschnitt auf der Kinetakt-Seite, der hierher führt
+      teaserH: "Für Maschinen mit G-Code",
+      teaserText:
+        "Kinetakt CNC ist das Grundpaket für einfache CNC-Maschinen: G-Code auf drei Achsen oder einem Portal, mit einer Bedienseite für Touchpanel und Browser.",
+      teaserLink: "Zu Kinetakt CNC",
     },
     cookieConsent: {
       title: "Cookie-Einstellungen",
