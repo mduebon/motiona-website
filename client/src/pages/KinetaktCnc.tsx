@@ -4,7 +4,7 @@
  * Aufbau in der Sprache der Kinetakt-Seite: Aufmacher mit Bildkarte (Aufnahme
  * der Bedienseite gegen die simulierte Maschine), „G-Code und
  * Kinetakt" mit vier Karten (Programm, Nullpunkte und
- * Antasten, Werkstückmodell, Diagnose), dunkles Band mit den drei Stärken
+ * Antasten, Werkstückmodell, Diagnose), dunkles Band mit den vier Stärken
  * (bewusst ohne Vergleich mit anderen Systemen), vier Videos, Simulator mit dem
  * Formular für den
  * Zugangslink (product=cnc, siehe ZugangFormular), Förderleiste, Kontakt.
@@ -141,7 +141,7 @@ export default function KinetaktCnc() {
               {s.staerkenText}
             </p>
           </div>
-          <div className="grid gap-8 md:grid-cols-3">
+          <div className="grid gap-8 md:grid-cols-2">
             {s.staerken.map(punkt => (
               <div
                 key={punkt.titel}
