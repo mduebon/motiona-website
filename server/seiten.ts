@@ -42,6 +42,11 @@ const OEFFENTLICH: Record<string, Meta | null> = {
     description:
       "Kinetakt beschreibt Bewegung als Beziehung zwischen Objekten. Demos, Playground im Browser, Dokumentation und Bezug der Steuerung.",
   },
+  "/kinetakt/beispiele": {
+    title: `Kinetakt-Beispiele in Python — ${FIRMA}`,
+    description:
+      "Kurze Kinetakt-Programme in Python: Greifen und Ablegen mit einem XYZ-Portal, Förderband mit Kamera. Mit Code, Erklärung und Bildern aus dem Simulator.",
+  },
   "/kinetakt/cnc": {
     title: `Kinetakt CNC — G-Code mit Kinetakt — ${FIRMA}`,
     description:

@@ -730,6 +730,63 @@ await cell.run(cycle)`,
         "Kinetakt CNC is the base package for simple CNC machines: G-code on three axes or a gantry, with an operator page for touch panel and browser.",
       teaserLink: "Go to Kinetakt CNC",
     },
+    // Example page for programmers, see the note in the German part.
+    beispiele: {
+      kurz: "Examples",
+      beispiel: "Example",
+      title: "Kinetakt examples",
+      tagline: "Python · Simulator",
+      intro: "Short programs to read and change. Each shows a machine, its sequence in Python and one place where you can change something.",
+      gekuerzt: "The code is shortened to the sequence. The pictures come from the simulator.",
+      simulation: "Simulation",
+      passiert: "What happens here?",
+      aendern: "Change this",
+      liste: [
+        {
+          id: "greifen-und-ablegen",
+          titel: "Pick and place",
+          satz: "An XYZ gantry picks up a part and puts it down at another place.",
+          code: `plan = Seq(
+    Move(portal, to=pick.point(0, 0, 0.02)),            # above the part
+    Move(portal, to=pick.point(0, 0, 0), narrow=near),  # slowly down
+    Emit(gripper.close), Wait(gripper.closed),          # grip
+    Move(portal, to=pick.point(0, 0, 0.02)),            # up again
+    Move(portal, to=put.point(0, 0, 0.02)),             # to the put place
+    Move(portal, to=put.point(0, 0, 0), narrow=near),   # slowly down
+    Emit(gripper.close, high=False), Wait(gripper.opened),
+    Move(portal, to=put.point(0, 0, 0.02)),             # up again
+)
+await cell.run(plan)`,
+          passiert: "The whole sequence goes to the controller as one plan and runs there in real time. The gantry only sets off once the gripper reports that it is closed.",
+          aendern: "Move the put place. You only change its coordinates, the sequence stays the same.",
+          aendernCode: `put = Frame(at=(0.15, 0.12, 0.01))  # before
+put = Frame(at=(0.22, 0.06, 0.01))  # after`,
+          alt: "XYZ gantry in the simulator: the gripper holds a red part above a light table.",
+        },
+        {
+          id: "foerderband-mit-kamera",
+          titel: "Conveyor with camera",
+          satz: "A belt brings parts, a camera reports where they are, the gantry puts them into the slots of a tray.",
+          code: `fetch = Seq(Emit(belt.run), Wait(belt.seen), Emit(belt.run, high=False))
+pick = Seq(
+    Move(portal, to=belt.found.point(0, 0, 0.03)),            # above the part
+    Move(portal, to=belt.found.point(0, 0, 0), narrow=near),  # slowly down
+    Emit(gripper.close), Wait(gripper.closed),                # grip
+    Move(portal, to=belt.found.point(0, 0, 0.03)),            # up again
+)
+# put: put down as in example 1, the target is a slot
+await cell.run(Seq(pick, Par(put, fetch)))`,
+          passiert: "The belt runs until the camera sees a part. The gantry grips where the camera found it, even if it arrives slightly off-centre on the belt. While the gantry puts the part down, the belt already fetches the next one.",
+          aendern: "Move the tray. Its three slots are attached to it and move along.",
+          aendernCode: `tray = Frame(at=(0.2, 0.14, 0.01))  # before
+tray = Frame(at=(0.2, 0.11, 0.01))  # after`,
+          alt: "XYZ gantry in the simulator next to a conveyor belt with red parts, a tray beside it.",
+        },
+      ],
+      schlussH: "Write Kinetakt programs yourself",
+      schluss: "In the Playground you write and simulate Kinetakt programs in the browser, without installation. You receive the access link by email.",
+      playgroundKnopf: "To the Playground",
+    },
     cookieConsent: {
       title: "Cookie Settings",
       description:
@@ -1470,6 +1527,66 @@ await cell.run(cycle)`,
       teaserText:
         "Kinetakt CNC ist das Grundpaket für einfache CNC-Maschinen: G-Code auf drei Achsen oder einem Portal, mit einer Bedienseite für Touchpanel und Browser.",
       teaserLink: "Zu Kinetakt CNC",
+    },
+    // Beispielseite für Programmierer (/kinetakt/beispiele). Der Code ist
+    // gekürzt aus MotionA, applications/kinetakt_quickstart
+    // (pick_and_place.py, pick_and_place_conveyor.py). Nur die Kommentare
+    // werden übersetzt. Bilder: Aufnahmen aus dem Simulator.
+    beispiele: {
+      kurz: "Beispiele",
+      beispiel: "Beispiel",
+      title: "Kinetakt-Beispiele",
+      tagline: "Python · Simulator",
+      intro: "Kurze Programme zum Lesen und Verändern. Jedes zeigt eine Maschine, den Ablauf in Python und eine Stelle, an der Sie etwas ändern können.",
+      gekuerzt: "Der Code ist auf den Ablauf gekürzt. Die Bilder stammen aus dem Simulator.",
+      simulation: "Simulation",
+      passiert: "Was passiert hier?",
+      aendern: "Ändern Sie das",
+      liste: [
+        {
+          id: "greifen-und-ablegen",
+          titel: "Greifen und Ablegen",
+          satz: "Ein XYZ-Portal holt ein Teil und legt es an einem anderen Platz ab.",
+          code: `plan = Seq(
+    Move(portal, to=pick.point(0, 0, 0.02)),            # über das Teil
+    Move(portal, to=pick.point(0, 0, 0), narrow=near),  # langsam hinunter
+    Emit(gripper.close), Wait(gripper.closed),          # greifen
+    Move(portal, to=pick.point(0, 0, 0.02)),            # wieder hoch
+    Move(portal, to=put.point(0, 0, 0.02)),             # zum Ablageplatz
+    Move(portal, to=put.point(0, 0, 0), narrow=near),   # langsam hinunter
+    Emit(gripper.close, high=False), Wait(gripper.opened),
+    Move(portal, to=put.point(0, 0, 0.02)),             # wieder hoch
+)
+await cell.run(plan)`,
+          passiert: "Der ganze Ablauf geht als ein Plan an die Steuerung und läuft dort in Echtzeit. Das Portal fährt erst los, wenn der Greifer meldet, dass er zu ist.",
+          aendern: "Verschieben Sie den Ablageplatz. Sie ändern nur seine Koordinaten, der Ablauf bleibt gleich.",
+          aendernCode: `put = Frame(at=(0.15, 0.12, 0.01))  # vorher
+put = Frame(at=(0.22, 0.06, 0.01))  # nachher`,
+          alt: "XYZ-Portal im Simulator: Der Greifer hält ein rotes Teil über einem hellen Tisch.",
+        },
+        {
+          id: "foerderband-mit-kamera",
+          titel: "Förderband mit Kamera",
+          satz: "Ein Band bringt Teile, eine Kamera meldet ihre Lage, das Portal setzt sie in die Fächer einer Ablage.",
+          code: `fetch = Seq(Emit(belt.run), Wait(belt.seen), Emit(belt.run, high=False))
+pick = Seq(
+    Move(portal, to=belt.found.point(0, 0, 0.03)),            # über das Teil
+    Move(portal, to=belt.found.point(0, 0, 0), narrow=near),  # langsam hinunter
+    Emit(gripper.close), Wait(gripper.closed),                # greifen
+    Move(portal, to=belt.found.point(0, 0, 0.03)),            # wieder hoch
+)
+# put: ablegen wie in Beispiel 1, Ziel ist ein Fach
+await cell.run(Seq(pick, Par(put, fetch)))`,
+          passiert: "Das Band läuft, bis die Kamera ein Teil sieht. Das Portal greift dort, wo die Kamera es gefunden hat, auch wenn es nicht genau in der Bandmitte ankommt. Während das Portal ablegt, holt das Band schon das nächste Teil.",
+          aendern: "Verschieben Sie die Ablage. Die drei Fächer hängen an ihr und wandern mit.",
+          aendernCode: `tray = Frame(at=(0.2, 0.14, 0.01))  # vorher
+tray = Frame(at=(0.2, 0.11, 0.01))  # nachher`,
+          alt: "XYZ-Portal im Simulator neben einem Förderband mit roten Teilen, daneben eine Ablage.",
+        },
+      ],
+      schlussH: "Selbst Kinetakt-Programme schreiben",
+      schluss: "Im Playground schreiben und simulieren Sie Kinetakt-Programme im Browser, ohne Installation. Den Zugangslink erhalten Sie per E-Mail.",
+      playgroundKnopf: "Zum Playground",
     },
     cookieConsent: {
       title: "Cookie-Einstellungen",
