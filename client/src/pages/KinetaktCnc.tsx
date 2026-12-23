@@ -5,7 +5,8 @@
  * der Bedienseite gegen die simulierte Maschine), „G-Code und
  * Kinetakt" mit vier Karten (Programm, Nullpunkte und
  * Antasten, Werkstückmodell, Diagnose), dunkles Band mit den drei Stärken
- * (bewusst ohne Vergleich mit anderen Systemen), Simulator mit dem Formular für den
+ * (bewusst ohne Vergleich mit anderen Systemen), vier Videos, Simulator mit dem
+ * Formular für den
  * Zugangslink (product=cnc, siehe ZugangFormular), Förderleiste, Kontakt.
  *
  * Die Aussagen in translations.ts (t.cnc) stützen sich auf den Plan der
@@ -23,8 +24,10 @@ import {
 import { Link } from "wouter";
 import SeitenRahmen from "@/components/SeitenRahmen";
 import KinetaktLeiste from "@/components/KinetaktLeiste";
+import VideoEmbed from "@/components/VideoEmbed";
 import ZugangFormular from "@/components/ZugangFormular";
 import { useLanguage } from "@/contexts/LanguageContext";
+import { DAUER } from "@/lib/video-dauer";
 import {
   Abschnitt,
   Foerderleiste,
@@ -156,6 +159,32 @@ export default function KinetaktCnc() {
           </p>
         </div>
       </section>
+
+      {/* ------------------------------------------------ Videos */}
+      <Abschnitt id="videos" weiss>
+        <Kopf
+          label={s.videosLabel}
+          title={s.videosH}
+          description={s.videosText}
+        />
+        <div className="grid gap-x-8 gap-y-10 md:grid-cols-2">
+          {s.videos.map(video => (
+            <article key={video.id} className="flex flex-col gap-2">
+              <VideoEmbed
+                id={video.id}
+                titel={video.titel}
+                dauer={DAUER[video.id]}
+                titelImFeld={false}
+                bildunterschrift={false}
+              />
+              <h3 className="mt-2 text-lg">{video.titel}</h3>
+              <p className="text-[15px] leading-6 text-muted-foreground">
+                {video.text}
+              </p>
+            </article>
+          ))}
+        </div>
+      </Abschnitt>
 
       {/* ------------------------------------------------ Simulator, Zugang */}
       <Abschnitt id="ausprobieren">
