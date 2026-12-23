@@ -740,6 +740,10 @@ await cell.run(cycle)`,
           titel: "The whole machine as a digital twin",
           text: "The twin runs the same controller as the machine, just without motors connected. Gantry, conveyor and sensors move along in 3D. You see the complete sequence before the machine is built.",
         },
+        {
+          titel: "Drives over EtherCAT or CANopen",
+          text: "Kinetakt connects drives over the fieldbus, following the cross-vendor standard CiA 402. You choose the drive to suit the axis and the budget. The G-code program stays the same.",
+        },
       ],
       staerkenStand:
         "The twin gantry and the gantry over a conveyor run in the simulator today, with the controller's G-code module.",
@@ -774,6 +778,7 @@ await cell.run(cycle)`,
       grundlageText:
         "The operator page works with a simulated machine just as with the real one. So a program can be walked through before anything moves on the machine. The Playground shows how Kinetakt works in the simulator.",
       playgroundLink: "Go to the Playground",
+      voraussetzung: "The machine needs drives with EtherCAT or CANopen.",
       kontakt: "Questions about Kinetakt CNC?",
       kontaktLink: "Contact",
       teaserH: "For machines that run G-code",
@@ -1531,6 +1536,10 @@ await cell.run(cycle)`,
           titel: "Die ganze Anlage im digitalen Zwilling",
           text: "Im Zwilling läuft dieselbe Steuerung wie an der Maschine, nur ohne angeschlossene Motoren. Portal, Förderband und Sensoren bewegen sich in 3D mit. So sehen Sie den kompletten Ablauf, bevor die Anlage steht.",
         },
+        {
+          titel: "Antriebe über EtherCAT oder CANopen",
+          text: "Kinetakt bindet Antriebe über den Feldbus an, nach dem herstellerübergreifenden Standard CiA 402. Sie wählen den Antrieb passend zu Achse und Budget. Das G-Code-Programm bleibt dasselbe.",
+        },
       ],
       staerkenStand:
         "Zwillingsportal und Portal mit Förderband laufen heute im Simulator, mit dem G-Code-Modul der Steuerung.",
@@ -1565,6 +1574,8 @@ await cell.run(cycle)`,
       grundlageText:
         "Die Bedienseite arbeitet mit einer simulierten Maschine genauso wie mit der realen. So lässt sich ein Programm durchgehen, bevor sich an der Maschine etwas bewegt. Wie Kinetakt im Simulator arbeitet, zeigt der Playground.",
       playgroundLink: "Zum Playground",
+      voraussetzung:
+        "Voraussetzung an der Maschine sind Antriebe mit EtherCAT oder CANopen.",
       kontakt: "Fragen zu Kinetakt CNC?",
       kontaktLink: "Kontakt",
       // Abschnitt auf der Kinetakt-Seite, der hierher führt
