@@ -1,6 +1,7 @@
 /**
  * Unterleiste des Kinetakt-Bereichs: steht direkt unter dem Kopf auf jeder
- * Seite unter /kinetakt und verbindet Übersicht, Playground und CNC.
+ * Seite unter /kinetakt und verbindet Übersicht, Playground, CNC und
+ * die G-Code-Anleitung.
  *
  * Die Dokumentation liegt auf dem Playground-Host (DOKU) und steht als
  * externer Link am Ende, mit Pfeil wie der Systemplaner im Hauptmenü.
@@ -37,12 +38,18 @@ export const KINETAKT_SEITEN = [
   "/kinetakt",
   "/kinetakt/playground",
   "/kinetakt/cnc",
+  "/kinetakt/cnc/anleitung",
 ] as const;
 
 export default function KinetaktLeiste() {
   const { t } = useLanguage();
   const [ort] = useLocation();
-  const namen = [t.motiona.uebersicht, t.playground.title, t.cnc.kurz];
+  const namen = [
+    t.motiona.uebersicht,
+    t.playground.title,
+    t.cnc.kurz,
+    t.cncAnleitung.kurz,
+  ];
 
   return (
     <nav
