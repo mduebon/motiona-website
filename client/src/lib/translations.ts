@@ -722,7 +722,7 @@ await cell.run(cycle)`,
       staerkenLabel: "Strengths",
       staerkenH: "G-code as part of the whole machine",
       staerkenText:
-        "In Kinetakt CNC, G-code does not drive the axes directly. It describes the path of the tool, and the controller decides which mechanism follows it. This makes three things possible.",
+        "In Kinetakt CNC, G-code does not drive the axes directly. It describes the path of the tool, and the controller decides which mechanism follows it.",
       staerken: [
         {
           titel: "Several programs at once",
@@ -735,6 +735,10 @@ await cell.run(cycle)`,
         {
           titel: "One controller for the whole cell",
           text: "Gantry, conveyor, camera, robot, inputs and outputs are described in one sequence and run in the same cycle. The G-code program is one step in it.",
+        },
+        {
+          titel: "The whole machine as a digital twin",
+          text: "The twin runs the same controller as the machine, just without motors connected. Gantry, conveyor and sensors move along in 3D. You see the complete sequence before the machine is built.",
         },
       ],
       staerkenStand:
@@ -1509,7 +1513,7 @@ await cell.run(cycle)`,
       staerkenLabel: "Stärken",
       staerkenH: "G-Code als Teil der ganzen Anlage",
       staerkenText:
-        "Bei Kinetakt CNC fährt der G-Code die Achsen nicht direkt. Er beschreibt den Weg des Werkzeugs, und die Steuerung entscheidet, welche Mechanik ihm folgt. Das macht drei Dinge möglich.",
+        "Bei Kinetakt CNC fährt der G-Code die Achsen nicht direkt. Er beschreibt den Weg des Werkzeugs, und die Steuerung entscheidet, welche Mechanik ihm folgt.",
       staerken: [
         {
           titel: "Mehrere Programme gleichzeitig",
@@ -1522,6 +1526,10 @@ await cell.run(cycle)`,
         {
           titel: "Eine Steuerung für die ganze Zelle",
           text: "Portal, Förderband, Kamera, Roboter, Ein- und Ausgänge stehen in einem Ablauf und laufen im selben Takt. Das G-Code-Programm ist ein Schritt darin.",
+        },
+        {
+          titel: "Die ganze Anlage im digitalen Zwilling",
+          text: "Im Zwilling läuft dieselbe Steuerung wie an der Maschine, nur ohne angeschlossene Motoren. Portal, Förderband und Sensoren bewegen sich in 3D mit. So sehen Sie den kompletten Ablauf, bevor die Anlage steht.",
         },
       ],
       staerkenStand:
