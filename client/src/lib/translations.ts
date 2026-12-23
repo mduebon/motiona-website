@@ -739,6 +739,32 @@ await cell.run(cycle)`,
       ],
       staerkenStand:
         "The twin gantry and the gantry over a conveyor run in the simulator today, with the controller's G-code module.",
+      videosLabel: "Videos",
+      videosH: "Kinetakt CNC in four short videos",
+      videosText:
+        "All four show the simulated machine, with German narration. They load from YouTube only after you click.",
+      videos: [
+        {
+          id: "TIutaLAKh5o",
+          titel: "From G-code to the finished part",
+          text: "Load the G-code, check the tool path, set the zero point, start. The milling is shortened.",
+        },
+        {
+          id: "aJMMEjTf7fE",
+          titel: "Probing the workpiece",
+          text: "The machine touches the surface and two edges. The values for X, Y and Z are then in the table of work offsets.",
+        },
+        {
+          id: "uMA68yjpLqI",
+          titel: "Twin mill: both sides in one pass",
+          text: "Two spindles work on the front and the back of a standing plate, each with its own program. One start runs both.",
+        },
+        {
+          id: "KK9tTZfN_yA",
+          titel: "Gluing on the moving conveyor",
+          text: "A light sensor reports each part. The glue head travels with it and lays the bead in motion.",
+        },
+      ],
       grundlageLabel: "Simulator",
       grundlageH: "First in the simulator, then on the machine",
       grundlageText:
@@ -1500,6 +1526,32 @@ await cell.run(cycle)`,
       ],
       staerkenStand:
         "Zwillingsportal und Portal mit Förderband laufen heute im Simulator, mit dem G-Code-Modul der Steuerung.",
+      videosLabel: "Videos",
+      videosH: "Kinetakt CNC in vier kurzen Videos",
+      videosText:
+        "Alle vier zeigen die simulierte Maschine. Sie werden erst nach einem Klick von YouTube geladen.",
+      videos: [
+        {
+          id: "TIutaLAKh5o",
+          titel: "Vom G-Code zum fertigen Teil",
+          text: "G-Code laden, Werkzeugbahn ansehen, Nullpunkt setzen, starten. Das Fräsen ist gekürzt.",
+        },
+        {
+          id: "aJMMEjTf7fE",
+          titel: "Werkstück antasten",
+          text: "Die Maschine tastet die Oberfläche und zwei Kanten an. Danach stehen die Werte für X, Y und Z in der Nullpunkt-Tabelle.",
+        },
+        {
+          id: "uMA68yjpLqI",
+          titel: "Zwillingsfräse: beide Seiten in einem Durchgang",
+          text: "Zwei Spindeln bearbeiten Vorder- und Rückseite einer stehenden Platte, jede mit ihrem eigenen Programm. Ein Start fährt beide.",
+        },
+        {
+          id: "KK9tTZfN_yA",
+          titel: "Kleben am laufenden Band",
+          text: "Ein Lichtsensor meldet jedes Teil. Der Klebekopf fährt mit und legt die Naht in der Bewegung.",
+        },
+      ],
       grundlageLabel: "Simulator",
       grundlageH: "Erst im Simulator, dann an der Maschine",
       grundlageText:

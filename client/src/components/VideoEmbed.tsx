@@ -96,6 +96,9 @@ export default function VideoEmbed({
   const [standbildDa, setStandbildDa] = useState(true);
   const { language } = useLanguage();
   const b = BESCHRIFTUNG[language] ?? BESCHRIFTUNG.de;
+  // Ohne Schleier liegen Knopf und Beschriftung direkt auf dem Bild. Auf
+  // dunklen Aufnahmen wären sie ohne eigene helle Fläche nicht zu sehen.
+  const aufBild = standbildDa && !titelImFeld;
 
   return (
     <figure className={className}>
@@ -143,7 +146,9 @@ export default function VideoEmbed({
                     : "hover:bg-background/20"
               }`}
             >
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-foreground/40 transition-colors group-hover:border-primary group-hover:bg-primary sm:h-16 sm:w-16">
+              <span
+                className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-foreground/40 transition-colors group-hover:border-primary group-hover:bg-primary sm:h-16 sm:w-16 ${aufBild ? "bg-background/90" : ""}`}
+              >
                 <Play className="ml-0.5 h-4 w-4 fill-current text-foreground transition-colors group-hover:text-primary-foreground sm:ml-1 sm:h-6 sm:w-6" />
               </span>
               {/*
@@ -157,7 +162,9 @@ export default function VideoEmbed({
                   {titel}
                 </span>
               )}
-              <span className="section-label text-muted-foreground">
+              <span
+                className={`section-label text-muted-foreground ${aufBild ? "rounded-sm bg-background/90 px-2 py-1" : ""}`}
+              >
                 {b.laden}
               </span>
             </button>
