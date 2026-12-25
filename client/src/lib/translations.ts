@@ -588,6 +588,23 @@ export const translations = {
       playgroundKnopf: "Try it in the Playground",
       demosKnopf: "Watch demos",
       folgt: "coming soon",
+      // Zwei Kacheln: Einstieg in CNC oder Automation
+      wahlLabel: "Getting started",
+      wahlH: "What should your machine do?",
+      wahlText:
+        "Both run on the same controller and can be combined in one system.",
+      wahlCnc: {
+        satz: "I have G-code.",
+        text: "Milling, engraving, gluing along a path. With an operator page in the browser.",
+        link: "Go to CNC",
+        alt: "Operator page of Kinetakt CNC with G-code, tool path and axis positions.",
+      },
+      wahlAutomation: {
+        satz: "I want to move parts.",
+        text: "Gripping, placing, loading machines. The sequence is written in Python, without G-code.",
+        link: "Go to Automation",
+        alt: "Gantry with gripper between a magazine of orange parts and a milling machine.",
+      },
       programmLabel: "Python",
       programmH: "What a program looks like",
       programmIntro:
@@ -732,6 +749,70 @@ await cell.run(cycle)`,
         text: "Short, practical notes — one task each, with the script that describes it and the machine running it.",
       },
     },
+    // Kinetakt Automation (/kinetakt/automation). Die Anlagen kommen aus
+    // t.beispiele, die Aussagen aus t.motiona und t.beispiele.
+    automation: {
+      title: "Kinetakt Automation",
+      kurz: "Automation",
+      tagline: "Without G-code · Python · Simulator",
+      heroSatz:
+        "For machines that move parts: gripping, placing, picking from a conveyor, loading machines.",
+      intro:
+        "You describe what should happen to the parts, the controller computes the path. You build the mechanics, we set them in motion: control, spatial model, simulation and commissioning come from us.",
+      kontaktKnopf: "Request",
+      anlagenLabel: "Machines",
+      anlagenH: "Four tasks to start with",
+      anlagenText:
+        "Each links to its example in the quickstart, with the sequence in Python.",
+      wieLabel: "How it works",
+      wieH: "From the sequence to the motion",
+      wieText:
+        "Gripper, conveyor, camera and axes are in one sequence and run in the same real-time cycle.",
+      wie: [
+        {
+          titel: "Targets relative to the part",
+          text: "Above the part, in the vise, where the camera found it. If a place moves, you change its coordinates; the sequence stays the same.",
+        },
+        {
+          titel: "Waiting for feedback",
+          text: "The gantry only moves on once the gripper reports that it is closed. If a signal does not come, the machine stops and says what is missing.",
+        },
+        {
+          titel: "Checked before anything moves",
+          text: "Every plan is fully checked before the start. An error names the step, not a line number.",
+        },
+        {
+          titel: "First in the simulator",
+          text: "The simulator runs the same controller as the machine. You see the complete sequence in 3D before the machine is built.",
+        },
+      ],
+      kombiH: "Do you also have G-code?",
+      kombiText:
+        "Milling, engraving or gluing along a path runs in the same system. The G-code program is then one step in the sequence, between gripping and placing.",
+      kombiLink: "Go to Kinetakt CNC",
+      videosH: "Kinetakt Automation in three short videos",
+      videosText:
+        "All three show the simulated machine. They load from YouTube only after you click.",
+      videos: [
+        {
+          id: "jy2JHnxqBMk",
+          titel: "Picking from a moving conveyor",
+          text: "The camera reports a part. The robot catches up with it, travels along and grips in motion.",
+        },
+        {
+          id: "dkIKtRiM0uQ",
+          titel: "Stamping on a turning carousel",
+          text: "Four axes follow the parts on a carousel that another drive moves unevenly.",
+        },
+        {
+          id: "e_F5ZE4q62g",
+          titel: "Filling a plate, smoothly or quickly",
+          text: "A pipettor fills a plate column by column, each with its own acceleration limit.",
+        },
+      ],
+      kontakt: "Questions about Kinetakt Automation?",
+      kontaktLink: "Contact",
+    },
     cnc: {
       title: "Kinetakt CNC",
       kurz: "CNC",
@@ -799,14 +880,19 @@ await cell.run(cycle)`,
       staerkenStand:
         "The twin gantry and the gantry over a conveyor run in the simulator today, with the controller's G-code module.",
       videosLabel: "Videos",
-      videosH: "Kinetakt CNC in four short videos",
+      videosH: "Kinetakt CNC in five short videos",
       videosText:
-        "All four show the simulated machine, with German narration. They load from YouTube only after you click.",
+        "All five show the simulated machine, with German narration. They load from YouTube only after you click.",
       videos: [
         {
           id: "TIutaLAKh5o",
           titel: "From G-code to the finished part",
           text: "Load the G-code, check the tool path, set the zero point, start. The milling is shortened.",
+        },
+        {
+          id: "Cb18PE7kFi0",
+          titel: "Checking the program against the CAD part",
+          text: "The simulation removes material by your G-code and compares the plate with the CAD part. Collisions with clamps are marked.",
         },
         {
           id: "aJMMEjTf7fE",
@@ -832,16 +918,15 @@ await cell.run(cycle)`,
       voraussetzung: "The machine needs drives with EtherCAT or CANopen.",
       kontakt: "Questions about Kinetakt CNC?",
       kontaktLink: "Contact",
-      teaserH: "For machines that run G-code",
-      teaserText:
-        "Kinetakt CNC is the base package for simple CNC machines: G-code on three axes or a gantry, with an operator page for touch panel and browser.",
-      teaserLink: "Go to Kinetakt CNC",
+      kombiText:
+        "Does the machine also grip, place or load parts? Both run in one system:",
+      kombiLink: "Kinetakt Automation",
     },
     // Anleitung für Benutzer mit G-Code (/kinetakt/cnc/anleitung). Die
     // Beschriftungen der Bedienseite sind deutsch und stehen in
     // Anführungszeichen; G-Code-Ausschnitt aus dem Beispiel im Bild.
     cncAnleitung: {
-      kurz: "G-code guide",
+      kurz: "Quickstart CNC",
       title: "Your G-code on your machine",
       heroSatz:
         "You have a G-code program and want it to run on your machine. This page shows which machines there are and how to get from the file to the finished part.",
@@ -926,13 +1011,13 @@ await cell.run(cycle)`,
         "The operator page works with a simulated machine just as with the real one. You can walk through the steps in the browser.",
       probierenKnopf: "Try it in the browser",
       cncLink: "About Kinetakt CNC",
-      verweis: "Guide: your G-code on your machine",
+      verweis: "Quickstart CNC: your G-code on your machine",
     },
     // Example page for programmers, see the note in the German part.
     beispiele: {
-      kurz: "Examples",
+      kurz: "Quickstart Automation",
       beispiel: "Example",
-      title: "Kinetakt examples",
+      title: "Quickstart Automation",
       tagline: "Python · Simulator",
       intro: "Short programs to read and change. Each shows a machine, its sequence in Python and one place where you can change something.",
       gekuerzt: "The code is shortened to the sequence. The pictures show the machine as a 3D model.",
@@ -1624,6 +1709,22 @@ NAILS = [(0.02, 0.02), (0.14, 0.02),
       // Platzhalter für Links, deren Ziel noch nicht online ist (Doku,
       // Nanotec App Note): Karte ohne Link, mit diesem Vermerk.
       folgt: "folgt",
+      wahlLabel: "Einstieg",
+      wahlH: "Was soll Ihre Maschine tun?",
+      wahlText:
+        "Beides läuft auf derselben Steuerung und lässt sich in einer Anlage kombinieren.",
+      wahlCnc: {
+        satz: "Ich habe G-Code.",
+        text: "Fräsen, Gravieren, Kleben nach Bahn. Mit einer Bedienseite im Browser.",
+        link: "Zu CNC",
+        alt: "Bedienseite von Kinetakt CNC mit G-Code, Werkzeugbahn und Achspositionen.",
+      },
+      wahlAutomation: {
+        satz: "Ich will Teile bewegen.",
+        text: "Greifen, Bestücken, Maschinen beladen. Der Ablauf steht in Python, ohne G-Code.",
+        link: "Zu Automation",
+        alt: "Portal mit Greifer zwischen einem Magazin mit orangen Teilen und einer Fräsmaschine.",
+      },
       programmLabel: "Python",
       programmH: "So sieht ein Programm aus",
       programmIntro:
@@ -1770,6 +1871,68 @@ await cell.run(cycle)`,
         text: "Kurze Praxisnotizen — je eine Aufgabe, das Skript, das sie beschreibt, und die Maschine, die sie ausführt.",
       },
     },
+    automation: {
+      title: "Kinetakt Automation",
+      kurz: "Automation",
+      tagline: "Ohne G-Code · Python · Simulator",
+      heroSatz:
+        "Für Anlagen, die Teile bewegen: greifen, bestücken, vom Förderband nehmen, Maschinen beladen.",
+      intro:
+        "Sie beschreiben, was mit den Teilen geschehen soll, die Bahn rechnet die Steuerung. Sie bauen die Mechanik, wir bringen sie in Bewegung: Steuerung, räumliches Modell, Simulation und Inbetriebnahme kommen von uns.",
+      kontaktKnopf: "Anfragen",
+      anlagenLabel: "Anlagen",
+      anlagenH: "Vier Aufgaben für den Anfang",
+      anlagenText:
+        "Jede führt zu ihrem Beispiel im Quickstart, mit dem Ablauf in Python.",
+      wieLabel: "Arbeitsweise",
+      wieH: "Vom Ablauf zur Bewegung",
+      wieText:
+        "Greifer, Förderband, Kamera und Achsen stehen in einem Ablauf und laufen im selben Echtzeittakt.",
+      wie: [
+        {
+          titel: "Ziele relativ zum Teil",
+          text: "Über dem Teil, im Schraubstock, dort, wo die Kamera es gefunden hat. Wandert ein Platz, ändern Sie seine Koordinaten, der Ablauf bleibt gleich.",
+        },
+        {
+          titel: "Warten auf die Rückmeldung",
+          text: "Das Portal fährt erst weiter, wenn der Greifer meldet, dass er zu ist. Bleibt eine Meldung aus, hält die Anlage an und sagt, was fehlt.",
+        },
+        {
+          titel: "Geprüft, bevor sich etwas bewegt",
+          text: "Jeder Plan wird vor dem Start vollständig geprüft. Ein Fehler nennt den Schritt, nicht eine Zeilennummer.",
+        },
+        {
+          titel: "Erst im Simulator",
+          text: "Im Simulator läuft dieselbe Steuerung wie an der Anlage. So sehen Sie den kompletten Ablauf in 3D, bevor die Anlage steht.",
+        },
+      ],
+      kombiH: "Sie haben auch G-Code?",
+      kombiText:
+        "Fräsen, Gravieren oder Kleben nach Bahn läuft in derselben Anlage. Das G-Code-Programm ist dann ein Schritt im Ablauf, zwischen Greifen und Ablegen.",
+      kombiLink: "Zu Kinetakt CNC",
+      videosH: "Kinetakt Automation in drei kurzen Videos",
+      videosText:
+        "Alle drei zeigen die simulierte Anlage. Sie werden erst nach einem Klick von YouTube geladen.",
+      videos: [
+        {
+          id: "jy2JHnxqBMk",
+          titel: "Teile vom laufenden Band greifen",
+          text: "Die Kamera meldet ein Teil. Der Roboter holt es ein, fährt mit und greift in der Bewegung.",
+        },
+        {
+          id: "dkIKtRiM0uQ",
+          titel: "Stempeln am drehenden Karussell",
+          text: "Vier Achsen folgen den Teilen auf einem Karussell, das ein fremder Antrieb ungleichmäßig bewegt.",
+        },
+        {
+          id: "e_F5ZE4q62g",
+          titel: "Platte füllen, sanft oder schnell",
+          text: "Ein Pipettierer füllt eine Platte Spalte für Spalte, jede mit ihrer eigenen Beschleunigungsgrenze.",
+        },
+      ],
+      kontakt: "Fragen zu Kinetakt Automation?",
+      kontaktLink: "Kontakt",
+    },
     // Kinetakt CNC: Grundpaket für einfache CNC-Maschinen mit Bedienseite.
     // Quelle der Aussagen: MotionA, Branch claude/dold-hmi-224081,
     // ideas_and_thoughts/2026.12.21_machine_operator_hmi.md. Die Bedienseite
@@ -1845,14 +2008,19 @@ await cell.run(cycle)`,
       staerkenStand:
         "Zwillingsportal und Portal mit Förderband laufen heute im Simulator, mit dem G-Code-Modul der Steuerung.",
       videosLabel: "Videos",
-      videosH: "Kinetakt CNC in vier kurzen Videos",
+      videosH: "Kinetakt CNC in fünf kurzen Videos",
       videosText:
-        "Alle vier zeigen die simulierte Maschine. Sie werden erst nach einem Klick von YouTube geladen.",
+        "Alle fünf zeigen die simulierte Maschine. Sie werden erst nach einem Klick von YouTube geladen.",
       videos: [
         {
           id: "TIutaLAKh5o",
           titel: "Vom G-Code zum fertigen Teil",
           text: "G-Code laden, Werkzeugbahn ansehen, Nullpunkt setzen, starten. Das Fräsen ist gekürzt.",
+        },
+        {
+          id: "Cb18PE7kFi0",
+          titel: "Programm prüfen und mit dem CAD-Teil vergleichen",
+          text: "Die Simulation trägt das Material nach Ihrem G-Code ab und vergleicht die Platte mit dem CAD-Teil. Kollisionen mit Spannpratzen werden markiert.",
         },
         {
           id: "aJMMEjTf7fE",
@@ -1879,14 +2047,12 @@ await cell.run(cycle)`,
         "Voraussetzung an der Maschine sind Antriebe mit EtherCAT oder CANopen.",
       kontakt: "Fragen zu Kinetakt CNC?",
       kontaktLink: "Kontakt",
-      // Abschnitt auf der Kinetakt-Seite, der hierher führt
-      teaserH: "Für Maschinen mit G-Code",
-      teaserText:
-        "Kinetakt CNC ist das Grundpaket für einfache CNC-Maschinen: G-Code auf drei Achsen oder einem Portal, mit einer Bedienseite für Touchpanel und Browser.",
-      teaserLink: "Zu Kinetakt CNC",
+      kombiText:
+        "Soll die Anlage auch Teile greifen, bestücken oder Maschinen beladen? Beides läuft in einer Anlage:",
+      kombiLink: "Kinetakt Automation",
     },
     cncAnleitung: {
-      kurz: "G-Code-Anleitung",
+      kurz: "Quickstart CNC",
       title: "Ihr G-Code auf Ihrer Anlage",
       heroSatz:
         "Sie haben ein G-Code-Programm und wollen es auf Ihrer Anlage fahren. Hier sehen Sie, welche Anlagen es gibt und wie Sie von der Datei zum fertigen Teil kommen.",
@@ -1971,7 +2137,7 @@ await cell.run(cycle)`,
         "Die Bedienseite arbeitet mit einer simulierten Maschine genauso wie mit der realen. Sie können die Schritte im Browser durchgehen.",
       probierenKnopf: "Im Browser ausprobieren",
       cncLink: "Mehr zu Kinetakt CNC",
-      verweis: "Anleitung: Ihr G-Code auf Ihrer Anlage",
+      verweis: "Quickstart CNC: Ihr G-Code auf Ihrer Anlage",
     },
     // Beispielseite für Programmierer (/kinetakt/beispiele). Der Code ist
     // gekürzt aus MotionA, applications/kinetakt_quickstart
@@ -1980,9 +2146,9 @@ await cell.run(cycle)`,
     // werden übersetzt. Bilder: gerenderte 3D-Modelle, keine
     // Aufnahmen aus dem Simulator.
     beispiele: {
-      kurz: "Beispiele",
+      kurz: "Quickstart Automation",
       beispiel: "Beispiel",
-      title: "Kinetakt-Beispiele",
+      title: "Quickstart Automation",
       tagline: "Python · Simulator",
       intro: "Kurze Programme zum Lesen und Verändern. Jedes zeigt eine Maschine, den Ablauf in Python und eine Stelle, an der Sie etwas ändern können.",
       gekuerzt: "Der Code ist auf den Ablauf gekürzt. Die Bilder zeigen die Anlage als 3D-Modell.",

@@ -5,7 +5,7 @@
  * der Bedienseite gegen die simulierte Maschine), „G-Code und
  * Kinetakt" mit vier Karten (Programm, Nullpunkte und
  * Antasten, Werkstückmodell, Diagnose), dunkles Band mit den fünf Stärken
- * (bewusst ohne Vergleich mit anderen Systemen), vier Videos, Simulator mit dem
+ * (bewusst ohne Vergleich mit anderen Systemen), fünf Videos, Simulator mit dem
  * Formular für den
  * Zugangslink (product=cnc, siehe ZugangFormular), Förderleiste, Kontakt.
  *
@@ -68,9 +68,12 @@ export default function KinetaktCnc() {
                 {s.intro}
               </p>
               <div className="flex flex-wrap gap-4">
-                <a href="#ausprobieren" className={KNOPF_PRIMAER}>
-                  {s.ausprobierenKnopf}
+                <Link href="/kinetakt/cnc/anleitung" className={KNOPF_PRIMAER}>
+                  {t.cncAnleitung.kurz}
                   <ArrowRight className="h-4 w-4" />
+                </Link>
+                <a href="#ausprobieren" className={KNOPF_SEKUNDAER}>
+                  {s.ausprobierenKnopf}
                 </a>
                 <Link href="/about" className={KNOPF_SEKUNDAER}>
                   <Mail className="h-4 w-4" />
@@ -164,6 +167,15 @@ export default function KinetaktCnc() {
           </div>
           <p className="mt-10 text-sm leading-6 text-primary-foreground/70">
             {s.staerkenStand}
+          </p>
+          <p className="mt-4 max-w-2xl text-[15px] leading-6">
+            {s.kombiText}{" "}
+            <Link
+              href="/kinetakt/automation"
+              className="font-semibold underline underline-offset-4 hover:no-underline"
+            >
+              {s.kombiLink}
+            </Link>
           </p>
         </div>
       </section>

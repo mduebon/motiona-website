@@ -37,6 +37,7 @@ export const DAUER: Record<string, string> = {
 
   // Kinetakt CNC (/kinetakt/cnc)
   TIutaLAKh5o: "1:03",
+  Cb18PE7kFi0: "0:52",
   aJMMEjTf7fE: "1:17",
   uMA68yjpLqI: "0:52",
   KK9tTZfN_yA: "0:54",

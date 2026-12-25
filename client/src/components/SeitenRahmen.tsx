@@ -209,18 +209,28 @@ function SeitenFuss() {
                 </Link>
               </li>
               <li>
+                <Link href="/kinetakt/automation" className={link}>
+                  {t.automation.title}
+                </Link>
+              </li>
+              <li>
                 <Link href="/kinetakt/beispiele" className={link}>
                   {t.beispiele.kurz}
                 </Link>
               </li>
               <li>
-                <Link href="/kinetakt/playground" className={link}>
-                  {t.playground.title}
+                <Link href="/kinetakt/cnc" className={link}>
+                  {t.cnc.title}
                 </Link>
               </li>
               <li>
-                <Link href="/kinetakt/cnc" className={link}>
-                  {t.cnc.title}
+                <Link href="/kinetakt/cnc/anleitung" className={link}>
+                  {t.cncAnleitung.kurz}
+                </Link>
+              </li>
+              <li>
+                <Link href="/kinetakt/playground" className={link}>
+                  {t.playground.title}
                 </Link>
               </li>
               <li>
