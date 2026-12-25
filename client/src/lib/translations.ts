@@ -786,6 +786,97 @@ await cell.run(cycle)`,
         "Kinetakt CNC is the base package for simple CNC machines: G-code on three axes or a gantry, with an operator page for touch panel and browser.",
       teaserLink: "Go to Kinetakt CNC",
     },
+    // Anleitung für Benutzer mit G-Code (/kinetakt/cnc/anleitung). Die
+    // Beschriftungen der Bedienseite sind deutsch und stehen in
+    // Anführungszeichen; G-Code-Ausschnitt aus dem Beispiel im Bild.
+    cncAnleitung: {
+      kurz: "G-code guide",
+      title: "Your G-code on your machine",
+      heroSatz:
+        "You have a G-code program and want it to run on your machine. This page shows which machines there are and how to get from the file to the finished part.",
+      intro:
+        "You do not write a program for this. The machine is set up once: axes, motors, travel. We do that together with your machine builder. After that you load G-code and press Start.",
+      maschinenKnopf: "Which machine do I have?",
+      schritteKnopf: "The five steps",
+      bildProgramm:
+        "The operator page while a program runs: G-code on the left, the tool path in the middle, the position on the right.",
+      simulation: "Simulation",
+      maschinenLabel: "Machines",
+      maschinenH: "Which machine do you have?",
+      maschinenText:
+        "The G-code is the same everywhere. The machines differ in how many tools work at once and whether the part lies still.",
+      maschinen: [
+        {
+          titel: "Gantry",
+          wann: "One tool, the part lies still.",
+          text: "The gantry moves the spindle in X, Y and Z over the clamped workpiece. You load one program and set one zero point. The simplest way to start.",
+          bild: "A milling gantry engraves a frame into a clamped plate.",
+        },
+        {
+          titel: "Twin gantry",
+          wann: "Two tools work on one part at the same time.",
+          text: "Two spindles mill the front and the back of a standing plate at once. Each has its own G-code program and its own position. One Start runs both.",
+          bild: "Two spindles work on a standing plate from both sides.",
+        },
+        {
+          titel: "Gantry over a conveyor",
+          wann: "The part moves while it is being worked on.",
+          text: "A light sensor on the belt reports each part. From then on the machine knows where the part is, and the program travels with it. You write the G-code as if the part lay still.",
+          bild: "A gantry lays a bead of glue on parts on a moving belt.",
+        },
+      ],
+      schritteLabel: "Step by step",
+      schritteH: "From the file to the finished part",
+      schritteText:
+        "The operator page opens in the browser, on the touch panel at the machine or on your PC. The pictures show the gantry in the simulator.",
+      schritte: [
+        {
+          titel: "Load the G-code",
+          text: "Under “Programm”, choose “G-Code laden” and pick the file from your CAM system: .nc, .ngc, .gcode, .tap or .txt. The program then appears as a job in the list. If you like, add the workpiece as a STEP file with “Modell laden”.",
+        },
+        {
+          titel: "Check the path",
+          text: "The preview shows the path the tool will take: solid lines for cutting, dashed lines for rapid moves. This is where you notice a wrong file or a wrong scale before anything moves.",
+        },
+        {
+          titel: "Set the zero point",
+          text: "The zero point tells the machine where the workpiece lies. Move the tool to the spot that is X0 Y0 Z0 in your CAM system and set the axes to 0 under “Nullpunkte”. Under “Antasten” the machine finds the surface and the edges itself.",
+        },
+        {
+          titel: "Start",
+          text: "At the top you see whether the drives are ready, the axes are homed and the emergency stop is released. If all three are green, press “Start”. If something is missing, the page says what.",
+        },
+        {
+          titel: "Watch and step in",
+          text: "While the program runs, a dot shows the tool on the path. “Stopp” ends the job, and the axes stay where they are. If something goes wrong, the message is in plain words, not an error number.",
+        },
+      ],
+      bildNullpunkte: "Zero points G54 to G59, set to the current position with one press.",
+      bildAntasten: "Probing: the surface in Z, the edges in X and Y.",
+      gcodeLabel: "G-code",
+      gcodeH: "What is in the file?",
+      gcodeText:
+        "You do not need to be able to read G-code, your CAM system writes it. But a few lines are quickly explained. These come from the program in the picture above.",
+      gcode: [
+        ["G21 G90", "Dimensions in millimetres, positions measured from the zero point"],
+        ["G1 Z-1 F300", "Cut 1 mm deep, at 300 mm per minute"],
+        ["G1 X150 Y10 F900", "Cut in a straight line to this point, at 900 mm per minute"],
+        ["G1 Z5 F300", "Lift the tool 5 mm above the workpiece"],
+        ["G0 X40 Y25", "Rapid move to the next spot, without cutting"],
+      ],
+      seiteLabel: "One operator page",
+      seiteH: "The page adapts to the machine",
+      seiteText:
+        "Every machine tells the page what it consists of and what it can do. The page shows exactly that. On the twin gantry, a switch for the left and right spindle appears at the top. If you know one machine, you can operate the next one.",
+      bildZwilling:
+        "The same page on the twin gantry: the switch at the top right selects the spindle.",
+      probierenH: "Try it without a machine",
+      probierenText:
+        "The operator page works with a simulated machine just as with the real one. You can walk through the steps in the browser.",
+      probierenKnopf: "Try it in the browser",
+      cncLink: "About Kinetakt CNC",
+      verweis: "Guide: your G-code on your machine",
+    },
     cookieConsent: {
       title: "Cookie Settings",
       description:
@@ -1583,6 +1674,94 @@ await cell.run(cycle)`,
       teaserText:
         "Kinetakt CNC ist das Grundpaket für einfache CNC-Maschinen: G-Code auf drei Achsen oder einem Portal, mit einer Bedienseite für Touchpanel und Browser.",
       teaserLink: "Zu Kinetakt CNC",
+    },
+    cncAnleitung: {
+      kurz: "G-Code-Anleitung",
+      title: "Ihr G-Code auf Ihrer Anlage",
+      heroSatz:
+        "Sie haben ein G-Code-Programm und wollen es auf Ihrer Anlage fahren. Hier sehen Sie, welche Anlagen es gibt und wie Sie von der Datei zum fertigen Teil kommen.",
+      intro:
+        "Programmieren müssen Sie dafür nichts. Die Anlage wird einmal eingerichtet: Achsen, Motoren, Verfahrwege. Das machen wir zusammen mit Ihrem Maschinenbauer. Danach laden Sie G-Code und drücken Start.",
+      maschinenKnopf: "Welche Anlage habe ich?",
+      schritteKnopf: "Die fünf Schritte",
+      bildProgramm:
+        "Die Bedienseite, während ein Programm läuft: links der G-Code, in der Mitte die Werkzeugbahn, rechts die Position.",
+      simulation: "Simulation",
+      maschinenLabel: "Anlagen",
+      maschinenH: "Welche Anlage haben Sie?",
+      maschinenText:
+        "Der G-Code ist überall derselbe. Die Anlagen unterscheiden sich darin, wie viele Werkzeuge gleichzeitig arbeiten und ob das Teil still liegt.",
+      maschinen: [
+        {
+          titel: "Portal",
+          wann: "Ein Werkzeug, das Teil liegt still.",
+          text: "Das Portal bewegt die Spindel in X, Y und Z über das eingespannte Werkstück. Sie laden ein Programm und setzen einen Nullpunkt. Der einfachste Einstieg.",
+          bild: "Ein Fräsportal graviert einen Rahmen in eine eingespannte Platte.",
+        },
+        {
+          titel: "Zwillingsportal",
+          wann: "Zwei Werkzeuge arbeiten gleichzeitig an einem Teil.",
+          text: "Zwei Fräsen bearbeiten Vorder- und Rückseite einer stehenden Platte zur selben Zeit. Jede hat ihr eigenes G-Code-Programm und ihre eigene Position. Ein Start fährt beide.",
+          bild: "Zwei Fräsen arbeiten von beiden Seiten an einer stehenden Platte.",
+        },
+        {
+          titel: "Portal mit Förderband",
+          wann: "Das Teil bewegt sich, während es bearbeitet wird.",
+          text: "Ein Lichtsensor am Band meldet jedes Teil. Ab da weiß die Anlage, wo das Teil ist, und das Programm fährt mit ihm mit. Sie schreiben den G-Code so, als läge das Teil still.",
+          bild: "Ein Portal trägt auf Teile auf einem laufenden Band eine Kleberaupe auf.",
+        },
+      ],
+      schritteLabel: "Schritt für Schritt",
+      schritteH: "Von der Datei zum fertigen Teil",
+      schritteText:
+        "Die Bedienseite öffnet sich im Browser, auf dem Touchpanel an der Maschine oder an Ihrem PC. Die Bilder zeigen das Portal im Simulator.",
+      schritte: [
+        {
+          titel: "G-Code laden",
+          text: "Unter „Programm“ wählen Sie „G-Code laden“ und die Datei aus Ihrem CAM-System: .nc, .ngc, .gcode, .tap oder .txt. Das Programm steht danach als Auftrag in der Liste. Auf Wunsch laden Sie das Werkstück als STEP-Datei mit „Modell laden“ dazu.",
+        },
+        {
+          titel: "Bahn ansehen",
+          text: "Die Vorschau zeigt den Weg, den das Werkzeug fährt: durchgezogen beim Fräsen, gestrichelt im Eilgang. Eine falsche Datei oder ein falscher Maßstab fällt hier auf, bevor sich etwas bewegt.",
+        },
+        {
+          titel: "Nullpunkt setzen",
+          text: "Der Nullpunkt sagt der Anlage, wo das Werkstück liegt. Fahren Sie das Werkzeug an die Stelle, die in Ihrem CAM-System X0 Y0 Z0 ist, und setzen Sie die Achsen unter „Nullpunkte“ auf 0. Unter „Antasten“ sucht die Anlage Oberfläche und Kanten selbst.",
+        },
+        {
+          titel: "Starten",
+          text: "Oben sehen Sie, ob die Antriebe bereit sind, die Achsen referenziert sind und der Not-Halt frei ist. Ist alles grün, drücken Sie „Start“. Fehlt etwas, sagt die Seite, was.",
+        },
+        {
+          titel: "Zusehen und eingreifen",
+          text: "Während das Programm läuft, zeigt ein Punkt das Werkzeug auf der Bahn. „Stopp“ beendet den Auftrag, die Achsen bleiben stehen, wo sie sind. Geht etwas schief, steht die Meldung in Klartext da, nicht als Fehlernummer.",
+        },
+      ],
+      bildNullpunkte: "Nullpunkte G54 bis G59, mit einem Druck auf die aktuelle Position gesetzt.",
+      bildAntasten: "Antasten: die Oberfläche in Z, die Kanten in X und Y.",
+      gcodeLabel: "G-Code",
+      gcodeH: "Was steht in der Datei?",
+      gcodeText:
+        "Lesen können müssen Sie G-Code nicht, Ihr CAM-System schreibt ihn. Ein paar Zeilen sind aber schnell erklärt. Diese stammen aus dem Programm im Bild oben.",
+      gcode: [
+        ["G21 G90", "Maße in Millimetern, Positionen ab dem Nullpunkt"],
+        ["G1 Z-1 F300", "1 mm tief eintauchen, mit 300 mm pro Minute"],
+        ["G1 X150 Y10 F900", "Gerade zu diesem Punkt fräsen, mit 900 mm pro Minute"],
+        ["G1 Z5 F300", "Werkzeug 5 mm über das Werkstück heben"],
+        ["G0 X40 Y25", "Im Eilgang zur nächsten Stelle, ohne zu fräsen"],
+      ],
+      seiteLabel: "Eine Bedienseite",
+      seiteH: "Die Seite richtet sich nach der Anlage",
+      seiteText:
+        "Jede Anlage teilt der Seite mit, woraus sie besteht und was sie kann. Genau das zeigt die Seite. Beim Zwillingsportal erscheint oben ein Umschalter für die linke und die rechte Fräse. Wer eine Anlage kennt, kann auch die nächste bedienen.",
+      bildZwilling:
+        "Dieselbe Seite am Zwillingsportal: Der Umschalter oben rechts wählt die Fräse.",
+      probierenH: "Ohne Anlage ausprobieren",
+      probierenText:
+        "Die Bedienseite arbeitet mit einer simulierten Maschine genauso wie mit der realen. Sie können die Schritte im Browser durchgehen.",
+      probierenKnopf: "Im Browser ausprobieren",
+      cncLink: "Mehr zu Kinetakt CNC",
+      verweis: "Anleitung: Ihr G-Code auf Ihrer Anlage",
     },
     cookieConsent: {
       title: "Cookie-Einstellungen",

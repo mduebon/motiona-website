@@ -47,6 +47,11 @@ const OEFFENTLICH: Record<string, Meta | null> = {
     description:
       "Kinetakt CNC: Grundpaket für einfache CNC-Maschinen mit G-Code auf drei Achsen oder einem Portal. Bedienseite mit Programm, Nullpunkten, Antasten, Diagnose und Simulator.",
   },
+  "/kinetakt/cnc/anleitung": {
+    title: `Ihr G-Code auf Ihrer Anlage — Kinetakt CNC — ${FIRMA}`,
+    description:
+      "Von der G-Code-Datei zum fertigen Teil: welche Anlagen es gibt (Portal, Zwillingsportal, Portal mit Förderband) und wie Sie Ihr Programm in fünf Schritten fahren.",
+  },
   "/kinetakt/playground": {
     title: `Kinetakt Playground — ${FIRMA}`,
     description:
