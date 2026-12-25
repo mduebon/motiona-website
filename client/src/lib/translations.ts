@@ -786,6 +786,203 @@ await cell.run(cycle)`,
         "Kinetakt CNC is the base package for simple CNC machines: G-code on three axes or a gantry, with an operator page for touch panel and browser.",
       teaserLink: "Go to Kinetakt CNC",
     },
+    // Anleitung für Benutzer mit G-Code (/kinetakt/cnc/anleitung). Die
+    // Beschriftungen der Bedienseite sind deutsch und stehen in
+    // Anführungszeichen; G-Code-Ausschnitt aus dem Beispiel im Bild.
+    cncAnleitung: {
+      kurz: "G-code guide",
+      title: "Your G-code on your machine",
+      heroSatz:
+        "You have a G-code program and want it to run on your machine. This page shows which machines there are and how to get from the file to the finished part.",
+      intro:
+        "You do not write a program for this. The machine is set up once: axes, motors, travel. We do that together with your machine builder. After that you load G-code and press Start.",
+      maschinenKnopf: "Which machine do I have?",
+      schritteKnopf: "The five steps",
+      bildProgramm:
+        "The operator page while a program runs: G-code on the left, the tool path in the middle, the position on the right.",
+      simulation: "Simulation",
+      maschinenLabel: "Machines",
+      maschinenH: "Which machine do you have?",
+      maschinenText:
+        "The G-code is the same everywhere. The machines differ in how many tools work at once and whether the part lies still.",
+      maschinen: [
+        {
+          titel: "Gantry",
+          wann: "One tool, the part lies still.",
+          text: "The gantry moves the spindle in X, Y and Z over the clamped workpiece. You load one program and set one zero point. The simplest way to start.",
+          bild: "A milling gantry engraves a frame into a clamped plate.",
+        },
+        {
+          titel: "Twin gantry",
+          wann: "Two tools work on one part at the same time.",
+          text: "Two spindles mill the front and the back of a standing plate at once. Each has its own G-code program and its own position. One Start runs both.",
+          bild: "Two spindles work on a standing plate from both sides.",
+        },
+        {
+          titel: "Gantry over a conveyor",
+          wann: "The part moves while it is being worked on.",
+          text: "A light sensor on the belt reports each part. From then on the machine knows where the part is, and the program travels with it. You write the G-code as if the part lay still.",
+          bild: "A gantry lays a bead of glue on parts on a moving belt.",
+        },
+      ],
+      schritteLabel: "Step by step",
+      schritteH: "From the file to the finished part",
+      schritteText:
+        "The operator page opens in the browser, on the touch panel at the machine or on your PC. The pictures show the gantry in the simulator.",
+      schritte: [
+        {
+          titel: "Load the G-code",
+          text: "Under “Programm”, choose “G-Code laden” and pick the file from your CAM system: .nc, .ngc, .gcode, .tap or .txt. The program then appears as a job in the list. If you like, add the workpiece as a STEP file with “Modell laden”.",
+        },
+        {
+          titel: "Check the path",
+          text: "The preview shows the path the tool will take: solid lines for cutting, dashed lines for rapid moves. This is where you notice a wrong file or a wrong scale before anything moves.",
+        },
+        {
+          titel: "Set the zero point",
+          text: "The zero point tells the machine where the workpiece lies. Move the tool to the spot that is X0 Y0 Z0 in your CAM system and set the axes to 0 under “Nullpunkte”. Under “Antasten” the machine finds the surface and the edges itself.",
+        },
+        {
+          titel: "Start",
+          text: "At the top you see whether the drives are ready, the axes are homed and the emergency stop is released. If all three are green, press “Start”. If something is missing, the page says what.",
+        },
+        {
+          titel: "Watch and step in",
+          text: "While the program runs, a dot shows the tool on the path. “Stopp” ends the job, and the axes stay where they are. If something goes wrong, the message is in plain words, not an error number.",
+        },
+      ],
+      bildNullpunkte: "Zero points G54 to G59, set to the current position with one press.",
+      bildAntasten: "Probing: the surface in Z, the edges in X and Y.",
+      gcodeLabel: "G-code",
+      gcodeH: "What is in the file?",
+      gcodeText:
+        "You do not need to be able to read G-code, your CAM system writes it. But a few lines are quickly explained. These come from the program in the picture above.",
+      gcode: [
+        ["G21 G90", "Dimensions in millimetres, positions measured from the zero point"],
+        ["G1 Z-1 F300", "Cut 1 mm deep, at 300 mm per minute"],
+        ["G1 X150 Y10 F900", "Cut in a straight line to this point, at 900 mm per minute"],
+        ["G1 Z5 F300", "Lift the tool 5 mm above the workpiece"],
+        ["G0 X40 Y25", "Rapid move to the next spot, without cutting"],
+      ],
+      seiteLabel: "One operator page",
+      seiteH: "The page adapts to the machine",
+      seiteText:
+        "Every machine tells the page what it consists of and what it can do. The page shows exactly that. On the twin gantry, a switch for the left and right spindle appears at the top. If you know one machine, you can operate the next one.",
+      bildZwilling:
+        "The same page on the twin gantry: the switch at the top right selects the spindle.",
+      probierenH: "Try it without a machine",
+      probierenText:
+        "The operator page works with a simulated machine just as with the real one. You can walk through the steps in the browser.",
+      probierenKnopf: "Try it in the browser",
+      cncLink: "About Kinetakt CNC",
+      verweis: "Guide: your G-code on your machine",
+    },
+    // Example page for programmers, see the note in the German part.
+    beispiele: {
+      kurz: "Examples",
+      beispiel: "Example",
+      title: "Kinetakt examples",
+      tagline: "Python · Simulator",
+      intro: "Short programs to read and change. Each shows a machine, its sequence in Python and one place where you can change something.",
+      gekuerzt: "The code is shortened to the sequence. The pictures come from the simulator.",
+      simulation: "Simulation",
+      passiert: "What happens here?",
+      aendern: "Change this",
+      liste: [
+        {
+          id: "greifen-und-ablegen",
+          titel: "Pick and place",
+          satz: "An XYZ gantry picks up a part and puts it down at another place.",
+          code: `plan = Seq(
+    Move(portal, to=pick.point(0, 0, 0.02)),            # above the part
+    Move(portal, to=pick.point(0, 0, 0), narrow=near),  # slowly down
+    Emit(gripper.close), Wait(gripper.closed),          # grip
+    Move(portal, to=pick.point(0, 0, 0.02)),            # up again
+    Move(portal, to=put.point(0, 0, 0.02)),             # to the put place
+    Move(portal, to=put.point(0, 0, 0), narrow=near),   # slowly down
+    Emit(gripper.close, high=False), Wait(gripper.opened),
+    Move(portal, to=put.point(0, 0, 0.02)),             # up again
+)
+await cell.run(plan)`,
+          passiert: "The whole sequence goes to the controller as one plan and runs there in real time. The gantry only sets off once the gripper reports that it is closed.",
+          aendern: "Move the put place. You only change its coordinates, the sequence stays the same.",
+          aendernCode: `put = Frame(at=(0.15, 0.12, 0.01))  # before
+put = Frame(at=(0.22, 0.06, 0.01))  # after`,
+          alt: "XYZ gantry in the simulator: the gripper holds a red part above a light table.",
+        },
+        {
+          id: "foerderband-mit-kamera",
+          titel: "Conveyor with camera",
+          satz: "A belt brings parts, a camera reports where they are, the gantry puts them into the slots of a tray.",
+          code: `fetch = Seq(Emit(belt.run), Wait(belt.seen), Emit(belt.run, high=False))
+pick = Seq(
+    Move(portal, to=belt.found.point(0, 0, 0.03)),            # above the part
+    Move(portal, to=belt.found.point(0, 0, 0), narrow=near),  # slowly down
+    Emit(gripper.close), Wait(gripper.closed),                # grip
+    Move(portal, to=belt.found.point(0, 0, 0.03)),            # up again
+)
+# put: put down as in example 1, the target is a slot
+await cell.run(Seq(pick, Par(put, fetch)))`,
+          passiert: "The belt runs until the camera sees a part. The gantry grips where the camera found it, even if it arrives slightly off-centre on the belt. While the gantry puts the part down, the belt already fetches the next one.",
+          aendern: "Move the tray. Its three slots are attached to it and move along.",
+          aendernCode: `tray = Frame(at=(0.2, 0.14, 0.01))  # before
+tray = Frame(at=(0.2, 0.11, 0.01))  # after`,
+          alt: "XYZ gantry in the simulator next to a conveyor belt with red parts, a tray beside it.",
+        },
+        {
+          id: "maschine-beladen",
+          titel: "Load a machine",
+          satz: "The gantry takes parts from a magazine, puts them into a milling machine and returns them to their place.",
+          code: `plan = Seq(
+    Par(at(magazine, x, y, grip(True)), door(True)),  # fetch the part, open the door
+    at(in_vise, 0, 0, vise(True), grip(False)),       # clamp, then let go
+    machining(),                                      # door shut, machine, open
+    at(in_vise, 0, 0, grip(True), vise(False)),       # grip, then release
+    at(magazine, x, y, grip(False)),                  # back to its place
+)
+await cell.run(plan)`,
+          passiert: "You state where the parts lie, the controller works out the path. Gripper, vise and door each report back before the sequence goes on. If a report stays away, the gantry stops, holds the part and says what is missing, for example that the vise did not clamp.",
+          aendern: "Enlarge the magazine. The places are a grid of columns, rows and pitch, the sequence stays the same.",
+          aendernCode: `COLUMNS, ROWS, PITCH = 2, 2, 0.04  # before: four parts
+COLUMNS, ROWS, PITCH = 3, 2, 0.04  # after: six parts`,
+          alt: "XYZ gantry in the simulator: on the left a magazine with red parts, on the right a milling machine with its door open.",
+        },
+        {
+          id: "nagelbrett",
+          titel: "Nail a board and detect errors",
+          satz: "The gantry sets six nails into a board, notices when one is missing and carries on with the others.",
+          code: `def nail(x, y):
+    return Seq(
+        Move(portal, to=board.point(x, y, CLEAR)),            # above the place
+        Move(portal, to=board.point(x, y, ON), narrow=NEAR),  # slowly down
+        Emit(nailer.fire),                                    # fire
+        Expect(nailer.nail_set, timeout=1.0,                  # max. 1 s wait
+               otherwise="the nailer reported no nail"),
+        Emit(nailer.fire, high=False),
+        Move(portal, to=board.point(x, y, CLEAR)),            # up again
+    )
+
+for number, (x, y) in enumerate(NAILS, start=1):
+    try:
+        await cell.run(nail(x, y))
+    except PlanFailed as failed:
+        if not isinstance(failed.step, Expect):
+            raise                                             # otherwise stop
+        missing.append(number)                                # note the place
+        await cell.run(withdraw(x, y))                        # lift off`,
+          passiert: "After each shot the sequence waits for the report that the nail is set. If it stays away, the gantry notes the place, lifts off and sets the remaining nails. At the end it stops and names the missing ones. It does not fire twice at the same place, because a nail may already be there.",
+          aendern: "Set only the four corners. You change the list of places, error detection stays the same.",
+          aendernCode: `NAILS = [(0.02, 0.02), (0.08, 0.02), (0.14, 0.02),
+         (0.14, 0.08), (0.08, 0.08), (0.02, 0.08)]  # before
+NAILS = [(0.02, 0.02), (0.14, 0.02),
+         (0.14, 0.08), (0.02, 0.08)]                # after`,
+          alt: "XYZ gantry in the simulator above a wooden board: five nails are set, the third is missing.",
+        },
+      ],
+      schlussH: "Write Kinetakt programs yourself",
+      schluss: "In the Playground you write and simulate Kinetakt programs in the browser, without installation. You receive the access link by email.",
+      playgroundKnopf: "To the Playground",
+    },
     cookieConsent: {
       title: "Cookie Settings",
       description:
@@ -1583,6 +1780,204 @@ await cell.run(cycle)`,
       teaserText:
         "Kinetakt CNC ist das Grundpaket für einfache CNC-Maschinen: G-Code auf drei Achsen oder einem Portal, mit einer Bedienseite für Touchpanel und Browser.",
       teaserLink: "Zu Kinetakt CNC",
+    },
+    cncAnleitung: {
+      kurz: "G-Code-Anleitung",
+      title: "Ihr G-Code auf Ihrer Anlage",
+      heroSatz:
+        "Sie haben ein G-Code-Programm und wollen es auf Ihrer Anlage fahren. Hier sehen Sie, welche Anlagen es gibt und wie Sie von der Datei zum fertigen Teil kommen.",
+      intro:
+        "Programmieren müssen Sie dafür nichts. Die Anlage wird einmal eingerichtet: Achsen, Motoren, Verfahrwege. Das machen wir zusammen mit Ihrem Maschinenbauer. Danach laden Sie G-Code und drücken Start.",
+      maschinenKnopf: "Welche Anlage habe ich?",
+      schritteKnopf: "Die fünf Schritte",
+      bildProgramm:
+        "Die Bedienseite, während ein Programm läuft: links der G-Code, in der Mitte die Werkzeugbahn, rechts die Position.",
+      simulation: "Simulation",
+      maschinenLabel: "Anlagen",
+      maschinenH: "Welche Anlage haben Sie?",
+      maschinenText:
+        "Der G-Code ist überall derselbe. Die Anlagen unterscheiden sich darin, wie viele Werkzeuge gleichzeitig arbeiten und ob das Teil still liegt.",
+      maschinen: [
+        {
+          titel: "Portal",
+          wann: "Ein Werkzeug, das Teil liegt still.",
+          text: "Das Portal bewegt die Spindel in X, Y und Z über das eingespannte Werkstück. Sie laden ein Programm und setzen einen Nullpunkt. Der einfachste Einstieg.",
+          bild: "Ein Fräsportal graviert einen Rahmen in eine eingespannte Platte.",
+        },
+        {
+          titel: "Zwillingsportal",
+          wann: "Zwei Werkzeuge arbeiten gleichzeitig an einem Teil.",
+          text: "Zwei Fräsen bearbeiten Vorder- und Rückseite einer stehenden Platte zur selben Zeit. Jede hat ihr eigenes G-Code-Programm und ihre eigene Position. Ein Start fährt beide.",
+          bild: "Zwei Fräsen arbeiten von beiden Seiten an einer stehenden Platte.",
+        },
+        {
+          titel: "Portal mit Förderband",
+          wann: "Das Teil bewegt sich, während es bearbeitet wird.",
+          text: "Ein Lichtsensor am Band meldet jedes Teil. Ab da weiß die Anlage, wo das Teil ist, und das Programm fährt mit ihm mit. Sie schreiben den G-Code so, als läge das Teil still.",
+          bild: "Ein Portal trägt auf Teile auf einem laufenden Band eine Kleberaupe auf.",
+        },
+      ],
+      schritteLabel: "Schritt für Schritt",
+      schritteH: "Von der Datei zum fertigen Teil",
+      schritteText:
+        "Die Bedienseite öffnet sich im Browser, auf dem Touchpanel an der Maschine oder an Ihrem PC. Die Bilder zeigen das Portal im Simulator.",
+      schritte: [
+        {
+          titel: "G-Code laden",
+          text: "Unter „Programm“ wählen Sie „G-Code laden“ und die Datei aus Ihrem CAM-System: .nc, .ngc, .gcode, .tap oder .txt. Das Programm steht danach als Auftrag in der Liste. Auf Wunsch laden Sie das Werkstück als STEP-Datei mit „Modell laden“ dazu.",
+        },
+        {
+          titel: "Bahn ansehen",
+          text: "Die Vorschau zeigt den Weg, den das Werkzeug fährt: durchgezogen beim Fräsen, gestrichelt im Eilgang. Eine falsche Datei oder ein falscher Maßstab fällt hier auf, bevor sich etwas bewegt.",
+        },
+        {
+          titel: "Nullpunkt setzen",
+          text: "Der Nullpunkt sagt der Anlage, wo das Werkstück liegt. Fahren Sie das Werkzeug an die Stelle, die in Ihrem CAM-System X0 Y0 Z0 ist, und setzen Sie die Achsen unter „Nullpunkte“ auf 0. Unter „Antasten“ sucht die Anlage Oberfläche und Kanten selbst.",
+        },
+        {
+          titel: "Starten",
+          text: "Oben sehen Sie, ob die Antriebe bereit sind, die Achsen referenziert sind und der Not-Halt frei ist. Ist alles grün, drücken Sie „Start“. Fehlt etwas, sagt die Seite, was.",
+        },
+        {
+          titel: "Zusehen und eingreifen",
+          text: "Während das Programm läuft, zeigt ein Punkt das Werkzeug auf der Bahn. „Stopp“ beendet den Auftrag, die Achsen bleiben stehen, wo sie sind. Geht etwas schief, steht die Meldung in Klartext da, nicht als Fehlernummer.",
+        },
+      ],
+      bildNullpunkte: "Nullpunkte G54 bis G59, mit einem Druck auf die aktuelle Position gesetzt.",
+      bildAntasten: "Antasten: die Oberfläche in Z, die Kanten in X und Y.",
+      gcodeLabel: "G-Code",
+      gcodeH: "Was steht in der Datei?",
+      gcodeText:
+        "Lesen können müssen Sie G-Code nicht, Ihr CAM-System schreibt ihn. Ein paar Zeilen sind aber schnell erklärt. Diese stammen aus dem Programm im Bild oben.",
+      gcode: [
+        ["G21 G90", "Maße in Millimetern, Positionen ab dem Nullpunkt"],
+        ["G1 Z-1 F300", "1 mm tief eintauchen, mit 300 mm pro Minute"],
+        ["G1 X150 Y10 F900", "Gerade zu diesem Punkt fräsen, mit 900 mm pro Minute"],
+        ["G1 Z5 F300", "Werkzeug 5 mm über das Werkstück heben"],
+        ["G0 X40 Y25", "Im Eilgang zur nächsten Stelle, ohne zu fräsen"],
+      ],
+      seiteLabel: "Eine Bedienseite",
+      seiteH: "Die Seite richtet sich nach der Anlage",
+      seiteText:
+        "Jede Anlage teilt der Seite mit, woraus sie besteht und was sie kann. Genau das zeigt die Seite. Beim Zwillingsportal erscheint oben ein Umschalter für die linke und die rechte Fräse. Wer eine Anlage kennt, kann auch die nächste bedienen.",
+      bildZwilling:
+        "Dieselbe Seite am Zwillingsportal: Der Umschalter oben rechts wählt die Fräse.",
+      probierenH: "Ohne Anlage ausprobieren",
+      probierenText:
+        "Die Bedienseite arbeitet mit einer simulierten Maschine genauso wie mit der realen. Sie können die Schritte im Browser durchgehen.",
+      probierenKnopf: "Im Browser ausprobieren",
+      cncLink: "Mehr zu Kinetakt CNC",
+      verweis: "Anleitung: Ihr G-Code auf Ihrer Anlage",
+    },
+    // Beispielseite für Programmierer (/kinetakt/beispiele). Der Code ist
+    // gekürzt aus MotionA, applications/kinetakt_quickstart
+    // (pick_and_place.py, pick_and_place_conveyor.py, load_machine.py,
+    // nail_board.py). Nur die Kommentare
+    // werden übersetzt. Bilder: Aufnahmen aus dem Simulator.
+    beispiele: {
+      kurz: "Beispiele",
+      beispiel: "Beispiel",
+      title: "Kinetakt-Beispiele",
+      tagline: "Python · Simulator",
+      intro: "Kurze Programme zum Lesen und Verändern. Jedes zeigt eine Maschine, den Ablauf in Python und eine Stelle, an der Sie etwas ändern können.",
+      gekuerzt: "Der Code ist auf den Ablauf gekürzt. Die Bilder stammen aus dem Simulator.",
+      simulation: "Simulation",
+      passiert: "Was passiert hier?",
+      aendern: "Ändern Sie das",
+      liste: [
+        {
+          id: "greifen-und-ablegen",
+          titel: "Greifen und Ablegen",
+          satz: "Ein XYZ-Portal holt ein Teil und legt es an einem anderen Platz ab.",
+          code: `plan = Seq(
+    Move(portal, to=pick.point(0, 0, 0.02)),            # über das Teil
+    Move(portal, to=pick.point(0, 0, 0), narrow=near),  # langsam hinunter
+    Emit(gripper.close), Wait(gripper.closed),          # greifen
+    Move(portal, to=pick.point(0, 0, 0.02)),            # wieder hoch
+    Move(portal, to=put.point(0, 0, 0.02)),             # zum Ablageplatz
+    Move(portal, to=put.point(0, 0, 0), narrow=near),   # langsam hinunter
+    Emit(gripper.close, high=False), Wait(gripper.opened),
+    Move(portal, to=put.point(0, 0, 0.02)),             # wieder hoch
+)
+await cell.run(plan)`,
+          passiert: "Der ganze Ablauf geht als ein Plan an die Steuerung und läuft dort in Echtzeit. Das Portal fährt erst los, wenn der Greifer meldet, dass er zu ist.",
+          aendern: "Verschieben Sie den Ablageplatz. Sie ändern nur seine Koordinaten, der Ablauf bleibt gleich.",
+          aendernCode: `put = Frame(at=(0.15, 0.12, 0.01))  # vorher
+put = Frame(at=(0.22, 0.06, 0.01))  # nachher`,
+          alt: "XYZ-Portal im Simulator: Der Greifer hält ein rotes Teil über einem hellen Tisch.",
+        },
+        {
+          id: "foerderband-mit-kamera",
+          titel: "Förderband mit Kamera",
+          satz: "Ein Band bringt Teile, eine Kamera meldet ihre Lage, das Portal setzt sie in die Fächer einer Ablage.",
+          code: `fetch = Seq(Emit(belt.run), Wait(belt.seen), Emit(belt.run, high=False))
+pick = Seq(
+    Move(portal, to=belt.found.point(0, 0, 0.03)),            # über das Teil
+    Move(portal, to=belt.found.point(0, 0, 0), narrow=near),  # langsam hinunter
+    Emit(gripper.close), Wait(gripper.closed),                # greifen
+    Move(portal, to=belt.found.point(0, 0, 0.03)),            # wieder hoch
+)
+# put: ablegen wie in Beispiel 1, Ziel ist ein Fach
+await cell.run(Seq(pick, Par(put, fetch)))`,
+          passiert: "Das Band läuft, bis die Kamera ein Teil sieht. Das Portal greift dort, wo die Kamera es gefunden hat, auch wenn es nicht genau in der Bandmitte ankommt. Während das Portal ablegt, holt das Band schon das nächste Teil.",
+          aendern: "Verschieben Sie die Ablage. Die drei Fächer hängen an ihr und wandern mit.",
+          aendernCode: `tray = Frame(at=(0.2, 0.14, 0.01))  # vorher
+tray = Frame(at=(0.2, 0.11, 0.01))  # nachher`,
+          alt: "XYZ-Portal im Simulator neben einem Förderband mit roten Teilen, daneben eine Ablage.",
+        },
+        {
+          id: "maschine-beladen",
+          titel: "Maschine beladen",
+          satz: "Das Portal holt Teile aus einem Magazin, legt sie in eine Fräsmaschine ein und bringt sie an ihren Platz zurück.",
+          code: `plan = Seq(
+    Par(at(magazine, x, y, grip(True)), door(True)),  # Teil holen, Tür öffnen
+    at(in_vise, 0, 0, vise(True), grip(False)),       # spannen, dann loslassen
+    machining(),                                      # Tür zu, bearbeiten, Tür auf
+    at(in_vise, 0, 0, grip(True), vise(False)),       # greifen, dann lösen
+    at(magazine, x, y, grip(False)),                  # zurück auf seinen Platz
+)
+await cell.run(plan)`,
+          passiert: "Sie geben vor, wo die Teile liegen, die Bahn rechnet die Steuerung. Greifer, Schraubstock und Tür melden sich jeweils zurück, bevor es weitergeht. Bleibt eine Meldung aus, hält das Portal an, hält das Teil fest und sagt, was fehlt, zum Beispiel dass der Schraubstock nicht gespannt hat.",
+          aendern: "Vergrößern Sie das Magazin. Die Plätze sind ein Raster aus Spalten, Reihen und Abstand, der Ablauf bleibt gleich.",
+          aendernCode: `COLUMNS, ROWS, PITCH = 2, 2, 0.04  # vorher: vier Teile
+COLUMNS, ROWS, PITCH = 3, 2, 0.04  # nachher: sechs Teile`,
+          alt: "XYZ-Portal im Simulator: links ein Magazin mit roten Teilen, rechts eine Fräsmaschine mit offener Tür.",
+        },
+        {
+          id: "nagelbrett",
+          titel: "Brett nageln und Fehler erkennen",
+          satz: "Das Portal setzt sechs Nägel in ein Brett, bemerkt, wenn einer fehlt, und arbeitet mit den übrigen weiter.",
+          code: `def nail(x, y):
+    return Seq(
+        Move(portal, to=board.point(x, y, CLEAR)),            # über die Stelle
+        Move(portal, to=board.point(x, y, ON), narrow=NEAR),  # langsam aufsetzen
+        Emit(nailer.fire),                                    # auslösen
+        Expect(nailer.nail_set, timeout=1.0,                  # max. 1 s warten
+               otherwise="the nailer reported no nail"),
+        Emit(nailer.fire, high=False),
+        Move(portal, to=board.point(x, y, CLEAR)),            # wieder hoch
+    )
+
+for number, (x, y) in enumerate(NAILS, start=1):
+    try:
+        await cell.run(nail(x, y))
+    except PlanFailed as failed:
+        if not isinstance(failed.step, Expect):
+            raise                                             # sonst abbrechen
+        missing.append(number)                                # Stelle merken
+        await cell.run(withdraw(x, y))                        # abheben`,
+          passiert: "Nach jedem Schuss wartet der Ablauf auf die Meldung, dass der Nagel sitzt. Bleibt sie aus, merkt sich das Portal die Stelle, hebt ab und setzt die übrigen Nägel. Am Ende hält es an und nennt die fehlenden. Auf dieselbe Stelle schießt es nicht noch einmal, denn dort könnte schon ein Nagel stecken.",
+          aendern: "Setzen Sie nur die vier Ecken. Sie ändern die Liste der Stellen, die Fehlererkennung bleibt gleich.",
+          aendernCode: `NAILS = [(0.02, 0.02), (0.08, 0.02), (0.14, 0.02),
+         (0.14, 0.08), (0.08, 0.08), (0.02, 0.08)]  # vorher
+NAILS = [(0.02, 0.02), (0.14, 0.02),
+         (0.14, 0.08), (0.02, 0.08)]                # nachher`,
+          alt: "XYZ-Portal im Simulator über einem Holzbrett: Fünf Nägel sitzen, der dritte fehlt.",
+        },
+      ],
+      schlussH: "Selbst Kinetakt-Programme schreiben",
+      schluss: "Im Playground schreiben und simulieren Sie Kinetakt-Programme im Browser, ohne Installation. Den Zugangslink erhalten Sie per E-Mail.",
+      playgroundKnopf: "Zum Playground",
     },
     cookieConsent: {
       title: "Cookie-Einstellungen",

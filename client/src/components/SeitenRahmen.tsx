@@ -209,6 +209,11 @@ function SeitenFuss() {
                 </Link>
               </li>
               <li>
+                <Link href="/kinetakt/beispiele" className={link}>
+                  {t.beispiele.kurz}
+                </Link>
+              </li>
+              <li>
                 <Link href="/kinetakt/playground" className={link}>
                   {t.playground.title}
                 </Link>

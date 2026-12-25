@@ -125,6 +125,13 @@ export default function KinetaktCnc() {
             );
           })}
         </div>
+        <Link
+          href="/kinetakt/cnc/anleitung"
+          className={`${KNOPF_SEKUNDAER} mt-6`}
+        >
+          {t.cncAnleitung.verweis}
+          <ArrowRight className="h-4 w-4" />
+        </Link>
       </Abschnitt>
 
       {/* ------------------------------------------------ Stärken */}

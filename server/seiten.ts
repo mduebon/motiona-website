@@ -42,10 +42,20 @@ const OEFFENTLICH: Record<string, Meta | null> = {
     description:
       "Kinetakt beschreibt Bewegung als Beziehung zwischen Objekten. Demos, Playground im Browser, Dokumentation und Bezug der Steuerung.",
   },
+  "/kinetakt/beispiele": {
+    title: `Kinetakt-Beispiele in Python — ${FIRMA}`,
+    description:
+      "Kurze Kinetakt-Programme in Python: Greifen und Ablegen, Förderband mit Kamera, Maschine beladen, Nagelbrett mit Fehlererkennung. Mit Code, Erklärung und Bildern aus dem Simulator.",
+  },
   "/kinetakt/cnc": {
     title: `Kinetakt CNC — G-Code mit Kinetakt — ${FIRMA}`,
     description:
       "Kinetakt CNC: Grundpaket für einfache CNC-Maschinen mit G-Code auf drei Achsen oder einem Portal. Bedienseite mit Programm, Nullpunkten, Antasten, Diagnose und Simulator.",
+  },
+  "/kinetakt/cnc/anleitung": {
+    title: `Ihr G-Code auf Ihrer Anlage — Kinetakt CNC — ${FIRMA}`,
+    description:
+      "Von der G-Code-Datei zum fertigen Teil: welche Anlagen es gibt (Portal, Zwillingsportal, Portal mit Förderband) und wie Sie Ihr Programm in fünf Schritten fahren.",
   },
   "/kinetakt/playground": {
     title: `Kinetakt Playground — ${FIRMA}`,

@@ -15,7 +15,9 @@ import About from "./pages/About";
 import Videos from "./pages/Videos";
 import Playground from "./pages/Playground";
 import Motiona from "./pages/Motiona";
+import KinetaktBeispiele from "./pages/KinetaktBeispiele";
 import KinetaktCnc from "./pages/KinetaktCnc";
+import KinetaktCncAnleitung from "./pages/KinetaktCncAnleitung";
 import Cra from "./pages/Cra";
 import { KINETIK_BASIS } from "./pages/kinetik/seiten";
 import Uebersicht from "./pages/kinetik/Uebersicht";
@@ -35,7 +37,12 @@ function Router() {
       <Route path={"/videos"} component={Videos} />
       <Route path={"/kinetakt"} component={Motiona} />
       <Route path={"/kinetakt/playground"} component={Playground} />
+      <Route path={"/kinetakt/beispiele"} component={KinetaktBeispiele} />
       <Route path={"/kinetakt/cnc"} component={KinetaktCnc} />
+      <Route
+        path={"/kinetakt/cnc/anleitung"}
+        component={KinetaktCncAnleitung}
+      />
       <Route path={"/cyber-resilience-act"} component={Cra} />
 
       {/*
