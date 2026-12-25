@@ -1,7 +1,7 @@
 /**
  * Kinetakt-Beispiele für Programmierer.
  *
- * Jedes Beispiel gleich aufgebaut: Bild aus dem Simulator, ein Satz, was die
+ * Jedes Beispiel gleich aufgebaut: gerendertes Bild der Anlage, ein Satz, was die
  * Maschine tut, der Ablauf in Python, „Was passiert hier?", „Ändern Sie das".
  * Texte und Code stehen in translations.ts (t.beispiele), die Bilder unter
  * /images/kinetakt-beispiele/<id>.webp.
@@ -42,7 +42,7 @@ export default function KinetaktBeispiele() {
           <Kopf
             label={`${s.beispiel} ${i + 1}`}
             title={b.titel}
-            description={`${b.satz} (${s.simulation})`}
+            description={b.satz}
           />
           <div className="grid items-start gap-8 lg:grid-cols-12">
             <figure className="overflow-hidden rounded-2xl border border-foreground bg-foreground lg:col-span-5">
@@ -56,7 +56,7 @@ export default function KinetaktBeispiele() {
                 decoding="async"
               />
               <figcaption className="px-6 py-3 text-[13px] leading-5 text-background/80">
-                {s.simulation}
+                {s.bildtext}
               </figcaption>
             </figure>
             <pre className={`${CODE} lg:col-span-7`}>
