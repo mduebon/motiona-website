@@ -877,6 +877,112 @@ await cell.run(cycle)`,
       cncLink: "About Kinetakt CNC",
       verweis: "Guide: your G-code on your machine",
     },
+    // Example page for programmers, see the note in the German part.
+    beispiele: {
+      kurz: "Examples",
+      beispiel: "Example",
+      title: "Kinetakt examples",
+      tagline: "Python · Simulator",
+      intro: "Short programs to read and change. Each shows a machine, its sequence in Python and one place where you can change something.",
+      gekuerzt: "The code is shortened to the sequence. The pictures come from the simulator.",
+      simulation: "Simulation",
+      passiert: "What happens here?",
+      aendern: "Change this",
+      liste: [
+        {
+          id: "greifen-und-ablegen",
+          titel: "Pick and place",
+          satz: "An XYZ gantry picks up a part and puts it down at another place.",
+          code: `plan = Seq(
+    Move(portal, to=pick.point(0, 0, 0.02)),            # above the part
+    Move(portal, to=pick.point(0, 0, 0), narrow=near),  # slowly down
+    Emit(gripper.close), Wait(gripper.closed),          # grip
+    Move(portal, to=pick.point(0, 0, 0.02)),            # up again
+    Move(portal, to=put.point(0, 0, 0.02)),             # to the put place
+    Move(portal, to=put.point(0, 0, 0), narrow=near),   # slowly down
+    Emit(gripper.close, high=False), Wait(gripper.opened),
+    Move(portal, to=put.point(0, 0, 0.02)),             # up again
+)
+await cell.run(plan)`,
+          passiert: "The whole sequence goes to the controller as one plan and runs there in real time. The gantry only sets off once the gripper reports that it is closed.",
+          aendern: "Move the put place. You only change its coordinates, the sequence stays the same.",
+          aendernCode: `put = Frame(at=(0.15, 0.12, 0.01))  # before
+put = Frame(at=(0.22, 0.06, 0.01))  # after`,
+          alt: "XYZ gantry in the simulator: the gripper holds a red part above a light table.",
+        },
+        {
+          id: "foerderband-mit-kamera",
+          titel: "Conveyor with camera",
+          satz: "A belt brings parts, a camera reports where they are, the gantry puts them into the slots of a tray.",
+          code: `fetch = Seq(Emit(belt.run), Wait(belt.seen), Emit(belt.run, high=False))
+pick = Seq(
+    Move(portal, to=belt.found.point(0, 0, 0.03)),            # above the part
+    Move(portal, to=belt.found.point(0, 0, 0), narrow=near),  # slowly down
+    Emit(gripper.close), Wait(gripper.closed),                # grip
+    Move(portal, to=belt.found.point(0, 0, 0.03)),            # up again
+)
+# put: put down as in example 1, the target is a slot
+await cell.run(Seq(pick, Par(put, fetch)))`,
+          passiert: "The belt runs until the camera sees a part. The gantry grips where the camera found it, even if it arrives slightly off-centre on the belt. While the gantry puts the part down, the belt already fetches the next one.",
+          aendern: "Move the tray. Its three slots are attached to it and move along.",
+          aendernCode: `tray = Frame(at=(0.2, 0.14, 0.01))  # before
+tray = Frame(at=(0.2, 0.11, 0.01))  # after`,
+          alt: "XYZ gantry in the simulator next to a conveyor belt with red parts, a tray beside it.",
+        },
+        {
+          id: "maschine-beladen",
+          titel: "Load a machine",
+          satz: "The gantry takes parts from a magazine, puts them into a milling machine and returns them to their place.",
+          code: `plan = Seq(
+    Par(at(magazine, x, y, grip(True)), door(True)),  # fetch the part, open the door
+    at(in_vise, 0, 0, vise(True), grip(False)),       # clamp, then let go
+    machining(),                                      # door shut, machine, open
+    at(in_vise, 0, 0, grip(True), vise(False)),       # grip, then release
+    at(magazine, x, y, grip(False)),                  # back to its place
+)
+await cell.run(plan)`,
+          passiert: "You state where the parts lie, the controller works out the path. Gripper, vise and door each report back before the sequence goes on. If a report stays away, the gantry stops, holds the part and says what is missing, for example that the vise did not clamp.",
+          aendern: "Enlarge the magazine. The places are a grid of columns, rows and pitch, the sequence stays the same.",
+          aendernCode: `COLUMNS, ROWS, PITCH = 2, 2, 0.04  # before: four parts
+COLUMNS, ROWS, PITCH = 3, 2, 0.04  # after: six parts`,
+          alt: "XYZ gantry in the simulator: on the left a magazine with red parts, on the right a milling machine with its door open.",
+        },
+        {
+          id: "nagelbrett",
+          titel: "Nail a board and detect errors",
+          satz: "The gantry sets six nails into a board, notices when one is missing and carries on with the others.",
+          code: `def nail(x, y):
+    return Seq(
+        Move(portal, to=board.point(x, y, CLEAR)),            # above the place
+        Move(portal, to=board.point(x, y, ON), narrow=NEAR),  # slowly down
+        Emit(nailer.fire),                                    # fire
+        Expect(nailer.nail_set, timeout=1.0,                  # max. 1 s wait
+               otherwise="the nailer reported no nail"),
+        Emit(nailer.fire, high=False),
+        Move(portal, to=board.point(x, y, CLEAR)),            # up again
+    )
+
+for number, (x, y) in enumerate(NAILS, start=1):
+    try:
+        await cell.run(nail(x, y))
+    except PlanFailed as failed:
+        if not isinstance(failed.step, Expect):
+            raise                                             # otherwise stop
+        missing.append(number)                                # note the place
+        await cell.run(withdraw(x, y))                        # lift off`,
+          passiert: "After each shot the sequence waits for the report that the nail is set. If it stays away, the gantry notes the place, lifts off and sets the remaining nails. At the end it stops and names the missing ones. It does not fire twice at the same place, because a nail may already be there.",
+          aendern: "Set only the four corners. You change the list of places, error detection stays the same.",
+          aendernCode: `NAILS = [(0.02, 0.02), (0.08, 0.02), (0.14, 0.02),
+         (0.14, 0.08), (0.08, 0.08), (0.02, 0.08)]  # before
+NAILS = [(0.02, 0.02), (0.14, 0.02),
+         (0.14, 0.08), (0.02, 0.08)]                # after`,
+          alt: "XYZ gantry in the simulator above a wooden board: five nails are set, the third is missing.",
+        },
+      ],
+      schlussH: "Write Kinetakt programs yourself",
+      schluss: "In the Playground you write and simulate Kinetakt programs in the browser, without installation. You receive the access link by email.",
+      playgroundKnopf: "To the Playground",
+    },
     cookieConsent: {
       title: "Cookie Settings",
       description:
@@ -1762,6 +1868,116 @@ await cell.run(cycle)`,
       probierenKnopf: "Im Browser ausprobieren",
       cncLink: "Mehr zu Kinetakt CNC",
       verweis: "Anleitung: Ihr G-Code auf Ihrer Anlage",
+    },
+    // Beispielseite für Programmierer (/kinetakt/beispiele). Der Code ist
+    // gekürzt aus MotionA, applications/kinetakt_quickstart
+    // (pick_and_place.py, pick_and_place_conveyor.py, load_machine.py,
+    // nail_board.py). Nur die Kommentare
+    // werden übersetzt. Bilder: Aufnahmen aus dem Simulator.
+    beispiele: {
+      kurz: "Beispiele",
+      beispiel: "Beispiel",
+      title: "Kinetakt-Beispiele",
+      tagline: "Python · Simulator",
+      intro: "Kurze Programme zum Lesen und Verändern. Jedes zeigt eine Maschine, den Ablauf in Python und eine Stelle, an der Sie etwas ändern können.",
+      gekuerzt: "Der Code ist auf den Ablauf gekürzt. Die Bilder stammen aus dem Simulator.",
+      simulation: "Simulation",
+      passiert: "Was passiert hier?",
+      aendern: "Ändern Sie das",
+      liste: [
+        {
+          id: "greifen-und-ablegen",
+          titel: "Greifen und Ablegen",
+          satz: "Ein XYZ-Portal holt ein Teil und legt es an einem anderen Platz ab.",
+          code: `plan = Seq(
+    Move(portal, to=pick.point(0, 0, 0.02)),            # über das Teil
+    Move(portal, to=pick.point(0, 0, 0), narrow=near),  # langsam hinunter
+    Emit(gripper.close), Wait(gripper.closed),          # greifen
+    Move(portal, to=pick.point(0, 0, 0.02)),            # wieder hoch
+    Move(portal, to=put.point(0, 0, 0.02)),             # zum Ablageplatz
+    Move(portal, to=put.point(0, 0, 0), narrow=near),   # langsam hinunter
+    Emit(gripper.close, high=False), Wait(gripper.opened),
+    Move(portal, to=put.point(0, 0, 0.02)),             # wieder hoch
+)
+await cell.run(plan)`,
+          passiert: "Der ganze Ablauf geht als ein Plan an die Steuerung und läuft dort in Echtzeit. Das Portal fährt erst los, wenn der Greifer meldet, dass er zu ist.",
+          aendern: "Verschieben Sie den Ablageplatz. Sie ändern nur seine Koordinaten, der Ablauf bleibt gleich.",
+          aendernCode: `put = Frame(at=(0.15, 0.12, 0.01))  # vorher
+put = Frame(at=(0.22, 0.06, 0.01))  # nachher`,
+          alt: "XYZ-Portal im Simulator: Der Greifer hält ein rotes Teil über einem hellen Tisch.",
+        },
+        {
+          id: "foerderband-mit-kamera",
+          titel: "Förderband mit Kamera",
+          satz: "Ein Band bringt Teile, eine Kamera meldet ihre Lage, das Portal setzt sie in die Fächer einer Ablage.",
+          code: `fetch = Seq(Emit(belt.run), Wait(belt.seen), Emit(belt.run, high=False))
+pick = Seq(
+    Move(portal, to=belt.found.point(0, 0, 0.03)),            # über das Teil
+    Move(portal, to=belt.found.point(0, 0, 0), narrow=near),  # langsam hinunter
+    Emit(gripper.close), Wait(gripper.closed),                # greifen
+    Move(portal, to=belt.found.point(0, 0, 0.03)),            # wieder hoch
+)
+# put: ablegen wie in Beispiel 1, Ziel ist ein Fach
+await cell.run(Seq(pick, Par(put, fetch)))`,
+          passiert: "Das Band läuft, bis die Kamera ein Teil sieht. Das Portal greift dort, wo die Kamera es gefunden hat, auch wenn es nicht genau in der Bandmitte ankommt. Während das Portal ablegt, holt das Band schon das nächste Teil.",
+          aendern: "Verschieben Sie die Ablage. Die drei Fächer hängen an ihr und wandern mit.",
+          aendernCode: `tray = Frame(at=(0.2, 0.14, 0.01))  # vorher
+tray = Frame(at=(0.2, 0.11, 0.01))  # nachher`,
+          alt: "XYZ-Portal im Simulator neben einem Förderband mit roten Teilen, daneben eine Ablage.",
+        },
+        {
+          id: "maschine-beladen",
+          titel: "Maschine beladen",
+          satz: "Das Portal holt Teile aus einem Magazin, legt sie in eine Fräsmaschine ein und bringt sie an ihren Platz zurück.",
+          code: `plan = Seq(
+    Par(at(magazine, x, y, grip(True)), door(True)),  # Teil holen, Tür öffnen
+    at(in_vise, 0, 0, vise(True), grip(False)),       # spannen, dann loslassen
+    machining(),                                      # Tür zu, bearbeiten, Tür auf
+    at(in_vise, 0, 0, grip(True), vise(False)),       # greifen, dann lösen
+    at(magazine, x, y, grip(False)),                  # zurück auf seinen Platz
+)
+await cell.run(plan)`,
+          passiert: "Sie geben vor, wo die Teile liegen, die Bahn rechnet die Steuerung. Greifer, Schraubstock und Tür melden sich jeweils zurück, bevor es weitergeht. Bleibt eine Meldung aus, hält das Portal an, hält das Teil fest und sagt, was fehlt, zum Beispiel dass der Schraubstock nicht gespannt hat.",
+          aendern: "Vergrößern Sie das Magazin. Die Plätze sind ein Raster aus Spalten, Reihen und Abstand, der Ablauf bleibt gleich.",
+          aendernCode: `COLUMNS, ROWS, PITCH = 2, 2, 0.04  # vorher: vier Teile
+COLUMNS, ROWS, PITCH = 3, 2, 0.04  # nachher: sechs Teile`,
+          alt: "XYZ-Portal im Simulator: links ein Magazin mit roten Teilen, rechts eine Fräsmaschine mit offener Tür.",
+        },
+        {
+          id: "nagelbrett",
+          titel: "Brett nageln und Fehler erkennen",
+          satz: "Das Portal setzt sechs Nägel in ein Brett, bemerkt, wenn einer fehlt, und arbeitet mit den übrigen weiter.",
+          code: `def nail(x, y):
+    return Seq(
+        Move(portal, to=board.point(x, y, CLEAR)),            # über die Stelle
+        Move(portal, to=board.point(x, y, ON), narrow=NEAR),  # langsam aufsetzen
+        Emit(nailer.fire),                                    # auslösen
+        Expect(nailer.nail_set, timeout=1.0,                  # max. 1 s warten
+               otherwise="the nailer reported no nail"),
+        Emit(nailer.fire, high=False),
+        Move(portal, to=board.point(x, y, CLEAR)),            # wieder hoch
+    )
+
+for number, (x, y) in enumerate(NAILS, start=1):
+    try:
+        await cell.run(nail(x, y))
+    except PlanFailed as failed:
+        if not isinstance(failed.step, Expect):
+            raise                                             # sonst abbrechen
+        missing.append(number)                                # Stelle merken
+        await cell.run(withdraw(x, y))                        # abheben`,
+          passiert: "Nach jedem Schuss wartet der Ablauf auf die Meldung, dass der Nagel sitzt. Bleibt sie aus, merkt sich das Portal die Stelle, hebt ab und setzt die übrigen Nägel. Am Ende hält es an und nennt die fehlenden. Auf dieselbe Stelle schießt es nicht noch einmal, denn dort könnte schon ein Nagel stecken.",
+          aendern: "Setzen Sie nur die vier Ecken. Sie ändern die Liste der Stellen, die Fehlererkennung bleibt gleich.",
+          aendernCode: `NAILS = [(0.02, 0.02), (0.08, 0.02), (0.14, 0.02),
+         (0.14, 0.08), (0.08, 0.08), (0.02, 0.08)]  # vorher
+NAILS = [(0.02, 0.02), (0.14, 0.02),
+         (0.14, 0.08), (0.02, 0.08)]                # nachher`,
+          alt: "XYZ-Portal im Simulator über einem Holzbrett: Fünf Nägel sitzen, der dritte fehlt.",
+        },
+      ],
+      schlussH: "Selbst Kinetakt-Programme schreiben",
+      schluss: "Im Playground schreiben und simulieren Sie Kinetakt-Programme im Browser, ohne Installation. Den Zugangslink erhalten Sie per E-Mail.",
+      playgroundKnopf: "Zum Playground",
     },
     cookieConsent: {
       title: "Cookie-Einstellungen",
