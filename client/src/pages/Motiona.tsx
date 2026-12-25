@@ -1,7 +1,8 @@
 /**
  * Kinetakt — Landingpage des Produkts.
  *
- * Bündelt, was zu Kinetakt gehört: Kernsatz und Rollenklärung, Demos,
+ * Bündelt, was zu Kinetakt gehört: Kernsatz und Rollenklärung, der Einstieg
+ * in Kinetakt CNC oder Kinetakt Automation (zwei Kacheln), Demos,
  * Playground, Doku, API, Bezug, Förderung. Die bisherige Doku-Seite
  * motiona.duebon-engineering.de soll hier aufgehen und später hierher
  * weiterleiten.
@@ -148,6 +149,60 @@ export default function Motiona() {
           </div>
         </div>
       </section>
+
+      {/* ------------------------------------------------ Einstieg: CNC oder Automation */}
+      <Abschnitt id="einstieg">
+        <Kopf label={s.wahlLabel} title={s.wahlH} description={s.wahlText} />
+        <div className="grid gap-6 md:grid-cols-2">
+          {[
+            {
+              ...s.wahlCnc,
+              bild: "/images/kinetakt-cnc/bedienseite.webp",
+              titel: t.cnc.title,
+              mehr: "/kinetakt/cnc",
+              quickstart: "/kinetakt/cnc/anleitung",
+              quickstartName: t.cncAnleitung.kurz,
+            },
+            {
+              ...s.wahlAutomation,
+              bild: "/images/kinetakt-beispiele/maschine-beladen.webp",
+              titel: t.automation.title,
+              mehr: "/kinetakt/automation",
+              quickstart: "/kinetakt/beispiele",
+              quickstartName: t.beispiele.kurz,
+            },
+          ].map(wahl => (
+            <article
+              key={wahl.mehr}
+              className={`${KARTE} flex flex-col overflow-hidden bg-card`}
+            >
+              <img
+                src={wahl.bild}
+                alt={wahl.alt}
+                className="aspect-[16/10] w-full border-b border-border object-cover"
+                loading="lazy"
+                decoding="async"
+              />
+              <div className="flex grow flex-col items-start gap-3 p-6">
+                <h3 className="text-2xl">{wahl.titel}</h3>
+                <p className="text-lg font-medium leading-7">{wahl.satz}</p>
+                <p className="text-[15px] leading-6 text-muted-foreground">
+                  {wahl.text}
+                </p>
+                <div className="mt-auto flex flex-wrap gap-4 pt-3">
+                  <Link href={wahl.mehr} className={KNOPF_PRIMAER}>
+                    {wahl.link}
+                    <ArrowRight className="h-4 w-4" />
+                  </Link>
+                  <Link href={wahl.quickstart} className={KNOPF_SEKUNDAER}>
+                    {wahl.quickstartName}
+                  </Link>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </Abschnitt>
 
       {/* ------------------------------------------------ So sieht ein Programm aus */}
       <Abschnitt weiss>
@@ -392,25 +447,6 @@ export default function Motiona() {
           </div>
         </div>
       </section>
-
-      {/* ------------------------------------------------ Kinetakt CNC */}
-      <Abschnitt id="cnc" weiss>
-        <div className="flex flex-col items-start gap-6 md:flex-row md:items-end md:justify-between">
-          <div className="flex max-w-2xl flex-col gap-2">
-            <div className="section-label">{t.cnc.title}</div>
-            <h2 className="text-[26px] leading-8 md:text-[34px] md:leading-[42px]">
-              {t.cnc.teaserH}
-            </h2>
-            <p className="mt-1 text-[15px] leading-6 text-muted-foreground">
-              {t.cnc.teaserText}
-            </p>
-          </div>
-          <Link href="/kinetakt/cnc" className={`${KNOPF_SEKUNDAER} shrink-0`}>
-            {t.cnc.teaserLink}
-            <ArrowRight className="h-4 w-4" />
-          </Link>
-        </div>
-      </Abschnitt>
 
       {/* ------------------------------------------------ Bezug */}
       <Abschnitt>

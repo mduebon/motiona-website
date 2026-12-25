@@ -15,6 +15,7 @@ import About from "./pages/About";
 import Videos from "./pages/Videos";
 import Playground from "./pages/Playground";
 import Motiona from "./pages/Motiona";
+import KinetaktAutomation from "./pages/KinetaktAutomation";
 import KinetaktBeispiele from "./pages/KinetaktBeispiele";
 import KinetaktCnc from "./pages/KinetaktCnc";
 import KinetaktCncAnleitung from "./pages/KinetaktCncAnleitung";
@@ -37,6 +38,7 @@ function Router() {
       <Route path={"/videos"} component={Videos} />
       <Route path={"/kinetakt"} component={Motiona} />
       <Route path={"/kinetakt/playground"} component={Playground} />
+      <Route path={"/kinetakt/automation"} component={KinetaktAutomation} />
       <Route path={"/kinetakt/beispiele"} component={KinetaktBeispiele} />
       <Route path={"/kinetakt/cnc"} component={KinetaktCnc} />
       <Route

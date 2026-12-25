@@ -42,8 +42,13 @@ const OEFFENTLICH: Record<string, Meta | null> = {
     description:
       "Kinetakt beschreibt Bewegung als Beziehung zwischen Objekten. Demos, Playground im Browser, Dokumentation und Bezug der Steuerung.",
   },
+  "/kinetakt/automation": {
+    title: `Kinetakt Automation — Teile greifen, bestücken, Maschinen beladen — ${FIRMA}`,
+    description:
+      "Kinetakt Automation bewegt Teile ohne G-Code: greifen und ablegen, vom Förderband nehmen, Maschinen beladen, montieren. Mit Quickstart in Python, Simulator und Videos.",
+  },
   "/kinetakt/beispiele": {
-    title: `Kinetakt-Beispiele in Python — ${FIRMA}`,
+    title: `Quickstart Automation — Kinetakt-Beispiele in Python — ${FIRMA}`,
     description:
       "Kurze Kinetakt-Programme in Python: Greifen und Ablegen, Förderband mit Kamera, Maschine beladen, Nagelbrett mit Fehlererkennung. Mit Code, Erklärung und Bildern der Anlage.",
   },
@@ -53,7 +58,7 @@ const OEFFENTLICH: Record<string, Meta | null> = {
       "Kinetakt CNC: Grundpaket für einfache CNC-Maschinen mit G-Code auf drei Achsen oder einem Portal. Bedienseite mit Programm, Nullpunkten, Antasten, Diagnose und Simulator.",
   },
   "/kinetakt/cnc/anleitung": {
-    title: `Ihr G-Code auf Ihrer Anlage — Kinetakt CNC — ${FIRMA}`,
+    title: `Quickstart CNC — Ihr G-Code auf Ihrer Anlage — ${FIRMA}`,
     description:
       "Von der G-Code-Datei zum fertigen Teil: welche Anlagen es gibt (Portal, Zwillingsportal, Portal mit Förderband) und wie Sie Ihr Programm in fünf Schritten fahren.",
   },

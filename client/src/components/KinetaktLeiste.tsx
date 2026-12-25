@@ -1,7 +1,8 @@
 /**
  * Unterleiste des Kinetakt-Bereichs: steht direkt unter dem Kopf auf jeder
- * Seite unter /kinetakt und verbindet Übersicht, Beispiele, Playground,
- * CNC und die G-Code-Anleitung.
+ * Seite unter /kinetakt und verbindet Übersicht, Automation, CNC und
+ * Playground. Die Quickstarts gehören zu ihrem Produkt: Auf ihnen bleibt
+ * dessen Eintrag hervorgehoben.
  *
  * Die Dokumentation liegt auf dem Playground-Host (DOKU) und steht als
  * externer Link am Ende, mit Pfeil wie der Systemplaner im Hauptmenü.
@@ -36,21 +37,25 @@ export function KinetaktZeichen({ className = "h-5 w-5" }: { className?: string 
 
 export const KINETAKT_SEITEN = [
   "/kinetakt",
-  "/kinetakt/beispiele",
-  "/kinetakt/playground",
+  "/kinetakt/automation",
   "/kinetakt/cnc",
-  "/kinetakt/cnc/anleitung",
+  "/kinetakt/playground",
 ] as const;
+
+/** Unterseiten ohne eigenen Eintrag und der Eintrag, zu dem sie gehören. */
+const GEHOERT_ZU: Record<string, string> = {
+  "/kinetakt/beispiele": "/kinetakt/automation",
+  "/kinetakt/cnc/anleitung": "/kinetakt/cnc",
+};
 
 export default function KinetaktLeiste() {
   const { t } = useLanguage();
   const [ort] = useLocation();
   const namen = [
     t.motiona.uebersicht,
-    t.beispiele.kurz,
-    t.playground.title,
+    t.automation.kurz,
     t.cnc.kurz,
-    t.cncAnleitung.kurz,
+    t.playground.title,
   ];
 
   return (
@@ -64,12 +69,12 @@ export default function KinetaktLeiste() {
           {t.motiona.title}
         </span>
         {KINETAKT_SEITEN.map((href, i) => {
-          const aktiv = ort === href;
+          const aktiv = (GEHOERT_ZU[ort] ?? ort) === href;
           return (
             <Link
               key={href}
               href={href}
-              aria-current={aktiv ? "page" : undefined}
+              aria-current={ort === href ? "page" : aktiv ? "true" : undefined}
               className={`flex min-h-11 shrink-0 items-center border-b-2 text-sm font-semibold transition-colors duration-150 ${aktiv ? "border-primary text-primary" : "border-transparent text-muted-foreground hover:text-primary"}`}
             >
               {namen[i]}
