@@ -25,6 +25,57 @@ export const translations = {
       url: "https://systems.duebon-engineering.de/",
       label: "System Planner",
       hinweis: "System Planner (German)",
+      // Textlinks auf einzelne Seiten: Google bewertet jede Seite für sich
+      links: {
+        start: {
+          text: "Go straight to (German):",
+          ziele: [
+            { pfad: "konfigurator", label: "Linear axis configurator" },
+            {
+              pfad: "linearachse-mit-motor-und-steuerung",
+              label: "Linear axis with motor and controller",
+            },
+            { pfad: "anwendungen", label: "Machine designs at a glance" },
+          ],
+        },
+        bauformen: {
+          text: "Plan the matching mechanics in the System Planner (German):",
+          ziele: [
+            { pfad: "anwendungen/linienportal", label: "Line gantry" },
+            { pfad: "anwendungen/flaechenportal", label: "Area gantry" },
+            { pfad: "anwendungen/raumportal", label: "3-axis gantry" },
+            { pfad: "anwendungen/kreuztisch", label: "XY table" },
+            { pfad: "anwendungen/roboter", label: "Robots" },
+          ],
+        },
+        cnc: {
+          text: "Still need the mechanics? In the System Planner (German):",
+          ziele: [
+            { pfad: "anwendungen/raumportal", label: "3-axis gantry" },
+            {
+              pfad: "vergleich/kreuztisch-oder-flaechenportal",
+              label: "XY table or area gantry?",
+            },
+            {
+              pfad: "steuerungssoftware",
+              label: "Control software for gantries",
+            },
+          ],
+        },
+        beispiele: {
+          text: "The mechanics to go with it, in the System Planner (German):",
+          ziele: [
+            {
+              pfad: "anwendungen/pick-and-place-portal",
+              label: "Pick-and-place gantry",
+            },
+            {
+              pfad: "vergleich/portal-oder-roboter",
+              label: "Gantry or robot?",
+            },
+          ],
+        },
+      },
     },
     // Header
     header: {
@@ -1010,6 +1061,59 @@ NAILS = [(0.02, 0.02), (0.14, 0.02),
       url: "https://systems.duebon-engineering.de/",
       label: "Systemplaner",
       hinweis: "Systemplaner",
+      links: {
+        start: {
+          text: "Direkt zu:",
+          ziele: [
+            { pfad: "konfigurator", label: "Linearachsen-Konfigurator" },
+            {
+              pfad: "linearachse-mit-motor-und-steuerung",
+              label: "Linearachse mit Motor und Steuerung",
+            },
+            { pfad: "anwendungen", label: "Bauformen im Überblick" },
+          ],
+        },
+        bauformen: {
+          text: "Die passende Mechanik im Systemplaner planen:",
+          ziele: [
+            { pfad: "anwendungen/linienportal", label: "Linienportal" },
+            { pfad: "anwendungen/flaechenportal", label: "Flächenportal" },
+            { pfad: "anwendungen/raumportal", label: "Raumportal" },
+            { pfad: "anwendungen/kreuztisch", label: "Kreuztisch" },
+            { pfad: "anwendungen/roboter", label: "Roboter" },
+          ],
+        },
+        cnc: {
+          text: "Die Mechanik fehlt noch? Im Systemplaner:",
+          ziele: [
+            {
+              pfad: "anwendungen/raumportal",
+              label: "Raumportal mit drei Achsen",
+            },
+            {
+              pfad: "vergleich/kreuztisch-oder-flaechenportal",
+              label: "Kreuztisch oder Flächenportal?",
+            },
+            {
+              pfad: "steuerungssoftware",
+              label: "Steuerungssoftware für Portale",
+            },
+          ],
+        },
+        beispiele: {
+          text: "Die Mechanik dazu im Systemplaner:",
+          ziele: [
+            {
+              pfad: "anwendungen/pick-and-place-portal",
+              label: "Pick-and-Place-Portal",
+            },
+            {
+              pfad: "vergleich/portal-oder-roboter",
+              label: "Portal oder Roboter?",
+            },
+          ],
+        },
+      },
     },
     // Header
     header: {

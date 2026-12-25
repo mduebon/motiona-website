@@ -60,6 +60,7 @@ import {
   KNOPF_PRIMAER,
   KNOPF_SEKUNDAER,
   Symbol,
+  SystemplanerLinks,
 } from "@/components/Bausteine";
 
 /** Video zum Beispiel im Aufmacher: ein Prompt, drei Maschinen. */
@@ -265,6 +266,7 @@ export default function Motiona() {
             </div>
           ))}
         </div>
+        <SystemplanerLinks bereich="bauformen" className="mt-6" />
       </Abschnitt>
 
       {/* ------------------------------------------------ Demos */}

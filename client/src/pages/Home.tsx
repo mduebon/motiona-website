@@ -48,6 +48,7 @@ import {
   KNOPF_SEKUNDAER,
   Kopf,
   Symbol,
+  SystemplanerLinks,
 } from "@/components/Bausteine";
 
 export default function Home() {
@@ -208,6 +209,7 @@ export default function Home() {
               <ExternalLink className="h-4 w-4" />
             </div>
           </a>
+          <SystemplanerLinks bereich="start" className="md:col-span-2" />
         </div>
       </section>
 

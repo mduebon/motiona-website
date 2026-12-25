@@ -72,6 +72,39 @@ export function Abschnitt({
   );
 }
 
+/**
+ * Textlinks auf einzelne Seiten des Systemplaners. Ohne nofollow, damit
+ * Google die Unterseiten von hier aus findet.
+ */
+export function SystemplanerLinks({
+  bereich,
+  className = "",
+}: {
+  bereich: "start" | "bauformen" | "cnc" | "beispiele";
+  className?: string;
+}) {
+  const { t } = useLanguage();
+  const { text, ziele } = t.systemplaner.links[bereich];
+  return (
+    <p
+      className={`flex flex-wrap items-baseline gap-x-4 text-[15px] leading-6 text-muted-foreground ${className}`}
+    >
+      <span>{text}</span>
+      {ziele.map(ziel => (
+        <a
+          key={ziel.pfad}
+          href={t.systemplaner.url + ziel.pfad}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="py-1 font-semibold text-primary underline underline-offset-4 hover:no-underline"
+        >
+          {ziel.label}
+        </a>
+      ))}
+    </p>
+  );
+}
+
 /** Logos der Förderer, schmale Leiste wie im Entwurf. */
 export function Foerderleiste() {
   const { t } = useLanguage();
