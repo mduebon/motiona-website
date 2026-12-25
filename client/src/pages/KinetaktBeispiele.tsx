@@ -12,7 +12,13 @@ import { Link } from "wouter";
 import SeitenRahmen from "@/components/SeitenRahmen";
 import KinetaktLeiste from "@/components/KinetaktLeiste";
 import { useLanguage } from "@/contexts/LanguageContext";
-import { Abschnitt, KARTE, Kopf, KNOPF_PRIMAER } from "@/components/Bausteine";
+import {
+  Abschnitt,
+  KARTE,
+  Kopf,
+  KNOPF_PRIMAER,
+  SystemplanerLinks,
+} from "@/components/Bausteine";
 
 const CODE =
   "overflow-x-auto rounded-2xl border border-foreground bg-foreground p-6 font-mono text-[13px] leading-6 text-background";
@@ -93,6 +99,7 @@ export default function KinetaktBeispiele() {
               <p className="mt-2 text-[15px] leading-6 text-muted-foreground">
                 {s.schluss}
               </p>
+              <SystemplanerLinks bereich="beispiele" className="mt-4" />
             </div>
             <Link
               href="/kinetakt/playground"

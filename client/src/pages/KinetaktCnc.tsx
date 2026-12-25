@@ -36,6 +36,7 @@ import {
   KNOPF_PRIMAER,
   KNOPF_SEKUNDAER,
   Symbol,
+  SystemplanerLinks,
 } from "@/components/Bausteine";
 
 export default function KinetaktCnc() {
@@ -209,6 +210,7 @@ export default function KinetaktCnc() {
             <p className="mt-6 text-sm leading-6 text-muted-foreground">
               {s.voraussetzung}
             </p>
+            <SystemplanerLinks bereich="cnc" className="mt-4" />
           </div>
           <ZugangFormular
             produkt="cnc"

@@ -96,6 +96,17 @@ describe("Rendern auf dem Server", () => {
     );
   });
 
+  it.each([
+    ["/", "konfigurator"],
+    ["/kinetakt", "anwendungen/linienportal"],
+    ["/kinetakt/cnc", "steuerungssoftware"],
+    ["/kinetakt/beispiele", "anwendungen/pick-and-place-portal"],
+  ])("%s verlinkt im Systemplaner auf %s", (seite, ziel) => {
+    expect(render(seite).html).toContain(
+      `href="https://systems.duebon-engineering.de/${ziel}"`
+    );
+  });
+
   it("?lang=en rendert englisch", () => {
     expect(render("/about?lang=en").html).toContain(">About<");
   });
