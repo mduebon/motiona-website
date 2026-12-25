@@ -884,8 +884,8 @@ await cell.run(cycle)`,
       title: "Kinetakt examples",
       tagline: "Python · Simulator",
       intro: "Short programs to read and change. Each shows a machine, its sequence in Python and one place where you can change something.",
-      gekuerzt: "The code is shortened to the sequence. The pictures come from the simulator.",
-      simulation: "Simulation",
+      gekuerzt: "The code is shortened to the sequence. The pictures show the machine as a 3D model.",
+      bildtext: "3D model",
       passiert: "What happens here?",
       aendern: "Change this",
       liste: [
@@ -908,7 +908,7 @@ await cell.run(plan)`,
           aendern: "Move the put place. You only change its coordinates, the sequence stays the same.",
           aendernCode: `put = Frame(at=(0.15, 0.12, 0.01))  # before
 put = Frame(at=(0.22, 0.06, 0.01))  # after`,
-          alt: "XYZ gantry in the simulator: the gripper holds a red part above a light table.",
+          alt: "Gantry with gripper: it holds an orange part between two fixtures on a slotted table.",
         },
         {
           id: "foerderband-mit-kamera",
@@ -927,7 +927,7 @@ await cell.run(Seq(pick, Par(put, fetch)))`,
           aendern: "Move the tray. Its three slots are attached to it and move along.",
           aendernCode: `tray = Frame(at=(0.2, 0.14, 0.01))  # before
 tray = Frame(at=(0.2, 0.11, 0.01))  # after`,
-          alt: "XYZ gantry in the simulator next to a conveyor belt with red parts, a tray beside it.",
+          alt: "Gantry with gripper next to a conveyor belt with orange parts under a camera, beside it a tray with three slots.",
         },
         {
           id: "maschine-beladen",
@@ -945,7 +945,7 @@ await cell.run(plan)`,
           aendern: "Enlarge the magazine. The places are a grid of columns, rows and pitch, the sequence stays the same.",
           aendernCode: `COLUMNS, ROWS, PITCH = 2, 2, 0.04  # before: four parts
 COLUMNS, ROWS, PITCH = 3, 2, 0.04  # after: six parts`,
-          alt: "XYZ gantry in the simulator: on the left a magazine with red parts, on the right a milling machine with its door open.",
+          alt: "Gantry with gripper: on the left a magazine with orange parts, on the right a milling machine with its door open and a vise inside.",
         },
         {
           id: "nagelbrett",
@@ -976,7 +976,7 @@ for number, (x, y) in enumerate(NAILS, start=1):
          (0.14, 0.08), (0.08, 0.08), (0.02, 0.08)]  # before
 NAILS = [(0.02, 0.02), (0.14, 0.02),
          (0.14, 0.08), (0.02, 0.08)]                # after`,
-          alt: "XYZ gantry in the simulator above a wooden board: five nails are set, the third is missing.",
+          alt: "Gantry with nailer above a wooden board: five nails are set, the third at the front right is missing.",
         },
       ],
       schlussH: "Write Kinetakt programs yourself",
@@ -1873,15 +1873,16 @@ await cell.run(cycle)`,
     // gekürzt aus MotionA, applications/kinetakt_quickstart
     // (pick_and_place.py, pick_and_place_conveyor.py, load_machine.py,
     // nail_board.py). Nur die Kommentare
-    // werden übersetzt. Bilder: Aufnahmen aus dem Simulator.
+    // werden übersetzt. Bilder: gerenderte 3D-Modelle, keine
+    // Aufnahmen aus dem Simulator.
     beispiele: {
       kurz: "Beispiele",
       beispiel: "Beispiel",
       title: "Kinetakt-Beispiele",
       tagline: "Python · Simulator",
       intro: "Kurze Programme zum Lesen und Verändern. Jedes zeigt eine Maschine, den Ablauf in Python und eine Stelle, an der Sie etwas ändern können.",
-      gekuerzt: "Der Code ist auf den Ablauf gekürzt. Die Bilder stammen aus dem Simulator.",
-      simulation: "Simulation",
+      gekuerzt: "Der Code ist auf den Ablauf gekürzt. Die Bilder zeigen die Anlage als 3D-Modell.",
+      bildtext: "3D-Modell",
       passiert: "Was passiert hier?",
       aendern: "Ändern Sie das",
       liste: [
@@ -1904,7 +1905,7 @@ await cell.run(plan)`,
           aendern: "Verschieben Sie den Ablageplatz. Sie ändern nur seine Koordinaten, der Ablauf bleibt gleich.",
           aendernCode: `put = Frame(at=(0.15, 0.12, 0.01))  # vorher
 put = Frame(at=(0.22, 0.06, 0.01))  # nachher`,
-          alt: "XYZ-Portal im Simulator: Der Greifer hält ein rotes Teil über einem hellen Tisch.",
+          alt: "Portal mit Greifer: Er hält ein oranges Teil zwischen zwei Aufnahmen auf einem Nutentisch.",
         },
         {
           id: "foerderband-mit-kamera",
@@ -1923,7 +1924,7 @@ await cell.run(Seq(pick, Par(put, fetch)))`,
           aendern: "Verschieben Sie die Ablage. Die drei Fächer hängen an ihr und wandern mit.",
           aendernCode: `tray = Frame(at=(0.2, 0.14, 0.01))  # vorher
 tray = Frame(at=(0.2, 0.11, 0.01))  # nachher`,
-          alt: "XYZ-Portal im Simulator neben einem Förderband mit roten Teilen, daneben eine Ablage.",
+          alt: "Portal mit Greifer neben einem Förderband mit orangen Teilen unter einer Kamera, daneben eine Ablage mit drei Fächern.",
         },
         {
           id: "maschine-beladen",
@@ -1941,7 +1942,7 @@ await cell.run(plan)`,
           aendern: "Vergrößern Sie das Magazin. Die Plätze sind ein Raster aus Spalten, Reihen und Abstand, der Ablauf bleibt gleich.",
           aendernCode: `COLUMNS, ROWS, PITCH = 2, 2, 0.04  # vorher: vier Teile
 COLUMNS, ROWS, PITCH = 3, 2, 0.04  # nachher: sechs Teile`,
-          alt: "XYZ-Portal im Simulator: links ein Magazin mit roten Teilen, rechts eine Fräsmaschine mit offener Tür.",
+          alt: "Portal mit Greifer: links ein Magazin mit orangen Teilen, rechts eine Fräsmaschine mit offener Tür und Schraubstock.",
         },
         {
           id: "nagelbrett",
@@ -1972,7 +1973,7 @@ for number, (x, y) in enumerate(NAILS, start=1):
          (0.14, 0.08), (0.08, 0.08), (0.02, 0.08)]  # vorher
 NAILS = [(0.02, 0.02), (0.14, 0.02),
          (0.14, 0.08), (0.02, 0.08)]                # nachher`,
-          alt: "XYZ-Portal im Simulator über einem Holzbrett: Fünf Nägel sitzen, der dritte fehlt.",
+          alt: "Portal mit Nagelmaschine über einem Holzbrett: Fünf Nägel sitzen, der dritte vorn rechts fehlt.",
         },
       ],
       schlussH: "Selbst Kinetakt-Programme schreiben",

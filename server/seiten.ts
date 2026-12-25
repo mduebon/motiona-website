@@ -45,7 +45,7 @@ const OEFFENTLICH: Record<string, Meta | null> = {
   "/kinetakt/beispiele": {
     title: `Kinetakt-Beispiele in Python — ${FIRMA}`,
     description:
-      "Kurze Kinetakt-Programme in Python: Greifen und Ablegen, Förderband mit Kamera, Maschine beladen, Nagelbrett mit Fehlererkennung. Mit Code, Erklärung und Bildern aus dem Simulator.",
+      "Kurze Kinetakt-Programme in Python: Greifen und Ablegen, Förderband mit Kamera, Maschine beladen, Nagelbrett mit Fehlererkennung. Mit Code, Erklärung und Bildern der Anlage.",
   },
   "/kinetakt/cnc": {
     title: `Kinetakt CNC — G-Code mit Kinetakt — ${FIRMA}`,
