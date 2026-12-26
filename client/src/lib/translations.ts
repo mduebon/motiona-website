@@ -560,14 +560,14 @@ export const translations = {
         "A session ends 30 minutes after the last browser window with it has been closed, and after 2 hours at the latest. It is then deleted together with everything in it. Save anything you want to keep before then.",
       zugangH: "Request access",
       zugang:
-        "Enter your email address. We review your request and then email you a link that opens your session. The link is valid for 15 minutes and works once.",
+        "Enter your email address. You will receive a one-time link that opens your session.",
       emailLabel: "Email address",
       consent:
         "I agree that my email address is processed for the access link and for the duration of my session, and is reported to the operator when the session starts and ends.",
       doku: "Examples, concepts and the Python API are described in the",
       dokuLink: "documentation",
       datenschutzLink: "Playground privacy notice",
-      senden: "Request access link",
+      senden: "Send access link",
     },
     /*
      * Kinetakt-Landingpage (/motiona). Doku und API sind bewusst Platzhalter
@@ -826,7 +826,7 @@ await cell.run(cycle)`,
       ausprobierenKnopf: "Try it in the browser",
       zugangH: "Try Kinetakt CNC",
       zugang:
-        "Enter your email address. We review your request and then email you a link that opens the operator page on a simulated machine. The link is valid for 15 minutes and works once.",
+        "Enter your email address. You will receive a one-time link that opens the operator page on a simulated machine.",
       // Dieselben Befehle wie im Hinweis unter „G-Code laden" in der Demo;
       // anpassen, sobald das G-Code-Modul mehr kann (Spindel: MotionA, Issue 10)
       zugangHinweis:
@@ -1689,7 +1689,7 @@ NAILS = [(0.02, 0.02), (0.14, 0.02),
         "Eine Sitzung endet 30 Minuten, nachdem das letzte Browserfenster mit ihr geschlossen wurde, spätestens nach 2 Stunden. Danach wird sie mit allem, was darin liegt, gelöscht. Was Sie behalten möchten, sichern Sie vorher.",
       zugangH: "Zugang anfordern",
       zugang:
-        "Geben Sie Ihre E-Mail-Adresse an. Wir prüfen Ihre Anfrage und schicken Ihnen dann per E-Mail einen Link, der Ihre Sitzung öffnet. Er gilt 15 Minuten und nur einmal.",
+        "Geben Sie Ihre E-Mail-Adresse an. Sie erhalten einen einmalig gültigen Link, der Ihre Sitzung öffnet.",
       emailLabel: "E-Mail-Adresse",
       consent:
         "Ich bin einverstanden, dass meine E-Mail-Adresse für den Zugangslink und die Dauer meiner Sitzung verarbeitet und mit Beginn und Ende der Sitzung an den Betreiber gemeldet wird.",
@@ -1956,7 +1956,7 @@ await cell.run(cycle)`,
       ausprobierenKnopf: "Im Browser ausprobieren",
       zugangH: "Kinetakt CNC ausprobieren",
       zugang:
-        "Geben Sie Ihre E-Mail-Adresse an. Wir prüfen Ihre Anfrage und schicken Ihnen dann per E-Mail einen Link, der die Bedienseite an einer simulierten Maschine öffnet. Er gilt 15 Minuten und nur einmal.",
+        "Geben Sie Ihre E-Mail-Adresse an. Sie erhalten einen einmalig gültigen Link, der die Bedienseite an einer simulierten Maschine öffnet.",
       // Dieselben Befehle wie im Hinweis unter „G-Code laden" in der Demo;
       // anpassen, sobald das G-Code-Modul mehr kann (Spindel: MotionA, Issue 10)
       zugangHinweis:
