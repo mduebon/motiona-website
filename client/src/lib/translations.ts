@@ -827,6 +827,9 @@ await cell.run(cycle)`,
       zugangH: "Try Kinetakt CNC",
       zugang:
         "Enter your email address. You will receive a one-time link that opens the operator page on a simulated machine.",
+      // Gilt, bis das G-Code-Modul Spindelbefehle kann (MotionA, Issue 10)
+      zugangHinweis:
+        "To try your own files: the online demo does not support spindle commands (M3, M4, M5, S) yet and rejects files that contain them. Please remove these commands from the file first.",
       gui: "Operator page · simulated machine",
       guiAlt:
         "Operator page of Kinetakt CNC in the Program area: G-code with the running line highlighted, tool path with the tool position, axis positions, jog keys, and Start, Hold and Stop.",
@@ -1953,6 +1956,9 @@ await cell.run(cycle)`,
       zugangH: "Kinetakt CNC ausprobieren",
       zugang:
         "Geben Sie Ihre E-Mail-Adresse an. Sie erhalten einen einmalig gültigen Link, der die Bedienseite an einer simulierten Maschine öffnet.",
+      // Gilt, bis das G-Code-Modul Spindelbefehle kann (MotionA, Issue 10)
+      zugangHinweis:
+        "Für eigene Dateien: Spindelbefehle (M3, M4, M5, S) unterstützt die Online-Demo noch nicht und lehnt Dateien damit ab. Bitte entfernen Sie diese Befehle vorher aus der Datei.",
       gui: "Bedienseite · simulierte Maschine",
       guiAlt:
         "Bedienseite von Kinetakt CNC im Bereich Programm: G-Code mit markierter laufender Zeile, Werkzeugbahn mit Werkzeugposition, Achspositionen, Handbetrieb sowie Start, Halt und Stopp.",
