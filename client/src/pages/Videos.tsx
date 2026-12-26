@@ -5,7 +5,8 @@
  * `videos.eintraege`: `kategorie`, `titel`, `text` und `varianten`. Ein neues
  * Video ist ein Listeneintrag in beiden Sprachen, ein Standbild unter
  * `public/images/video/<id>.webp` und eine Zeile in `lib/video-dauer.ts` —
- * sonst nichts.
+ * sonst nichts. Ausnahme: Die Gruppe „cnc“ kommt aus `cnc.videos`, derselben
+ * Liste wie auf /kinetakt/cnc.
  *
  * Warum jeder Eintrag `varianten` hat, auch wenn es nur eine ist: Damit alle
  * Einträge dieselbe Form haben. Bei gemischten Formen wäre der Typ eine
@@ -30,9 +31,10 @@ import { DAUER } from "@/lib/video-dauer";
  * Reihenfolge der Abschnitte. Der Einstieg zuerst: Der Knopf „Kinetakt in
  * 4 Minuten" auf der Startseite führt hierher, und die drei Videos darin
  * sind als Folge gedacht — was Kinetakt ist, wie man über den Systemplaner
- * dazu kommt, wie man damit arbeitet. Danach Produkte, freie Arbeiten zuletzt.
+ * dazu kommt, wie man damit arbeitet. Danach Kinetakt CNC und Produkte, freie
+ * Arbeiten zuletzt.
  */
-const REIHENFOLGE = ["einstieg", "produkt", "anwendung", "art"] as const;
+const REIHENFOLGE = ["einstieg", "cnc", "produkt", "anwendung", "art"] as const;
 
 /** "2:05" -> 125. Für die Gesamtdauer im Index. */
 function sekunden(mmss: string) {
@@ -126,12 +128,21 @@ function Eintrag({
 export default function Videos() {
   const { t } = useLanguage();
   const s = t.videos;
+  const alle = [
+    ...s.eintraege,
+    ...t.cnc.videos.map(v => ({
+      kategorie: "cnc",
+      titel: v.titel,
+      text: [v.text],
+      varianten: [{ id: v.id, label: "" }],
+    })),
+  ];
 
   // Gezaehlt wird, was auf dieser Seite steht, nicht was in DAUER steht: Die
   // Tabelle gilt fuer die ganze Website und fuehrt auch die Videos des
   // Kinetik-Bereichs. Ueber Object.keys(DAUER) haette der Index die
   // mitgezaehlt.
-  const ids = s.eintraege.flatMap(e => e.varianten.map(v => v.id));
+  const ids = alle.flatMap(e => e.varianten.map(v => v.id));
   const gesamtSekunden = ids.reduce(
     (summe, id) => summe + (DAUER[id] ? sekunden(DAUER[id]) : 0),
     0
@@ -156,7 +167,7 @@ export default function Videos() {
           {anzahlVideos} Videos · {s.gesamt} {alsDauer(gesamtSekunden)}
         </span>
         {REIHENFOLGE.map(schluessel => {
-          const anzahl = s.eintraege.filter(
+          const anzahl = alle.filter(
             e => e.kategorie === schluessel
           ).length;
           if (anzahl === 0) return null;
@@ -174,7 +185,7 @@ export default function Videos() {
       </nav>
 
       {REIHENFOLGE.map(schluessel => {
-        const eintraege = s.eintraege.filter(e => e.kategorie === schluessel);
+        const eintraege = alle.filter(e => e.kategorie === schluessel);
         if (eintraege.length === 0) return null;
 
         return (
