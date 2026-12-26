@@ -323,6 +323,7 @@ export const translations = {
       gesamt: "total running time",
       kategorien: {
         einstieg: "Kinetakt in four minutes",
+        cnc: "Kinetakt CNC",
         produkt: "Products",
         anwendung: "Applications",
         art: "Explorations",
@@ -1447,6 +1448,7 @@ NAILS = [(0.02, 0.02), (0.14, 0.02),
       gesamt: "Gesamtdauer",
       kategorien: {
         einstieg: "Kinetakt in vier Minuten",
+        cnc: "Kinetakt CNC",
         produkt: "Produkte",
         anwendung: "Anwendungen",
         art: "Freie Arbeiten",
