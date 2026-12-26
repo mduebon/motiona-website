@@ -228,6 +228,7 @@ export default function KinetaktCnc() {
             produkt="cnc"
             titel={s.zugangH}
             text={s.zugang}
+            hinweis={s.zugangHinweis}
             className="lg:col-span-6"
           />
         </div>

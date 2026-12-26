@@ -18,11 +18,14 @@ export default function ZugangFormular({
   produkt,
   titel,
   text,
+  hinweis,
   className = "",
 }: {
   produkt: "playground" | "cnc";
   titel: string;
   text: string;
+  /** Einschränkung, die man vor dem Anfordern kennen sollte */
+  hinweis?: string;
   className?: string;
 }) {
   const { t } = useLanguage();
@@ -32,6 +35,11 @@ export default function ZugangFormular({
     <div className={`${KARTE} bg-background p-6 md:p-8 ${className}`}>
       <h2 className="font-body text-2xl font-semibold">{titel}</h2>
       <p className="mt-2 text-[15px] leading-6 text-muted-foreground">{text}</p>
+      {hinweis && (
+        <p className="mt-4 rounded-lg border border-border bg-accent px-4 py-3 text-[15px] leading-6 text-accent-foreground">
+          {hinweis}
+        </p>
+      )}
       <form
         method="post"
         action={`${PLAYGROUND_ORIGIN}/link`}

@@ -827,6 +827,10 @@ await cell.run(cycle)`,
       zugangH: "Try Kinetakt CNC",
       zugang:
         "Enter your email address. You will receive a one-time link that opens the operator page on a simulated machine.",
+      // Dieselben Befehle wie im Hinweis unter „G-Code laden" in der Demo;
+      // anpassen, sobald das G-Code-Modul mehr kann (Spindel: MotionA, Issue 10)
+      zugangHinweis:
+        "To try your own files: the online demo does not support spindle (M3, M4, M5, S), coolant (M7 to M9), tool change (M6, T, H) or zero point selection (G54 to G59) yet and rejects files that contain these commands. Please remove them first. The file must end with M2 or M30.",
       gui: "Operator page · simulated machine",
       guiAlt:
         "Operator page of Kinetakt CNC in the Program area: G-code with the running line highlighted, tool path with the tool position, axis positions, jog keys, and Start, Hold and Stop.",
@@ -1953,6 +1957,10 @@ await cell.run(cycle)`,
       zugangH: "Kinetakt CNC ausprobieren",
       zugang:
         "Geben Sie Ihre E-Mail-Adresse an. Sie erhalten einen einmalig gültigen Link, der die Bedienseite an einer simulierten Maschine öffnet.",
+      // Dieselben Befehle wie im Hinweis unter „G-Code laden" in der Demo;
+      // anpassen, sobald das G-Code-Modul mehr kann (Spindel: MotionA, Issue 10)
+      zugangHinweis:
+        "Für eigene Dateien: Spindel (M3, M4, M5, S), Kühlmittel (M7 bis M9), Werkzeugwechsel (M6, T, H) und Nullpunktwahl (G54 bis G59) unterstützt die Online-Demo noch nicht und lehnt Dateien mit diesen Befehlen ab. Bitte entfernen Sie sie vorher. Am Ende der Datei muss M2 oder M30 stehen.",
       gui: "Bedienseite · simulierte Maschine",
       guiAlt:
         "Bedienseite von Kinetakt CNC im Bereich Programm: G-Code mit markierter laufender Zeile, Werkzeugbahn mit Werkzeugposition, Achspositionen, Handbetrieb sowie Start, Halt und Stopp.",
