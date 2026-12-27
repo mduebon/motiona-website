@@ -40,6 +40,9 @@ export default function KinetaktBeispiele() {
           <p className="max-w-2xl text-[15px] leading-6 text-muted-foreground">
             {s.gekuerzt}
           </p>
+          <p className="max-w-2xl rounded-lg border border-border bg-accent px-4 py-3 text-[15px] leading-6 text-accent-foreground">
+            {s.meter}
+          </p>
         </div>
       </section>
 
