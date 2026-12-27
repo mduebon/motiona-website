@@ -970,6 +970,9 @@ await cell.run(cycle)`,
       schritteH: "From the file to the finished part",
       schritteText:
         "The operator page opens in the browser, on the touch panel at the machine or on your PC. The pictures show the gantry in the simulator.",
+      beispielFrage: "No file of your own?",
+      beispielLink: "Download example file",
+      beispielInfo: "A frame of 40 × 30 mm, 1 mm deep, for the online demo. The file does not switch on a spindle, so do not use it to mill on a real machine.",
       schritte: [
         {
           titel: "Load the G-code",
@@ -2101,6 +2104,9 @@ await cell.run(cycle)`,
       schritteH: "Von der Datei zum fertigen Teil",
       schritteText:
         "Die Bedienseite öffnet sich im Browser, auf dem Touchpanel an der Maschine oder an Ihrem PC. Die Bilder zeigen das Portal im Simulator.",
+      beispielFrage: "Keine eigene Datei?",
+      beispielLink: "Beispieldatei herunterladen",
+      beispielInfo: "Ein Rahmen von 40 × 30 mm, 1 mm tief, für die Online-Demo. Die Datei schaltet keine Spindel ein, fräsen Sie damit nicht an einer echten Maschine.",
       schritte: [
         {
           titel: "G-Code laden",

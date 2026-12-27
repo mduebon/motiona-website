@@ -10,7 +10,7 @@
  * die Maschinen aus dem Simulator; jede Maschine trägt die Marke „Simulation".
  */
 
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Download } from "lucide-react";
 import { Link } from "wouter";
 import SeitenRahmen from "@/components/SeitenRahmen";
 import KinetaktLeiste from "@/components/KinetaktLeiste";
@@ -24,6 +24,10 @@ import {
 } from "@/components/Bausteine";
 
 const BILDER = "/images/kinetakt-cnc";
+
+/* Beispieldatei zu Schritt 1. Ohne Spindel, Werkzeug und Nullpunktwahl, weil
+   die Online-Demo diese Befehle noch ablehnt; in der Demo getestet. */
+const BEISPIELDATEI = "/beispiele/beispiel-rahmen.nc";
 
 /* Bilder der Anlagen, in der Reihenfolge von s.maschinen */
 const MASCHINEN_BILDER = ["portal.webp", "zwillingsportal.webp", "klebeportal.webp"];
@@ -159,6 +163,24 @@ export default function KinetaktCncAnleitung() {
                   <p className="text-[15px] leading-6 text-muted-foreground">
                     {schritt.text}
                   </p>
+                  {i === 0 && (
+                    <p className="mt-1 text-[15px] leading-6 text-muted-foreground">
+                      {s.beispielFrage}{" "}
+                      <a
+                        href={BEISPIELDATEI}
+                        download
+                        className="font-semibold text-primary hover:underline"
+                      >
+                        <Download
+                          className="mr-1.5 inline h-4 w-4 align-[-3px]"
+                          aria-hidden="true"
+                        />
+                        {s.beispielLink}
+                      </a>
+                      <br />
+                      {s.beispielInfo}
+                    </p>
+                  )}
                 </div>
               </li>
             ))}
