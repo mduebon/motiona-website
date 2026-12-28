@@ -615,8 +615,11 @@ export const translations = {
     Move(tool, to=part.point(0, 0, 0.12)),            # above the part
     Move(tool, to=part.point(0, 0, 0), narrow=near),  # slowly down
     Emit(gripper.close), Wait(gripper.closed),        # grip
+    Move(tool, to=part.point(0, 0, 0.12)),            # up again
     Move(tool, to=tray.point(0, 0, 0.12)),            # to the tray
-    Emit(gripper.close, high=False),                  # release
+    Move(tool, to=tray.point(0, 0, 0), narrow=near),  # slowly down
+    Emit(gripper.close, high=False), Wait(gripper.opened),
+    Move(tool, to=tray.point(0, 0, 0.12)),            # up again
 )
 await cell.run(cycle)`,
       programmNachsatz:
@@ -1746,8 +1749,11 @@ NAILS = [(0.02, 0.02), (0.14, 0.02),
     Move(tool, to=part.point(0, 0, 0.12)),            # über das Teil
     Move(tool, to=part.point(0, 0, 0), narrow=near),  # langsam hinunter
     Emit(gripper.close), Wait(gripper.closed),        # greifen
+    Move(tool, to=part.point(0, 0, 0.12)),            # wieder hoch
     Move(tool, to=tray.point(0, 0, 0.12)),            # zur Ablage
-    Emit(gripper.close, high=False),                  # loslassen
+    Move(tool, to=tray.point(0, 0, 0), narrow=near),  # langsam hinunter
+    Emit(gripper.close, high=False), Wait(gripper.opened),
+    Move(tool, to=tray.point(0, 0, 0.12)),            # wieder hoch
 )
 await cell.run(cycle)`,
       programmNachsatz:
