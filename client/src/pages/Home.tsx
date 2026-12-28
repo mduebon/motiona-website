@@ -270,12 +270,7 @@ export default function Home() {
           />
           <div className="grid gap-6 md:grid-cols-3">
             {t.productsHub.products.map(product => {
-              // Nur lokal gehostete Bilder: products.ts nennt teils Squarespace-
-              // Adressen, die würden ohne Einwilligung von einem fremden
-              // Server laden.
-              const bild = getProductBySlug(product.id)?.images.find(b =>
-                b.url.startsWith("/")
-              );
+              const bild = getProductBySlug(product.id)?.images[0];
               return (
                 /* Jedes Produkt im Hub hat eine eigene Seite. */
                 <Link
