@@ -51,7 +51,7 @@ export const products: Record<string, Product> = {
       "Flexibles Kontrollsystem-Board für vielseitige Bewegungsanwendungen.",
     images: [
       {
-        url: "https://images.squarespace-cdn.com/content/v1/619512257bd2ba0708fcc8bc/545a3a1a-f386-4bda-a4b8-05ed58487eec/MC_BaseBoard_V1.0_RevB+4X130+PCbs.482.png",
+        url: "/images/motionc-flex-board.webp",
         alt: "MotionC++ Flex Board",
         caption: "MotionC++ Flex Main Board",
         captionDE: "MotionC++ Flex, Hauptplatine",
@@ -233,13 +233,13 @@ export const products: Record<string, Product> = {
     shortDescriptionDE: "Langstrecken-Funkverbindung für IoT-Anwendungen.",
     images: [
       {
-        url: "https://images.squarespace-cdn.com/content/v1/619512257bd2ba0708fcc8bc/1637328028183-OBNDG5MEB9EJ0M7GBPWM/Lora",
+        url: "/images/lorawan-gateway.webp",
         alt: "LoRaWAN Gateway",
         caption: "LoRaWAN Gateway Device",
         captionDE: "LoRaWAN-Gateway",
       },
       {
-        url: "https://images.squarespace-cdn.com/content/v1/619512257bd2ba0708fcc8bc/22aec713-328e-41ed-8591-3002ff093bb5/image-asset__9___1___1_-removebg-preview.png",
+        url: "/images/lorawan-gateway-product.webp",
         alt: "LoRaWAN Gateway Product",
         caption: "LoRaWAN Gateway",
         captionDE: "LoRaWAN-Gateway",

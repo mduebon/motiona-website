@@ -429,7 +429,7 @@ export default function Motiona() {
       >
         <div className="container grid items-center gap-8 lg:grid-cols-12">
           <div className="flex flex-col gap-4 lg:col-span-7">
-            <div className="section-label text-signal">
+            <div className="section-label text-signal-soft">
               Kinetakt {s.playgroundH}
             </div>
             <h2 className="text-[26px] leading-8 text-primary-foreground md:text-[34px] md:leading-[42px]">
