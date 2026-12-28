@@ -46,7 +46,7 @@ export default function Cra() {
               />
               {s.label}
             </p>
-            <h1 className="text-[36px] leading-[42px] md:text-6xl md:leading-[68px]">
+            <h1 className="text-[32px] leading-[38px] md:text-5xl md:leading-[54px]">
               {s.title}
             </h1>
             <p className="max-w-2xl text-lg leading-7 text-muted-foreground md:text-xl md:leading-8">
@@ -193,7 +193,7 @@ export default function Cra() {
       >
         <div className="container flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div className="flex max-w-2xl flex-col gap-4">
-            <div className="section-label text-signal">{s.kontaktLabel}</div>
+            <div className="section-label text-signal-soft">{s.kontaktLabel}</div>
             <h2 className="text-[26px] leading-8 text-primary-foreground md:text-[34px] md:leading-[42px]">
               {s.kontaktH}
             </h2>

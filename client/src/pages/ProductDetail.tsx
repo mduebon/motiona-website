@@ -3,7 +3,7 @@ import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { getProductBySlug } from "@/lib/products";
 import { useHttpStatus } from "@/lib/http-status";
-import { Button } from "@/components/ui/button";
+import { KNOPF, KNOPF_PRIMAER, KNOPF_SEKUNDAER } from "@/components/Bausteine";
 import { ArrowRight, ExternalLink } from "lucide-react";
 import { useState } from "react";
 import SeitenRahmen from "@/components/SeitenRahmen";
@@ -22,13 +22,13 @@ export default function ProductDetail() {
     return (
       <SeitenRahmen>
         <div className="container py-24 text-center">
-          <h1 className="text-4xl font-bold mb-4">Product Not Found</h1>
+          <h1 className="text-[32px] leading-[38px] md:text-5xl md:leading-[54px] mb-4">Product Not Found</h1>
           <p className="text-lg text-muted-foreground mb-8">
             The product you're looking for doesn't exist.
           </p>
-          <Button onClick={() => navigate("/")} className="gap-2">
+          <button type="button" onClick={() => navigate("/")} className={KNOPF_PRIMAER}>
             Back to Home <ArrowRight className="w-4 h-4" />
-          </Button>
+          </button>
         </div>
       </SeitenRahmen>
     );
@@ -50,7 +50,7 @@ export default function ProductDetail() {
             <span className="section-label text-primary">
               {isDE ? (product.categoryDE ?? product.category) : product.category}
             </span>
-            <h1 className="text-4xl md:text-5xl font-bold mb-6">
+            <h1 className="text-[32px] leading-[38px] md:text-5xl md:leading-[54px] mb-6">
               {isDE ? (product.nameDE ?? product.name) : product.name}
             </h1>
             <p className="text-lg text-muted-foreground max-w-2xl">{description}</p>
@@ -90,7 +90,7 @@ export default function ProductDetail() {
                     <button
                       key={index}
                       onClick={() => setCurrentImageIndex(index)}
-                      className={`w-16 h-16 rounded border-2 transition-all ${
+                      className={`w-16 h-16 rounded-lg border-2 transition-all ${
                         index === currentImageIndex
                           ? "border-primary bg-primary/10"
                           : "border-border hover:border-primary/50"
@@ -121,39 +121,22 @@ export default function ProductDetail() {
 
                 <div className="space-y-3">
                   {product.links.documentation && (
-                    <Button
-                      asChild
-                      className="w-full gap-2 bg-primary hover:bg-primary/90"
-                    >
-                      <a href={product.links.documentation} target="_blank" rel="noopener noreferrer">
-                        {isDE ? "Dokumentation" : "Documentation"}
-                        <ExternalLink className="w-4 h-4" />
-                      </a>
-                    </Button>
+                    <a href={product.links.documentation} target="_blank" rel="noopener noreferrer" className={`${KNOPF_PRIMAER} w-full`}>
+                      {isDE ? "Dokumentation" : "Documentation"}
+                      <ExternalLink className="w-4 h-4" />
+                    </a>
                   )}
                   {product.links.handbook && (
-                    <Button
-                      asChild
-                      variant="outline"
-                      className="w-full gap-2"
-                    >
-                      <a href={product.links.handbook} target="_blank" rel="noopener noreferrer">
-                        {isDE ? "Handbuch" : "Handbook"}
-                        <ExternalLink className="w-4 h-4" />
-                      </a>
-                    </Button>
+                    <a href={product.links.handbook} target="_blank" rel="noopener noreferrer" className={`${KNOPF_SEKUNDAER} w-full`}>
+                      {isDE ? "Handbuch" : "Handbook"}
+                      <ExternalLink className="w-4 h-4" />
+                    </a>
                   )}
                   {product.links.buy && (
-                    <Button
-                      asChild
-                      variant="outline"
-                      className="w-full gap-2"
-                    >
-                      <a href={product.links.buy} target="_blank" rel="noopener noreferrer">
-                        {isDE ? "Kaufen" : "Buy"}
-                        <ExternalLink className="w-4 h-4" />
-                      </a>
-                    </Button>
+                    <a href={product.links.buy} target="_blank" rel="noopener noreferrer" className={`${KNOPF_SEKUNDAER} w-full`}>
+                      {isDE ? "Kaufen" : "Buy"}
+                      <ExternalLink className="w-4 h-4" />
+                    </a>
                   )}
                 </div>
               </div>
@@ -169,7 +152,7 @@ export default function ProductDetail() {
             <span className="section-label text-primary">
               {isDE ? "MERKMALE" : "FEATURES"}
             </span>
-            <h2 className="text-3xl md:text-4xl font-bold">
+            <h2 className="text-[26px] leading-8 md:text-[34px] md:leading-[42px]">
               {isDE ? "Hauptmerkmale" : "Key Features"}
             </h2>
           </div>
@@ -196,12 +179,12 @@ export default function ProductDetail() {
               <span className="section-label text-primary">
                 {isDE ? "TECHNISCHE DATEN" : "SPECIFICATIONS"}
               </span>
-              <h2 className="text-3xl md:text-4xl font-bold">
+              <h2 className="text-[26px] leading-8 md:text-[34px] md:leading-[42px]">
                 {isDE ? "Technische Spezifikationen" : "Technical Specifications"}
               </h2>
             </div>
 
-            <div className="bg-card rounded-lg border border-border overflow-hidden">
+            <div className="bg-card rounded-xl border border-border overflow-hidden">
               <div className="divide-y divide-border">
                 {Object.entries(specifications).map(([key, value]) => (
                   <div key={key} className="p-6 hover:bg-secondary/30 transition-colors">
@@ -233,7 +216,7 @@ export default function ProductDetail() {
       {/* CTA Section */}
       <section className="py-16 md:py-24 bg-primary text-primary-foreground">
         <div className="container text-center">
-          <h2 className="text-3xl md:text-4xl font-bold mb-6">
+          <h2 className="text-[26px] leading-8 md:text-[34px] md:leading-[42px] mb-6">
             {isDE ? "Interessiert an diesem Produkt?" : "Interested in this product?"}
           </h2>
           <p className="text-lg mb-8 opacity-90 max-w-2xl mx-auto">
@@ -241,16 +224,10 @@ export default function ProductDetail() {
               ? "Kontaktieren Sie uns für weitere Informationen, technische Unterstützung oder ein Angebot."
               : "Contact us for more information, technical support, or a quote."}
           </p>
-          <Button
-            asChild
-            size="lg"
-            className="gap-2 bg-background text-primary hover:bg-background/90"
-          >
-            <a href="/#contact">
-              {isDE ? "Kontakt aufnehmen" : "Get in Touch"}
-              <ArrowRight className="w-5 h-5" />
-            </a>
-          </Button>
+          <a href="/#contact" className={`${KNOPF} bg-signal text-accent-foreground hover:bg-accent`}>
+            {isDE ? "Kontakt aufnehmen" : "Get in Touch"}
+            <ArrowRight className="w-5 h-5" />
+          </a>
         </div>
       </section>
     </SeitenRahmen>

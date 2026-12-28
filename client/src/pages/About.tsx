@@ -24,7 +24,7 @@ export default function About() {
     <SeitenLayout titel={s.title} einleitung={s.intro}>
       {/* ------------------------------------------------ Was wir machen */}
       <section className={`mt-20 ${SPALTE}`}>
-        <h2 className="font-display text-2xl font-bold tracking-tight md:text-3xl">
+        <h2 className="text-[26px] leading-8 md:text-[34px] md:leading-[42px]">
           {s.werH}
         </h2>
         {s.wer.map((absatz, i) => (
@@ -39,7 +39,7 @@ export default function About() {
 
       {/* ------------------------------------------------ Förderungen */}
       <section className="mt-20">
-        <h2 className="font-display text-2xl font-bold tracking-tight md:text-3xl">
+        <h2 className="text-[26px] leading-8 md:text-[34px] md:leading-[42px]">
           {s.foerderH}
         </h2>
         {/*
@@ -53,7 +53,7 @@ export default function About() {
           {t.supporters.partners.map(p => (
             <div
               key={p.name}
-              className="flex h-16 w-36 items-center justify-center rounded-sm border border-border bg-white px-4"
+              className="flex h-16 w-36 items-center justify-center rounded-lg border border-border bg-white px-4"
             >
               <img
                 src={p.logo}
@@ -77,7 +77,7 @@ export default function About() {
         Der Preis selbst steht nicht hier, sondern wird auf RBTX gepflegt.
       */}
       <section className={`mt-20 ${SPALTE}`}>
-        <h2 className="font-display text-2xl font-bold tracking-tight md:text-3xl">
+        <h2 className="text-[26px] leading-8 md:text-[34px] md:leading-[42px]">
           {s.vertriebH}
         </h2>
         <p className="mt-6 leading-relaxed text-foreground/90">
@@ -95,7 +95,7 @@ export default function About() {
 
       {/* ------------------------------------------------ Kontakt */}
       <section className={`mt-20 ${SPALTE} border-t border-border pt-12`}>
-        <h2 className="font-display text-2xl font-bold tracking-tight md:text-3xl">
+        <h2 className="text-[26px] leading-8 md:text-[34px] md:leading-[42px]">
           {s.kontaktH}
         </h2>
 

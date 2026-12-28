@@ -102,7 +102,7 @@ export default function VideoEmbed({
 
   return (
     <figure className={className}>
-      <div className="relative w-full aspect-video overflow-hidden rounded-sm border border-border bg-secondary">
+      <div className="relative w-full aspect-video overflow-hidden rounded-lg border border-border bg-secondary">
         {geladen ? (
           <iframe
             src={`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`}

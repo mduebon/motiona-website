@@ -114,6 +114,7 @@
   /* Signalgrün für Punkte und Markierungen (Stitch: accent-green) */
   --color-signal: var(--signal);
   --color-signal-deep: var(--signal-deep);
+  --color-signal-soft: var(--signal-soft);
 
   /* Schriften nach dem Stitch-Entwurf */
   --font-display: 'Alatsi', system-ui, sans-serif;
@@ -141,6 +142,8 @@
 
   --signal: #12a89a;
   --signal-deep: #0b7a70;
+  /* Kleine Schrift auf Petrol, 7,6:1 (Systemplaner: eyebrowLight) */
+  --signal-soft: #89d4cd;
 
   --sidebar-primary: #0a3835;
   --sidebar-primary-foreground: #ffffff;

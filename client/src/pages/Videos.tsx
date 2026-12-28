@@ -87,8 +87,8 @@ function Eintrag({
                 aria-pressed={i === aktiv}
                 className={
                   i === aktiv
-                    ? "section-label rounded-sm bg-primary px-3 py-1.5 text-primary-foreground"
-                    : "section-label rounded-sm border border-border px-3 py-1.5 text-muted-foreground transition-colors hover:text-foreground"
+                    ? "section-label rounded-lg bg-primary px-3 py-1.5 text-primary-foreground"
+                    : "section-label rounded-lg border border-border px-3 py-1.5 text-muted-foreground transition-colors hover:text-foreground"
                 }
               >
                 {w.label}
@@ -109,7 +109,7 @@ function Eintrag({
       </div>
 
       <div>
-        <h3 className="font-display text-xl font-bold tracking-tight">
+        <h3 className="text-xl">
           {titel}
         </h3>
         {text.map((absatz, i) => (
@@ -175,7 +175,7 @@ export default function Videos() {
             <a
               key={schluessel}
               href={`#${schluessel}`}
-              className="rounded-sm border border-border px-3 py-1 transition-colors hover:border-primary hover:text-primary"
+              className="rounded-lg border border-border px-3 py-1 transition-colors hover:border-primary hover:text-primary"
             >
               {s.kategorien[schluessel]}{" "}
               <span className="text-muted-foreground">{anzahl}</span>
@@ -194,7 +194,7 @@ export default function Videos() {
             id={schluessel}
             className="mt-20 scroll-mt-8"
           >
-            <h2 className="font-display text-2xl font-bold tracking-tight md:text-3xl">
+            <h2 className="text-[26px] leading-8 md:text-[34px] md:leading-[42px]">
               {s.kategorien[schluessel]}
             </h2>
 

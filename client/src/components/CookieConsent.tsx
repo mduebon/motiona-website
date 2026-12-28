@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { Link } from "wouter";
 import { X } from "lucide-react";
+import { KNOPF_PRIMAER } from "@/components/Bausteine";
 import { useLanguage } from "@/contexts/LanguageContext";
 import {
   EINWILLIGUNG_KEY,
@@ -71,17 +72,17 @@ export default function CookieConsent() {
               </Link>
             </div>
 
-            {/* Actions */}
+            {/* Actions: Ablehnen und Akzeptieren bewusst gleich gestaltet */}
             <div className="flex items-center gap-3 flex-shrink-0">
               <button
                 onClick={handleDecline}
-                className="px-6 py-2.5 text-muted-foreground bg-secondary hover:bg-accent rounded-lg font-medium transition-colors duration-200"
+                className={KNOPF_PRIMAER}
               >
                 {t.cookieConsent.decline}
               </button>
               <button
                 onClick={handleAccept}
-                className="px-6 py-2.5 text-primary-foreground bg-primary hover:bg-primary/90 rounded-lg font-medium transition-colors duration-200 "
+                className={KNOPF_PRIMAER}
               >
                 {t.cookieConsent.accept}
               </button>

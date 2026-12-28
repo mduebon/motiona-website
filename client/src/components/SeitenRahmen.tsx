@@ -172,7 +172,7 @@ function SeitenFuss() {
   const { language, t } = useLanguage();
   const startAnker = useStartAnker();
   const link = "text-muted-foreground transition-colors hover:text-primary";
-  const kopf = "mb-3 text-sm font-semibold text-foreground";
+  const kopf = "mb-3 font-body text-sm font-semibold text-foreground";
   const extern = { target: "_blank", rel: "noopener noreferrer" } as const;
 
   return (

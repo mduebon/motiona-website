@@ -72,7 +72,7 @@ export default function Home() {
               {t.hero.label}
             </p>
 
-            <h1 className="text-[36px] leading-[42px] md:text-6xl md:leading-[68px]">
+            <h1 className="text-[32px] leading-[38px] md:text-5xl md:leading-[54px]">
               {t.hero.title}
             </h1>
 
@@ -163,7 +163,7 @@ export default function Home() {
           >
             <div className="flex flex-col gap-4">
               <div className="flex items-center justify-between gap-4">
-                <span className="rounded-full bg-primary-foreground/10 px-3 py-1 font-mono text-[13px] text-signal">
+                <span className="rounded-full bg-primary-foreground/10 px-3 py-1 font-mono text-[13px] text-signal-soft">
                   {t.einstieg.motionaMarke}
                 </span>
                 <ArrowUpRight className="h-5 w-5 text-signal" />
@@ -178,7 +178,7 @@ export default function Home() {
                 {t.motiona.kernsatz}
               </p>
             </div>
-            <div className="flex items-center justify-between border-t border-signal/30 pt-4 text-sm font-semibold text-signal">
+            <div className="flex items-center justify-between border-t border-signal/30 pt-4 text-sm font-semibold text-signal-soft">
               {t.einstieg.motionaLink}
               <ArrowRight className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-1" />
             </div>
@@ -321,7 +321,7 @@ export default function Home() {
       >
         <div className="container grid items-center gap-8 lg:grid-cols-12">
           <div className="flex flex-col gap-4 lg:col-span-7">
-            <div className="section-label text-signal">{t.contact.label}</div>
+            <div className="section-label text-signal-soft">{t.contact.label}</div>
             <h2 className="text-[26px] leading-8 text-primary-foreground md:text-[34px] md:leading-[42px]">
               {t.contact.title}
             </h2>
